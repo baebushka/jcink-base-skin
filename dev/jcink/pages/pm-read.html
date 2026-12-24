@@ -1,0 +1,103 @@
+<!-- |shared:pm-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			     <script language='javascript' type="text/javascript">
+<!--
+function PopUp(url, name, width,height,center,resize,scroll,posleft,postop) {
+if (posleft != 0) { x = posleft }
+if (postop  != 0) { y = postop  }
+
+if (!scroll) { scroll = 1 }
+if (!resize) { resize = 1 }
+
+if ((parseInt (navigator.appVersion) >= 4 ) && (center)) {
+  X = (screen.width  - width ) / 2;
+  Y = (screen.height - height) / 2;
+}
+if (scroll != 0) { scroll = 1 }
+
+var Win = window.open( url, name, 'width='+width+',height='+height+',top='+Y+',left='+X+',resizable='+resize+',scrollbars='+scroll+',location=no,directories=no,status=no,menubar=no,toolbar=no');
+}
+//-->
+</script>
+<!-- each open_message --><div class="pformstrip"><!-- |pm_title| --></div>
+<div align="right" style="padding:6px;font-weight:bold">
+  [ <a href='index.php?CODE=04&amp;act=Msg&amp;MSID=<!-- |pm_id| -->&amp;MID=<!-- |id| -->&amp;fwd=1'>Forward PM</a> | <a href='index.php?CODE=04&amp;act=Msg&amp;MID=<!-- |id| -->&amp;MSID=<!-- |pm_id| -->'>Reply</a> ]
+
+</div>
+<div class="tableborder">
+<div class="titlemedium">&nbsp;&nbsp;Personal Message</div>
+<span class='msg-normal group<!-- |g_id| -->-msg-normal'>
+ <table width='100%' cellpadding='3' cellspacing='1'>
+  <tr>
+      <td valign='middle' class='row4'><span class='normalname'><a href='index.php?showuser=<!-- |id| -->'><!-- |author_name| --></a></span></td>
+        <td class='row4' valign='top'>
+        
+        <!-- POSTED DATE DIV -->
+        
+        <div align='left' class='row4' style='float:left;padding-top:4px;padding-bottom:4px'>
+        <span class='postdetails'><b><!-- |pm_title| --></b>, <!-- |pm_date| --></span>
+        </div>
+        
+        <!-- DELETE  DIV -->
+        
+        <div align='right' class='post-buttons-top'>
+          <a href='index.php?CODE=05&amp;act=Msg&amp;MSID=<!-- |pm_id| -->&amp;VID=in'><{P_DELETE}></a>
+          &nbsp;<a href='index.php?CODE=04&amp;act=Msg&amp;MID=<!-- |id| -->&amp;MSID=<!-- |pm_id| -->'><{P_QUOTE}></a>
+        </div>
+      
+      </td>
+    </tr>
+    <tr>
+      <td valign='top' class='post1 miniprofile'>
+        <span class='postdetails'>
+        <!-- |avatar| -->
+        <br />
+        <br /><!-- |member_rank_img| --><br />
+        <br />Group: <!-- |g_title| -->
+        <br />Posts: <!-- |posts| -->
+        <br />Joined: <!-- |joined| -->
+        <br />
+        </span>
+        <img src='style_images/1/spacer.gif' alt='' width='160' height='1' /><br /> 
+      </td>
+      <td width='100%' valign='top' class='post1'><div class='postcolor'> <!-- |pm_body| --> </div><span class='signature'><!-- |pm_signature| --></span></td>
+    </tr>
+    <tr>
+      <td class='darkrow3' align='left'><a href='index.php?CODE=02&amp;act=Msg&amp;MID=<!-- |id| -->' style='display: none;'>Add to Buddies</a></td>
+      <td class='darkrow3' nowrap="nowrap" align='left'>
+      
+        <!-- EMAIL / WWW / MSGR -->
+      
+        <div align='left' class='darkrow3 post-buttons-bottom' style='float:left;'>
+        <a href="javascript:PopUp('index.php?act=Profile&amp;CODE=showcard&amp;MID=<!-- |id| -->','AddressCard','470','300','0','1','1','1')" title=""><{ADDRESS_CARD}></a><a href='index.php?act=Msg&amp;CODE=04&amp;MID=<!-- |id| -->'><{P_MSG}></a>
+      </div>
+        
+        <!-- UP -->
+         
+        <div align='right'><a href='javascript:scroll(0,0);'><{P_UP}></a></div>
+      </td>
+    </tr>
+</table>
+</span>
+</div>
+
+<div style="float:left;width:auto;padding:6px">
+<form action="index.php?" name='jump' method="post">
+<input type='hidden' name='act' value='Msg' />
+<input type='hidden' name='CODE' value='01' />
+Jump to folder:&nbsp; <select name='VID' class='forminput'>
+<option value='in' selected='selected'>Inbox</option>
+<option value='sent'>Sent Items</option>
+<!--EXTRA--></select>
+
+
+<input type='submit' name='submit' value='Go!' class='forminput' />
+</form>
+</div>
+<div align="right" style="padding:6px;font-weight:bold">
+  [ <a href='index.php?CODE=04&amp;act=Msg&amp;MSID=<!-- |pm_id| -->&amp;MID=<!-- |id| -->&amp;fwd=1'>Forward PM</a> | <a href='index.php?CODE=04&amp;act=Msg&amp;MID=<!-- |id| -->&amp;MSID=<!-- |pm_id| -->'>Reply</a> ]
+</div>
+<!-- /each --> </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->

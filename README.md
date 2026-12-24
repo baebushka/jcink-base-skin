@@ -246,6 +246,8 @@ This is the **pretend forum** the preview shows. None of it goes to Jcink. Chang
 | `members.json` | The sample **members**: names, groups, avatars, post counts and their custom field answers. |
 | `groups.json` | The **member groups**: each group's number (`g_id`), name and your colours for it (see [the member groups guide](documentation/member-groups.md)). |
 | `forums.json` | The **categories**, **forums**, **subforums**, **topics** and **posts**. |
+| `messages.json` | The **personal messages** in each member's inbox. `to` and `from` are members' `id`s, and `body` is the message itself. |
+| `store.json` | The **store's** welcome message, its **shop categories** and the **items** in them. |
 | `board.json` | General **board info**: the board name, which member you're "logged in" as, the statistics numbers and sample **shoutbox** messages. |
 | `images/` | Sample avatars used by the sample members. |
 
@@ -388,25 +390,36 @@ Change the number in an address to see a different forum, topic or member.
 | Page title | `<% TITLE %>` | The board name, plus the forum, topic or member name |
 | Inline PMs and affiliates | `<% PM %>`, `<% AFFS %>` | Show nothing, like a board without those features turned on |
 
+### Pages Jcink builds itself
+
+Jcink has no HTML Template for these, so the preview uses the HTML a real board outputs, kept in `dev/jcink/pages/`. Your wrapper, stylesheet and macros style them, exactly like on Jcink. Names, forums, topics and custom profile fields come from your sample data.
+
+**`localhost:3000/__pages`** (**All pages** in the toolbar) links to every one:
+
+| Area | Pages |
+|---|---|
+| **Posting** | New topic, new poll, reply, edit post |
+| **Topic tools** | Report a post, email this topic, printable version |
+| **Search** | Search form, "Please stand by" screen, results, View New Posts, active topics |
+| **Calendar** | Any month, add an event |
+| **User CP** | My Controls, alerts, and every settings page |
+| **Personal messages** | Inbox, reading and replying to a message, sent, compose, saved, tracker, folders, archive, empty folders |
+| **Board pages** | Who's online, moderating team, top posters, Shoutbox and its rules, help, board rules, privacy policy |
+| **Guests** | Log in, register, lost password, board message, board offline |
+| **Mod CP** | Home, queue, reported posts, logs, prune, members, warnings, IP tools, validation |
+| **Store** | Store home, bank, inventory, shop, and the other store pages |
+| **Pop-ups** | Who posted, My friends, smilies and BB Code help |
+
+Forms on these pages don't save anything. Most lists (sent items, moderator logs) are shown empty, because they were empty on the board they were copied from. The inbox lists the messages in `data/messages.json`. Alerts are filled in from your sample topics: the newest post by someone else in each one, unread if its date starts with "Today". View New Posts lists the topics marked `"new_posts": true` in `data/forums.json`.
+
 ### Pages the preview doesn't build (yet)
 
-Any other address (anything with a different `?act=`) shows a "This page isn't simulated locally" box. Your wrapper and stylesheet still appear around it. Not covered yet:
-
-- **Posting:** new topic, reply, edit post, polls and fast reply
-- **Search:** the search form, results and "View New Posts"
-- **User CP** ("My Controls") and all its pages
-- **Personal messages:** inbox, reading and writing messages
-- **Calendar**
-- **Who's online** (the full list)
-- **Help, Board Rules and Privacy Policy**
-- **Shoutbox** (the full page)
-- **Log in and Register**
-- **Mod CP** and moderation screens
-- **Webpages** made with Jcink's Webpage Maker
-- **Store, Awards, Alerts** and the "who posted" pop-up
+- **Lists** with sent items, events or search results of more than one kind
+- **The registration form** after agreeing to the terms
+- **Awards**, and **Webpages** made with Jcink's Webpage Maker
 - **Mobile version**
 
-None of these pages use HTML Templates. Jcink builds them itself, so the only way to preview them is to copy the HTML a real board outputs. That's how the header, shoutbox and footer were added. **Want one added?** Open that page on a Jcink board, choose *View Page Source* in your browser, and share the source in an issue on this project's GitHub page.
+Any other `?act=` address shows a "This page isn't simulated locally" box. **Want one added?** Open that page on a Jcink board, choose *View Page Source* in your browser, and share the source in an issue on this project's GitHub page. Remove your email address, IP addresses and any `auth_key` values first.
 
 **For coders:** wrapper input variables work too. Visiting `?display=contest` sets `<!-- |input_display| -->` to `contest`.
 
@@ -438,7 +451,7 @@ That macro isn't in `skin/macros.json`. Add it, or check the spelling.
 Install `xclip`, or just use the Copy page instead.
 
 **It looks a little different on my real board**
-The preview copies Jcink as closely as possible, but some pages (search, the User CP, posting forms) aren't simulated. The Jcink-generated parts in `dev/jcink/` came from one particular board, so check the final result on a hidden skin.
+The preview copies Jcink as closely as possible, but forms don't save and a few pages aren't simulated (see section 9). The Jcink-generated parts in `dev/jcink/` came from one particular board, so check the final result on a hidden skin.
 
 ---
 

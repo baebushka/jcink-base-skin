@@ -1,0 +1,36 @@
+<form action="index.php?" method="post" name='REPLIER'>
+<input type='hidden' name='act'  value='Forward'>
+<input type='hidden' name='CODE' value='01'>
+<input type='hidden' name='s'    value=''>
+<input type='hidden' name='st'   value=''>
+<input type='hidden' name='f'    value='1'>
+<input type='hidden' name='t'    value='1'>
+<div class='tableborder'>
+ <div class='maintitle'>&nbsp;Send a page to a friend</div>
+ <table cellpadding='4' cellspacing='0' border='0' width='100%'>
+   <tr>
+   <td class='row1' align='left'  width='30%' valign='top'><b>Send to (Person's Name):</b></td>
+   <td class='row1' width='80%'><input type='text' class='forminput' name='to_name' value='' size='30' maxlength='100'></td>
+   </tr>
+   <tr>
+   <td class='row1' align='left'  width='30%' valign='top'><b>Send to (Email Address):</b></td>
+   <td class='row1' width='80%'><input type='text' class='forminput' name='to_email' value='' size='30' maxlength='100'></td>
+   </tr>
+   <tr>
+   <td class='row1' align='left'  width='30%' valign='top'><b>Subject</b></td>
+   <td class='row1' width='80%'><input type='text' class='forminput' name='subject' value='<!-- |topic_title| -->' size='30' maxlength='120'></td>
+   </tr>
+   <tr>
+   <td class='row1' align='left'  width='30%' valign='top'><b>Message</b></td>
+   <td class='row1' width='80%'><textarea cols='60' rows='12' wrap='soft' name='message' class='textinput'>I thought you might be interested in reading this web page: index.php?act=ST&f=1&t=1
+
+From,
+
+<!-- |viewer_name| -->
+</textarea>
+   </td>
+   </tr>
+  </table>
+  <div align='center' class='pformstrip'><input type="submit" value="Send Email" class='forminput' /></div>
+</div>
+</form>

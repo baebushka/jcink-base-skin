@@ -1,0 +1,46 @@
+<!-- |shared:store-menu| --> <td id="ucpcontent" class='store-bank' valign="top">
+  <div class="maintitle">Store</div>
+	<table width="100%" border="0" cellspacing="1" cellpadding="4">
+  <tr>
+	<td class="pformstrip" width="100%" colspan="4">Welcome To the <SHOPNAME> Bank!</td>
+</tr> 
+ <tr>
+	<td class="pformleft" width="50%" colspan="2">You have 0 Money in the bank.</td>
+	<td class="pformleft" width="50%" colspan="2">You currently have <!-- |viewer_points| --> Money on hand.</td>
+ </tr>
+ <tr>
+	<td class="pformleft" width="50%" colspan="2"><b>Withdraw Fee: 0% of what you withdraw.</b></td>
+	<td class="pformleft" width="50%" colspan="2"><b>Deposit Fee: 0% of what you deposit.</b></td>
+ </tr>
+  <tr>
+	<td class="pformleft" width="30%" colspan="2">Deposit</td>
+	<td class="pformleft" width="30%" colspan="1"><form action="index.php?act=store&code=dobank&type=deposit" name="bank" method="post">
+												  <input type='hidden' name='auth_key' value='local-preview'>
+												  <input type="text" name="deposit_amount" class="forminput" /></td>
+	<td class="pformleft" width="40%" colspan="1"><input type="submit" name="deposit" value="Deposit">
+												  </form></td>
+ </tr>
+  <tr>
+	<td class="pformleft" width="30%" colspan="2">Withdraw</td>
+	<td class="pformleft" width="30%" colspan="1"><form action="index.php?act=store&code=dobank&type=withdraw" name="bank" method="post">
+												  <input type='hidden' name='auth_key' value='local-preview'>
+												  <input type="text" name="withdraw_amount" class="forminput" /></td>
+	<td class="pformleft" width="40%" colspan="1"><input type="submit" name="withdraw" value="Withdraw">
+												  </form></td>
+ </tr>
+  <tr>
+	<td class="pformleft" width="30%" colspan="1">Interest Rate 2%</td>
+	<td class="pformleft" width="30%" colspan="1">You get 0 Money of Interest.</td>
+	<td class="pformleft" width="40%" colspan="2"><form action="index.php?act=store&code=dobank&type=collect" name="bank" method="post">
+												  <input type='hidden' name='auth_key' value='local-preview'>
+												  <input type="submit" name="collect" value="Collect Interest" >
+												  </form> 22d 10hr 18min  remaining</td>
+   </tr>
+   <tr>
+	<td class="pformright" colspan="4">&nbsp;</td>
+   </tr>  </td>
+</table>
+</table>
+<!-- Hidden for now </div> -->
+
+<!--IBS.Copyright--><br/><div align='center' class='copyright'>Powered by IBStore</div><br />

@@ -1,0 +1,51 @@
+<!-- |shared:pm-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			     <form action="index.php?" method="post">
+<input type='hidden' name='act' value='Msg' />
+<input type='hidden' name='CODE' value='15' />
+<div class="pformstrip">Archive Messages</div>
+<p>Please select the archive criteria.<br />The archived messages will be compiled into a single file and emailed to your address as an attachment of your choice.</p>
+<table width="100%" style="padding:6px">
+<tr>
+   <td><b>Archive from which folder?</b></td>
+   <td><select name='VID' class='forminput'>
+<option value='in' selected='selected'>Inbox</option>
+<option value='sent'>Sent Items</option>
+<option value='all'>All folders</option></select>
+
+</td>
+</tr>
+<tr>
+   <td><b>Archive messages received in the last</b></td>
+   <td valign='middle'><select name='dateline' class='forminput'>
+	 <option value='1'>1</option>
+	 <option value='7'>7</option>
+	 <option value='30' selected='selected'>30</option>
+	 <option value='90'>90</option>
+	 <option value='365'>365</option>
+	 <option value='9999999'>all</option>
+	 </select>&nbsp;&nbsp;days
+	 <select name='oldnew' class='forminput'>
+	  <option value='newer' selected='selected'>and newer</option>
+	  <option value='older'>and older</option>
+	 </select>
+   </td>
+</tr>
+<tr>
+   <td><b>Number of messages to archive</b></td>
+   <td valign='middle'><select name='number' class='forminput'><option value='5'>5</option><option value='10'>10</option><option value='20' selected>20</option><option value='30'>30</option><option value='40'>40</option><option value='50'>50</option><option value='100'>100</option><option value='1000'>1000</option></select></td>
+</tr>
+<tr>
+   <td><b>Delete messages after archiving?</b></td>
+   <td valign='middle'><select name='delete' class='forminput'><option value='yes'>Yes</option><option value='no' selected='selected'>No</option></select></td>
+</tr>
+<tr>
+   <td><b>Compile datafile as</b></td>
+   <td valign='middle'><select name='type' class='forminput'><option value='xls' selected>Importable MS Excel datafile</option><option value='html'>HTML page</option></select></td>
+</tr>
+</table>
+<div class="pformstrip" align="center"><input type="submit" value="Process" class='forminput' /></div>
+</form> </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->

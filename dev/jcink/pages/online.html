@@ -1,0 +1,74 @@
+<script language='Javascript' type='text/javascript'>
+		<!--
+		function PopUp(url, name, width,height,center,resize,scroll,posleft,postop) {
+			if (posleft != 0) { x = posleft }
+			if (postop  != 0) { y = postop  }
+		
+			if (!scroll) { scroll = 1 }
+			if (!resize) { resize = 1 }
+		
+			if ((parseInt (navigator.appVersion) >= 4 ) && (center)) {
+			  X = (screen.width  - width ) / 2;
+			  Y = (screen.height - height) / 2;
+			}
+			if (scroll != 0) { scroll = 1 }
+		
+			var Win = window.open( url, name, 'width='+width+',height='+height+',top='+Y+',left='+X+',resizable='+resize+',scrollbars='+scroll+',location=no,directories=no,status=no,menubar=no,toolbar=no');
+	     }
+		//-->
+	</script>
+	
+    <div align='left'></div>
+    <br />
+    <div class="tableborder">
+      <div class='maintitle'>Online Users</div>
+	  <table cellpadding='4' cellspacing='1' border='0' width='100%'>
+		<tr>
+		   <th align='left' width='30%' class='titlemedium'>Member Name</th>
+		   <th align='left' width='30%' class='titlemedium'>Location</th>
+		   <th align='center' width='20%' class='titlemedium'>Time</th>
+		   <th align='left' width='10%' class='titlemedium'>&nbsp;</th>
+		</tr><!-- each online -->              <!-- Entry for <!-- |id| --> -->
+              <tr>
+                <td class='row1'><a href='index.php?showuser=<!-- |id| -->'><span class="g-<!-- |g_id| -->"><!-- |author_name| --></span></a>  ( <a href='index.php?act=modcp&CODE=doip&iptool=resolve&ip=127.0.0.1'>127.0.0.1</a> )</td>
+                <td class='row1'>Viewing Board Index</td>
+                <td class='row1' align='center'><!-- |last_activity| --></td>
+                <td class='row1' align='center'><a href='index.php?act=Msg&amp;CODE=04&amp;MID=<!-- |id| -->'><{P_MSG}></a></td>
+              </tr>
+              <!-- End of Entry --><!-- /each -->              <!-- Entry for 0 -->
+              <tr>
+                <td class='row1'><span class="g-2">Guest</span>  ( <a href='index.php?act=modcp&CODE=doip&iptool=resolve&ip=127.0.0.1'>127.0.0.1</a> )</td>
+                <td class='row1'>Viewing Board Index</td>
+                <td class='row1' align='center'>December 24th, 2026 ⎯ 10:13 AM</td>
+                <td class='row1' align='center'>&nbsp;</td>
+              </tr>
+              <!-- End of Entry -->              <!-- Entry for 0 -->
+              <tr>
+                <td class='row1'><span class="g-2">Guest</span>  ( <a href='index.php?act=modcp&CODE=doip&iptool=resolve&ip=127.0.0.1'>127.0.0.1</a> )</td>
+                <td class='row1'>Viewing Board Index</td>
+                <td class='row1' align='center'>December 24th, 2026 ⎯ 10:13 AM</td>
+                <td class='row1' align='center'>&nbsp;</td>
+              </tr>
+              <!-- End of Entry -->            <!-- End content Table -->
+            <tr>
+            <td colspan='4' class='darkrow1' align='center' valign='middle'>
+             <form method='post' action='index.php?act=Online&amp;CODE=listall'>
+             <b>Sort by: &nbsp;</b>
+             <select class='forminput' name='sort_key'><option value="click">Last Click</option>
+<option value="name">Member Name</option>
+</select>
+             <select class='forminput' name='show_mem'>&nbsp;<option value="reg">Show Registered Only</option>
+<option value="guest">Show Guests Only</option>
+<option value="all" selected="selected" >Show All Users</option>
+</select>
+             <select class='forminput' name='sort_order'>&nbsp;<option value="desc" selected="selected" >Descending</option>
+<option value="asc">Ascending</option>
+</select>
+             <input type='submit' value='Update' class='forminput'>
+             </form>
+            </td>
+            </tr>
+            </table>
+           </div>
+          <br />
+          <div align='left'></div>

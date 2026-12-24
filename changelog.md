@@ -13,6 +13,22 @@ Version numbers go up like this:
 
 ---
 
+## 1.6.0 – 2026-12-24
+
+- [ 🆕 ] **84 more pages in the preview**: posting, search, calendar, User CP, personal messages, Mod CP, store, log in and register, help, who's online, pop-ups and more. They use the HTML a real board outputs (`dev/jcink/pages/`), filled with your sample data.
+- [ 🆕 ] An **All pages** list (`localhost:3000/__pages`, or **All pages** in the toolbar) linking to every page.
+- [ 🆕 ] The **Alerts** page lists new and read alerts made from your sample topics, and the "Logged in as" bar shows how many are new.
+- [ 🆕 ] The **inbox** lists sample messages, read and unread, from the new `data/messages.json`. Click one to read it, and Reply or Quote to answer it with the recipient, title and quote filled in.
+- [ 🆕 ] The **store** has sample shop categories with items to buy, from the new `data/store.json`, and shows your points in its menu.
+- [ 🆕 ] **View New Posts** lists the sample topics marked `"new_posts": true`. Three of them now are, and "Plot update: Chapter Two" has more replies, so its page links show.
+- [ 🆕 ] Guests now see Jcink's "Board Message" log in screen on the User CP, personal messages and Mod CP.
+- [ 🆕 ] Jcink's older `?act=SF`, `?act=ST` and `?act=SC` addresses open the right forum, topic or category.
+- [ 🔁 ] The "Logged in as" bar now matches a current Jcink board: Switch Account (with subaccounts), Admin CP and Mod CP (as Admin), Alerts and My Friends.
+- [ ⏺️ ] The total post count in the board statistics is no longer blank. **Copy `skin/templates/board_stats.html` to your board again** to get this fix.
+- [ ⏺️ ] Removed a sample answer to a custom field that doesn't exist, which showed a warning on every page.
+- [ ⏺️ ] The "back to top" link on posts is now `^`, as on Jcink, instead of an image.
+- [ ⏺️ ] The shoutbox is now the same height and background as on Jcink.
+
 ## 1.5.0 – 2026-11-08
 
 - [ 🆕 ] A **Members page** (`localhost:3000/__members`, or **Members** in the toolbar) showing every sample member with their ID, group, profile link and their answer to every custom profile field. Subaccounts are listed under their main account.

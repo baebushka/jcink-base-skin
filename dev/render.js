@@ -1,5 +1,6 @@
 // Builds board pages the way Jcink does: data -> HTML templates -> wrapper -> macros.
 const { loadSkin, loadData, groupStyle } = require("./skin");
+const { sampleAlerts, findPage, renderPage } = require("./captured-pages");
 
 const GUEST_GROUP = 2; // Jcink's built-in Guests group
 
@@ -76,7 +77,11 @@ function createRenderer(query, cookies = {}) {
   }
   for (const m of members) if (!groupById.has(Number(m.group))) warnings.add(`data/members.json: ${m.name} has "group": ${m.group}, but no group in data/groups.json has that id.`);
   const memberGroups = JSON.stringify(Object.fromEntries(groups.map((g) => [g.id, group(g.id)])));
-  const viewer = asGuest ? null : memberById.get(board.viewer) || null;
+  // Log In, Register and similar pages are only ever seen logged out.
+  let captured = findPage(query);
+  const viewer = asGuest || captured?.guest ? null : memberById.get(board.viewer) || null;
+  // Guests get Jcink's "you're not logged in" message on members-only pages.
+  if (!viewer && captured && ["User CP", "Personal messages", "Mod CP"].includes(captured.group)) captured = findPage({ act: "UserCP", guest: "1" });
 
   const allForums = [];
   for (const cat of categories) {
@@ -87,6 +92,8 @@ function createRenderer(query, cookies = {}) {
   }
   const forumById = (id) => allForums.find((f) => f.id === Number(id));
   const allTopics = allForums.flatMap((f) => (f.topics || []).map((t) => ({ ...t, forum: f })));
+  // With nothing new, View New Posts is a "no new posts found" message instead of a list.
+  if (captured?.file === "new-posts-list" && !allTopics.some((t) => t.new_posts)) captured = findPage({ ...query, none: "1" });
 
   // Catch the usual hand-editing mistakes with messages that say what to fix.
   for (const t of allTopics) {
@@ -97,6 +104,12 @@ function createRenderer(query, cookies = {}) {
       }
     }
   }
+  // A message to or from a member who's gone is left out, so deleting a member never breaks the preview.
+  const messages = data.messages.filter((m) => {
+    const missing = ["to", "from"].find((key) => !memberById.has(m[key]));
+    if (missing) warnings.add(`data/messages.json: message ${m.id} ("${m.title}") has "${missing}": ${m[missing]}, but no member in data/members.json has that id.`);
+    return !missing;
+  });
   const dupes = (list, what) => {
     const seen = new Set();
     for (const item of list) {
@@ -501,11 +514,32 @@ function createRenderer(query, cookies = {}) {
     return `<div id='navstrip' align='left'><{F_NAV}>&nbsp;${links.join("<{F_NAV_SEP}>")}</div>\n<br />\n<br />`;
   }
 
+  const inbox = viewer ? messages.filter((m) => m.to === viewer.id) : [];
+  const alerts = sampleAlerts(allTopics, viewer);
+  const newAlerts = alerts.filter((a) => a.unread).length;
+
   function userlinks() {
     if (!viewer) {
       return `<table width="100%" id="userlinks" cellspacing="6"><tr><td>Welcome Guest ( <a href='index.php?act=Login&amp;CODE=00'>Log In</a> | <a href='index.php?act=Reg&amp;CODE=00'>Register</a> )</td><td align='right'><a href='index.php?act=Reg&amp;CODE=reval'>Resend Validation Email</a></td></tr></table>`;
     }
-    return `<table width="100%" id="userlinks" cellspacing="6"><tr><td><strong>Logged in as: <a href='${profileUrl(viewer)}'>${viewer.name}</a></strong> ( <a href='index.php?act=Login&amp;CODE=03'>Log Out</a> )</td><td align='right'><b><a href='index.php?act=UserCP&amp;CODE=00' title='User Control Panel'>My Controls</a></b> &middot; <a href='index.php?act=Search&amp;CODE=getnew'>View New Posts</a> &middot; <a href='javascript:buddy_pop();'>My Assistant</a> &middot; <a href='index.php?act=Msg&amp;CODE=01'>0 New Messages</a></td></tr></table>`;
+    // Copied from a real board. Admins get the Admin CP and Mod CP links; accounts with subaccounts get Switch Account.
+    const staff = viewer.group === 4;
+    const linked = members.some((m) => m.parent_id === viewer.id) || viewer.parent_id;
+    // With unread alerts the link is bold. Jcink always adds a hidden "Recent Alerts" box after it.
+    const alertsLink = newAlerts
+      ? `<a href='index.php?act=UserCP&amp;CODE=alerts' title='Alerts' class='alerts-indicator alerts-new' id='alerts-indicator'><strong>Alerts (${newAlerts})</strong></a>`
+      : `<a href='index.php?act=UserCP&amp;CODE=alerts' title='Alerts' class='alerts-indicator' id='alerts-indicator'>Alerts (0)</a>`;
+    const recentAlerts = `
+	 <div id='recent-alerts' style='display: none;'>
+	<div class='tableborder'>
+		<div class="pformstrip"> Recent Alerts <div style="float: right;"><a href="javascript:document.getElementById('recent-alerts').style.display='none';void(0);">[x]</a></div></div>
+			<span id='recent-alerts-data'></span>
+			<div class='pformstrip' style='text-align: center;'>
+				<a href='index.php?act=UserCP&CODE=alerts' title='View All Alerts'>View All Alerts</a> &middot; <a  href='javascript:void(0);'  title='Mark All Read'>Mark All Read</a>
+			</div>
+		</div>
+	</div>`;
+    return `<table width="100%" id="userlinks" cellspacing="6"><tr><td><strong>Logged in as:  <a href='${profileUrl(viewer)}' id='logged-in-as'>${viewer.name}</a></strong> ( <a href='index.php?act=Login&amp;CODE=03' id='log-out'>Log Out</a>${linked ? `<span id='subacct_link'> &middot; <a href='javascript:void(0);'>Switch Account</a></span>` : ""}${staff ? `&nbsp;&middot; <b><a href='#' id='admin-link'>Admin CP</a></b> &middot; <b><a href='index.php?act=modcp' id='modcp-link'>Mod CP</a></b>  ` : ""} )</td><td align='right'><b><a href='index.php?act=UserCP&amp;CODE=00' title='Edit my settings, such as signature, avatar and more...' id='my-controls'>My Controls</a></b> &middot; <a href='index.php?act=Msg&amp;CODE=01' id='x-new-messages'>0 New Messages</a> &middot; <a href='index.php?act=Search&amp;CODE=getnew' id='view-new-posts'>View New Posts</a> &middot; ${alertsLink}${recentAlerts} &middot; <a href="javascript:window.open('index.php?showuser=${viewer.id}&amp;CODE=friends','Friends','width=620,height=460,resizable=yes,scrollbars=yes');void(0);" id='my-friends'>My Friends</a></td></tr></table>`;
   }
 
   // Wrapper variables: the logged-in member + board info + <!-- |input_x| --> from the URL.
@@ -513,8 +547,8 @@ function createRenderer(query, cookies = {}) {
     const vars = {
       board_name: board.board_name,
       new_msg: 0,
-      msg_total: 0,
-      new_alerts: 0,
+      msg_total: inbox.length,
+      new_alerts: newAlerts,
       skin_name: skin.info.name,
       skin_id: 1,
       skin_hidden: 0,
@@ -557,12 +591,29 @@ function createRenderer(query, cookies = {}) {
 
   function page() {
     let p;
-    if (query.showforum) p = forumPage(query.showforum);
+    const act = String(query.act || "").toLowerCase();
+    if (captured?.file === "pm-read" && !inbox.some((m) => !query.MSID || m.id === Number(query.MSID))) {
+      p = notFound(query.MSID ? `Message ${Number(query.MSID)} isn't in ${viewer.name}'s inbox in data/messages.json` : `${viewer.name} has no messages in data/messages.json`);
+    } else if (captured) {
+      p = renderPage(captured, { query, board, fields, groups, categories, allForums, allTopics, alerts, inbox, store: data.store, members, viewer, skinName: skin.info.name, memberVars, fill, dropOptions });
+    }
+    // The older addresses Jcink still uses in its own links.
+    else if (act === "sf" && query.f) p = forumPage(query.f);
+    else if (act === "st" && query.t) p = topicPage(query.t);
+    else if (act === "sc" && query.c) p = indexPage(query.c);
+    else if (act === "profile" && query.MID) p = profilePage(query.MID);
+    else if (act === "login") p = indexPage();
+    else if (query.showforum) p = forumPage(query.showforum);
     else if (query.showtopic) p = topicPage(query.showtopic);
     else if (query.showuser) p = profilePage(query.showuser);
     else if (query.act === "Members") p = membersPage();
     else if (query.act && query.act !== "idx") p = notFound(`The "${query.act}" page isn't simulated locally.`);
     else p = indexPage(query.c);
+
+    const toolbar = { groups, selected: query.guest ? GUEST_GROUP : previewGroup, own: ownViewer && group(ownViewer.group).title };
+    const CSS = '<link rel="stylesheet" type="text/css" href="/__skin/stylesheet.css" data-dev-css />';
+    // Pop-ups and the printable version are whole pages of their own: Jcink doesn't put them in the wrapper.
+    if (p.popup) return { html: applyMacros(core(p.board, { CSS })), warnings: [...warnings], toolbar };
 
     const shouts = (board.shouts || [])
       .map((s) => `<div class='row2'><b>${memberLink(memberById.get(s.member))}</b> <span class='desc'>${s.date}</span>: ${s.text}</div>`)
@@ -571,7 +622,7 @@ function createRenderer(query, cookies = {}) {
     let html = fill(skin.wrapper, wrapperVars(), "wrapper");
     html = core(html, {
       TITLE: p.title,
-      CSS: '<link rel="stylesheet" type="text/css" href="/__skin/stylesheet.css" data-dev-css />',
+      CSS,
       "BOARD HEADER": fill(data.jcink.header, { board_name: board.board_name, userlinks: userlinks() }, "board header"),
       NAVIGATION: navigation(p.nav),
       PM: "",
@@ -584,7 +635,6 @@ function createRenderer(query, cookies = {}) {
       JAVASCRIPT: "",
       GENERATOR: "",
     });
-    const toolbar = { groups, selected: query.guest ? GUEST_GROUP : previewGroup, own: ownViewer && group(ownViewer.group).title };
     return { html: applyMacros(html), warnings: [...warnings], toolbar };
   }
 

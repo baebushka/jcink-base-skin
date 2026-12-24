@@ -1,0 +1,68 @@
+<!-- |shared:ucp-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			     <div class="pformstrip">Manage your sub-accounts</div>
+<p>This is where you can manage sub-accounts or register a new account to be automatically linked to a parent.  
+
+Depending on what your administrator has allowed, you can link a number of <b>existing accounts</b> to this account, thereby turning a normal account into a <b>sub-account</b>.<br /><br /> 
+By designating an account as a sub-account, it will provide easy log-in/log-out via a switch menu with no need to re-authenticate. The account still retains all individuality otherwise, including avatar, signature, and group/permission settings. <br /><br />
+<b>Note:</b> As a logged in child of a parent, the child has access to the original parent account as as well as all of their parent's subs. This is to provide easy access when sub account hopping.<br /></p>
+
+	<div align='center'>
+		<div class='tableborder'>
+		<form action="index.php?" method="post" name='theForm'>
+			<input type='hidden' name='act' value='UserCP' />
+			<input type='hidden' name='CODE' value='55' />
+			<input type='hidden' name='auth_key' value='local-preview' />
+			
+		  <table cellpadding='4' cellspacing='1' width="100%">
+		  <tr>
+			<th width='35%' class='titlemedium'><b>Username</b></a></th>
+			<th width='30%' class='titlemedium'><b>Registered</b></a></th>
+			<th width='5%'  class='titlemedium'></th>
+		  </tr>
+					  <tr class="dlight">
+		<td align="right" colspan="3">
+			<div style="text-align: center;">You currently have no sub accounts.</div>
+		 </td>
+	  </tr>	 
+			 <td align='right' class='titlemedium' colspan='5'>
+			 <div style="text-align: center;"><input type='submit' value='Delink Account(s)' class='forminput' /> <input type='button' onClick="window.open('index.php?act=Reg');" value='Register a New Account' class='forminput'  /></div>
+			 </td>
+
+		  </table>
+	</form>
+			
+		</div>
+	
+	<br />
+	
+	<div class='tableborder'>
+	<div class="pformstrip">Link an existing account</div>
+		<form action="index.php?" method="post" name='theForm'>
+			<input type='hidden' name='act' value='UserCP' />
+			<input type='hidden' name='CODE' value='55' />
+			<input type='hidden' name='auth_key' value='local-preview' />
+			
+				<table width='100%'>
+				<tr>
+				  <td class='pformleft'>Account username:</td>
+				  <td class='pformright'><input type='text' size='40' maxlength='32' name='UserName' value='' class='forminput' /></td>
+				</tr>
+				<tr>
+				  <td class='pformleft'>Account password:</td>
+				  <td class='pformright'><input type='password' size='40' maxlength='32' name='PassWord' value='' class='forminput' /></td>
+				</tr>
+				<tr>
+				  <td class='pformstrip' align='center' colspan='2'><input type="submit" value="Link This Account" class='forminput' /></td>
+				</tr>
+				</table>
+	</form>
+	
+</div>
+
+</div>
+  
+<br /> </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->

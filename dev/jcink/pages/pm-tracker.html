@@ -1,0 +1,71 @@
+<!-- |shared:pm-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			     <script language='JavaScript' type="text/javascript">
+<!--
+function CheckAll(fmobj) {
+	for (var i=0;i<fmobj.elements.length;i++) {
+		var e = fmobj.elements[i];
+		if ((e.name != 'allbox') && (e.type=='checkbox') && (!e.disabled)) {
+			e.checked = fmobj.allbox.checked;
+		}
+	}
+}
+function CheckCheckAll(fmobj) {	
+	var TotalBoxes = 0;
+	var TotalOn = 0;
+	for (var i=0;i<fmobj.elements.length;i++) {
+		var e = fmobj.elements[i];
+		if ((e.name != 'allbox') && (e.type=='checkbox')) {
+			TotalBoxes++;
+			if (e.checked) {
+				TotalOn++;
+			}
+		}
+	}
+	if (TotalBoxes==TotalOn) {fmobj.allbox.checked=true;}
+	else {fmobj.allbox.checked=false;}
+}
+//-->
+</script>
+<form action="index.php?CODE=31&amp;act=Msg" name='trackread' method="post">
+<div class='pformstrip'>Read Messages</div>
+<p>The messages shown here have been read by the person they were sent to.</p>
+<div class="tableborder">
+<table cellpadding='4' cellspacing='1' align='center' width='100%'>
+<tr>
+  <th align='left' width='5%' class='titlemedium'>&nbsp;</th>
+  <th align='left' width='30%' class='titlemedium'><b>Message Title</b></th>
+  <th align='left' width='30%' class='titlemedium'><b>Message For</b></th>
+  <th align='left' width='20%' class='titlemedium'><b>Date Read</b></th>
+  <th align='left' width='5%' class='titlemedium'><input name="allbox" type="checkbox" value="Check All" onclick="CheckAll(document.trackread);" /></th>
+</tr>      <tr>
+      <td class='row1' colspan='5' align='center'><b>No messages found</b></td>                
+      </tr><tr>
+ <td align='right' class='titlemedium' colspan='5'><input type='submit' name='endtrack' value='Untrack selected messages' class='forminput' /> </td>
+</tr>
+</table>
+</div>
+</form>
+<br /><form action="index.php?CODE=32&amp;act=Msg" name='trackunread' method="post">
+<div class='pformstrip'>Unread Messages</div>
+<p>The messages shown here have got a read receipt by the recipient. You can untrack these messages.</p>
+<div class="tableborder">
+<table cellpadding='4' cellspacing='1' align='center' width='100%'>
+<tr>
+  <th align='left' width='5%' class='titlemedium'>&nbsp;</td>
+  <th align='left' width='30%' class='titlemedium'><b>Message Title</b></th>
+  <th align='left' width='30%' class='titlemedium'><b>Message For</b></th>
+  <th align='left' width='20%' class='titlemedium'><b>Date Sent</b></th>
+  <th align='left' width='5%' class='titlemedium'><input name="allbox" type="checkbox" value="Check All" onclick="CheckAll(document.trackunread);" /></th>
+</tr>      <tr>
+      <td class='row1' colspan='5' align='center'><b>No messages found</b></td>                
+      </tr><tr>
+ <td align='right' class='titlemedium' colspan='5'><input type='submit' name='delete' value='Untrack selected messages' class='forminput' /> </td>
+</tr>
+</table>
+</div>
+</form>
+                   </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->

@@ -1,0 +1,37 @@
+<!-- |shared:store-menu| --> <td id="ucpcontent" class='store-fine' valign="top">
+  <div class="maintitle">Store</div>
+	<table width="100%" border="0" cellspacing="1" cellpadding="4">
+<script language='Javascript' type='text/javascript'>
+<!--
+	function check_fine(message) {
+		if(document.fine.username.value == "" || document.fine.fine_amount.value == "" || document.fine.reson.value == "") {
+			alert(message);
+			return false;
+		}
+		return true;
+	}
+//-->
+</script>
+<form action="index.php?act=store&code=do_fine_users" name="fine" method="post" onSubmit="return check_fine('Please fill out all of the fields')">
+<input type='hidden' name='auth_key' value='local-preview' />
+  <tr>
+	<td class="pformleft" width="10%"><b>Username:</b></td>
+	<td class="pformleft" width="20%"><input type="text" name="username" class="forminput" /></td>
+  </tr>
+  <tr>
+	<td class="pformleft" width="10%"><b>Amount to Fine:</b></td>
+	<td class="pformleft" width="20%"><input type="text" name="fine_amount" class="forminput" />
+</td>
+  <tr>
+	<td class="pformleft" width="10%"><b>Reason:</b></td>
+	<td class="pformleft" width="20%"><textarea name="user_reson" width="30" height="10" cols="40" rows="5" class="textinput"></textarea></td>
+  <tr>
+	<td class="pformleft" width="10%" colspan="2"><center><input type="submit" name="submit" value="Fine Member"></center></td>
+   </tr>
+  </tr>
+</form></td>
+</table>
+</table>
+<!-- Hidden for now </div> -->
+
+<!--IBS.Copyright--><br/><div align='center' class='copyright'>Powered by IBStore</div><br />

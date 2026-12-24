@@ -115,6 +115,8 @@ function loadData() {
     fields: readJSON(path.join(DATA, "custom-fields.json")),
     members: readJSON(path.join(DATA, "members.json")),
     categories: readJSON(path.join(DATA, "forums.json")),
+    messages: fs.existsSync(path.join(DATA, "messages.json")) ? readJSON(path.join(DATA, "messages.json")) : [],
+    store: fs.existsSync(path.join(DATA, "store.json")) ? readJSON(path.join(DATA, "store.json")) : {},
     jcink: {
       header: read(path.join(JCINK, "board-header.html")),
       shoutbox: read(path.join(JCINK, "shoutbox.html")),

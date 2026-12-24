@@ -1,0 +1,45 @@
+<!-- <div class='tableborder'>
+ <div align='center' class='pformstrip'>
+  <a href='index.php?act=modcp&amp;CODE=showforums'>Manage Your Forums</a> &middot;
+  <a href='index.php?act=modcp&amp;CODE=members'>Manage Members</a> &middot;
+  <a href='index.php?act=modcp&amp;CODE=ip'>IP Address Tools</a>
+ </div>
+</div>
+<br /> -->
+
+
+
+<!-- |shared:modcp-menu| --><td valign='top' id="modcp-content">
+
+
+<form name='ibform' action='index.php?' method='post'>
+<input type='hidden' name='s' value=''>
+<input type='hidden' name='act' value='modcp'>
+<input type='hidden' name='CODE' value='doip'>
+<div class='tableborder'>
+ <div class='maintitle'>IP Address Tools</div>
+ <table class='tablebasic'>
+ <tr>
+   <td width='40%' class='row1'><b>Enter the IP address</b></td>
+   <td class='row1'>
+	 <input type='text' size='20' maxlength='24' name='ip' value='' class='forminput' />
+	 <select name='iptool' class='forminput'>
+		 <option value='resolve'>Get Information</option>
+		 <option value='posts'>Find Posts</option>
+		 <option value='members'>Find Members</option>
+	 </select>
+   </td>
+  </tr>
+  </table>
+  <div class='pformstrip' align='center'><input type='submit' value='Run Tool' class='forminput' /></div>
+</div>
+</form>
+<br />
+<div class='tableborder'>
+ <div class='maintitle'>IP Tools: Help</div>
+ <div class='tablepad' style='line-height:150%'><b>The following options are available to you</b><br /><br /><b><u>Resolve</u> IP Address</b>: This option will allow you to look up an IP address for more information (note, you must enter all 4 parts of the IP address to use this tool)<br /><b><u>Find Posts</u> with this IP</b>: This option will run a search for all posts associated with this IP address<br /><b><u>Find members</u> who registered with this IP</b>: This tool will run a seach for all members who registered with the entered IP address<br /><br /><b>Please Note</b>: You may enter a wildcard '*' (without quotes) as the last part of the IP address.<br />For example, 127.*.*.* will match all IP address that start with 127.<br />127.1.0.* will match all IP addresses that start with 127.1.0.<br />An error will occur if you attempt to use a wildcard in the middle of the IP address. For example, 127.*.0.1 will return an error.</div>
+</div>
+
+</td>
+
+<!-- |shared:modcp-end| -->

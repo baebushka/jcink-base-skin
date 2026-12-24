@@ -1,0 +1,52 @@
+<!-- |shared:ucp-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			          <div class='pformstrip'>Your account summary</div>
+	  <table width='100%' border="0" cellspacing="0" cellpadding="4">
+		<tr> 
+		  <td width="40%">Your registered email address</td>
+		  <td width="60%">admin@example.com</td>
+		</tr>
+		<tr> 
+		  <td width="40%">Total number of posts to date</td>
+		  <td width="60%"><!-- |viewer_posts| --></td>
+		</tr>
+		<tr> 
+		  <td width="40%">You registered on </td>
+		  <td width="60%"><!-- |viewer_joined| --></td>
+		</tr>
+		<tr> 
+		  <td width="40%">Average number of posts per day</td>
+		  <td width="60%"><!-- |viewer_posts_day| --></td>
+		</tr>
+	  </table>
+	  <!-- MSG -->
+	  <div class='pformstrip'>Your messenger summary</div>
+	  <table width="100%" border="0" cellspacing="0" cellpadding="4">
+		<tr> 
+		  <td width="40%">Total messages (in all folders)</td>
+		  <td width="60%"><!-- |pm_total| --> (<!-- |pm_percent| -->% of total capacity)</td>
+		</tr>
+		<tr> 
+		  <td width="40%">Message space left: </td>
+		  <td width="60%"><!-- |pm_left| --> </td>
+		</tr>
+	  </table>
+	  <!-- END MSG -->
+	  <div class='pformstrip'>Your personal note pad</div>
+	  <div align='center'>
+	  <p>
+		<form name='notepad' action="index.php?" method="post">
+		<input type='hidden' name='act' value='UserCP' />
+		<input type='hidden' name='s' value='' />
+		<input type='hidden' name='CODE' value='20' />
+        <textarea cols='65' rows='7' name='notes' class='forminput'>You may store post snippets, or any other information you need to hand here</textarea>
+        <br />
+	    Notepad size:&nbsp;<select name='ta_size' class='forminput'><option value='s'>small</option><option value='m' selected>medium</option><option value='l'>large</option></select>
+        <input type='submit' value='Update' class='forminput' />
+        </form>
+      </p>
+     </div>
+      </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->

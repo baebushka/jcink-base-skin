@@ -1,0 +1,82 @@
+<!-- |shared:ucp-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			     <form action="index.php?auth_key=local-preview" method="post">
+<input type='hidden' name='act' value='UserCP' />
+<input type='hidden' name='CODE' value='05' />
+<div class="pformstrip">Time Zone</div>
+<p>
+<b>You may adjust the base time zone</b><br />The time (including your current adjustment) is:&nbsp;December 24th, 2026 ⎯ 10:18 AM
+<br />
+<select name='u_timezone' class='forminput'><option value='-12'>(GMT - 12:00 hours) Enitwetok, Kwajalien</option><option value='-11'>(GMT - 11:00 hours) Midway Island, Samoa</option><option value='-10'>(GMT - 10:00 hours) Hawaii</option><option value='-9'>(GMT - 9:00 hours) Alaska</option><option value='-8'>(GMT - 8:00 hours) Pacific Time (US &amp; Canada)</option><option value='-7'>(GMT - 7:00 hours) Mountain Time (US &amp; Canada)</option><option value='-6'>(GMT - 6:00 hours) Central Time (US &amp; Canada), Mexico City</option><option value='-5'>(GMT - 5:00 hours) Eastern Time (US &amp; Canada), Bogota, Lima, Quito</option><option value='-4'>(GMT - 4:00 hours) Atlantic Time (Canada), Caracas, La Paz</option><option value='-3.5'>(GMT - 3:30 hours) Newfoundland</option><option value='-3'>(GMT - 3:00 hours) Brazil, Buenos Aires, Georgetown, Falkland Is.</option><option value='-2'>(GMT - 2:00 hours) Mid-Atlantic, Ascention Is., St Helena</option><option value='-1'>(GMT - 1:00 hours) Azores, Cape Verde Islands</option><option value='0' selected='selected'>(GMT) Casablanca, Dublin, Edinburgh, London, Lisbon, Monrovia</option><option value='1'>(GMT + 1:00 hours) Berlin, Brussels, Copenhagen, Madrid, Paris, Rome</option><option value='2'>(GMT + 2:00 hours) Kaliningrad, South Africa, Warsaw</option><option value='3'>(GMT + 3:00 hours) Baghdad, Riyadh, Moscow, Nairobi</option><option value='3.5'>(GMT + 3:30 hours) Tehran</option><option value='4'>(GMT + 4:00 hours) Abu Dhabi, Baku, Muscat, Tbilisi</option><option value='4.5'>(GMT + 4:30 hours) Kabul</option><option value='5'>(GMT + 5:00 hours) Ekaterinburg, Islamabad, Karachi, Tashkent</option><option value='5.5'>(GMT + 5:30 hours) Bombay, Calcutta, Madras, New Delhi</option><option value='6'>(GMT + 6:00 hours) Almaty, Colomba, Dhakra</option><option value='7'>(GMT + 7:00 hours) Bangkok, Hanoi, Jakarta</option><option value='8'>(GMT + 8:00 hours) Beijing, Hong Kong, Perth, Singapore, Taipei</option><option value='9'>(GMT + 9:00 hours) Osaka, Sapporo, Seoul, Tokyo, Yakutsk</option><option value='9.5'>(GMT + 9:30 hours) Adelaide, Darwin</option><option value='10'>(GMT + 10:00 hours) Melbourne, Papua New Guinea, Sydney, Vladivostok</option><option value='11'>(GMT + 11:00 hours) Magadan, New Caledonia, Solomon Islands</option><option value='12'>(GMT + 12:00 hours) Auckland, Wellington, Fiji, Marshall Island</option></select>
+<br /><br />
+<input type='checkbox' class='forminput' name='DST' value='1'  /> &nbsp;<b>Is daylight savings time in effect?</b><br />(If you have selected the correct time zone and the clock appears an hour out, check or uncheck box to suit)
+</p><div class='pformstrip'>Board Display Settings</div>
+<table width="100%" cellpadding="4">
+<tr>
+  <td width='70%'>Do you wish to use quick edit if enabled on this forum?</td>
+  <td align='left'><select name='USE_QE' class='forminput'><option value='1' selected='selected'>Yes</option>
+<option value='0'>No</option></select></td>
+</tr>
+<tr>
+  <td width='70%'>Do you wish to view members signatures when reading topics?</td>
+  <td align='left'><select name='VIEW_SIGS' class='forminput'><option value='1' selected='selected'>Yes</option>
+<option value='0'>No</option></select></td>
+</tr>
+<tr>
+  <td>Do you wish to view images in posts, such as smilies and posted images?</td>
+  <td align='left'><select name='VIEW_IMG' class='forminput'><option value='1' selected='selected'>Yes</option>
+<option value='0'>No</option></select></td>
+</tr>
+<tr>
+  <td>Do you wish to view members avatars when reading topics?</td>
+  <td align='left'><select name='VIEW_AVS' class='forminput'><option value='1' selected='selected'>Yes</option>
+<option value='0'>No</option></select></td>
+</tr>
+<tr>
+  <td>Do you wish to get a pop up notification when you get a new private message?</td>
+  <td align='left'><select name='DO_POPUP' class='forminput'><option value='1' selected='selected'>Yes</option>
+<option value='0'>No</option></select></td>
+</tr>
+<!--<tr>
+  <td>Do you wish to hide your session id in the links? *<br/ ><span class='desc'>Choosing 'no' may cause problems when sharing links with people on the same proxy as you.</span></td>
+  <td align='left'><select name='HIDE_SESS' class='forminput'><option value='1'>Yes</option>
+<option value='0' selected='selected'>No</option></select></td>
+</tr>-->
+<tr>
+  <td>Open Fast Reply automatically when available? *<br/ ></td>
+  <td align='left'><select name='OPEN_QR' class='forminput'><option value='1'>Yes</option>
+<option value='0' selected='selected'>No</option></select></td>
+</tr>
+<tr>
+  <td>Number of posts to show for each topic page</td>
+  <td align='left'><select name='postpage' class='forminput'><option value='-1' selected='selected'>Use forum default
+<option value='5'>5
+<option value='10'>10
+<option value='15'>15
+<option value='20'>20
+<option value='25'>25
+<option value='30'>30
+<option value='35'>35
+<option value='40'>40
+</select></td>
+</tr>
+<tr>
+  <td>Number of topics to show for each forum page</td>
+  <td align='left'><select name='topicpage' class='forminput'><option value='-1' selected='selected'>Use forum default
+<option value='5'>5
+<option value='10'>10
+<option value='15'>15
+<option value='20'>20
+<option value='25'>25
+<option value='30'>30
+<option value='35'>35
+<option value='40'>40
+</select></td>
+</tr>
+</table>
+&nbsp;<span class='desc'>* Note, these functions use cookies</span>
+<div class="pformstrip" align='center'><input type='submit' name='submit' value='Change my Account Options' class='forminput' /></div>
+</form> </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->

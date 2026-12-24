@@ -1,0 +1,51 @@
+<!-- |shared:ucp-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			     <form action="index.php?auth_key=local-preview" method="post">
+<input type='hidden' name='act' value='UserCP' />
+<input type='hidden' name='CODE' value='41' /><div class='pformstrip'></div>
+<table width="100%" cellpadding="4">
+<tr>
+  <td width='70%'>Which shoutbox appearence would you like to have showing?</td>
+  <td align='left'><select name='sb_shoutboxtype' class='forminput'><option value='0' selected>Regular</option>
+<option value='1'>Iframe</option>
+<option value='2'>Popup</option></select></td>
+</tr>
+<tr>
+  <td>Show the shouters avatar when viewing the Regular shoutbox?</td>
+  <td align='left'><select name='sb_showavatars' class='forminput'><option value='1' selected='selected'>Yes</option>
+<option value='0'>No</option></select></td>
+</tr>
+<tr>
+  <td>Show time when the shouter posted?</td>
+  <td align='left'><select name='sb_showshouttime' class='forminput'><option value='1' selected='selected'>Yes</option>
+<option value='0'>No</option></select></td>
+</tr>
+<tr>
+  <td>Your default shout color?<br/ ></td>
+  <td align='left'><select name='sb_defaultcolor' class='forminput'></select></td>
+</tr>
+<tr>
+  <td>Show the smilies table when viewing the Regular shoutbox?</td>
+  <td align='left'><select name='sb_showsmiliest' class='forminput'><option value='1' selected='selected'>Yes</option>
+<option value='0'>No</option></select></td>
+</tr>
+<tr>
+  <td>Show the top shouters today table when viewing the Regular shoutbox?</td>
+  <td align='left'><select name='sb_showtdshouters' class='forminput'><option value='1' selected='selected'>Yes</option>
+<option value='0'>No</option></select></td>
+</tr>
+<tr>
+  <td>If global shoutbox is available, what type do you want?</td>
+  <td align='left'><select name='sb_showtpshouters' class='forminput'><option value='1'>Select...</options><option value='1'>Board Default</options><option value='2'>Old Style</options><option value='3'>New Style</options><option value='4'>Hidden</options></td>
+</tr>
+<tr>
+  <td>Your time for the shoutbox to refresh? Cannot be less than 30. Set to 0 for no refresh.</td>
+  <td align='left'><input type='text' name='sb_refresh' value='30' class='forminput'></td>
+</tr>
+
+</table>
+<div class="pformstrip" align='center'><input type='submit' name='submit' value='Change My Shoutbox Settings' class='forminput' /></div>
+</form> </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->

@@ -1,0 +1,34 @@
+<form action='index.php?act=calendar' method='post'>
+<div align='left' id='calendarname'><a href='index.php?act=calendar&amp;code=newevent' title='Add New Event'><{CAL_NEWEVENT}></a> <span style='position:relative;top:3px'><!-- |calendar_month| --></span></div>
+<br />
+<div class='tableborder' id='calendar'>
+  <div class='maintitle'>
+    <div align='center'>
+      &lt; <a href='index.php?act=calendar&amp;<!-- |calendar_prev_query| -->'><!-- |calendar_prev| --></a>
+      &middot; Event Calendar &middot;
+	   <a href='index.php?act=calendar&amp;<!-- |calendar_next_query| -->'><!-- |calendar_next| --></a> &gt;
+	</div>
+  </div>
+  <table width="100%" border="0" cellspacing="1" cellpadding="0">
+   <tr>
+	 
+	<td width='14%' class='pformstrip'>Sunday</td>
+	<td width='14%' class='pformstrip'>Monday</td>
+	<td width='14%' class='pformstrip'>Tuesday</td>
+	<td width='14%' class='pformstrip'>Wednesday</td>
+	<td width='14%' class='pformstrip'>Thursday</td>
+	<td width='14%' class='pformstrip'>Friday</td>
+	<td width='14%' class='pformstrip'>Saturday</td>
+   
+	 
+	</tr>
+<!-- |calendar_rows| --></table>
+</div>
+<br />
+<div class='tableborder'>
+  <div class='pformstrip'>
+     <div align='left' style='float:left;width:40%'><a href='index.php?act=calendar&amp;code=newevent'>Add New Event</a></div>
+  	 <div align='right'><strong>Month Jump</strong>&nbsp;<select name='m' class='forminput'><!-- |calendar_month_options| --></select>&nbsp;<select name='y' class='forminput'><!-- |calendar_year_options| --></select>&nbsp;&nbsp;<input type='submit' value='Show' class='forminput' /></div>
+  </div>
+</div>
+</form>

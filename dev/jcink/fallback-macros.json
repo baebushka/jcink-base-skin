@@ -9,7 +9,7 @@
   "SUBLINKS_NEW": "[ &raquo; ] ",
   "SUBLINKS_NONEW": "",
   "SIG_SEPARATOR": "<br /><br />--------------------<br />",
-  "P_UP": "<img src='style_images/1/p_up.gif' border='0' alt='Top' />",
+  "P_UP": "^",
   "AVATAR": "",
   "AVATAR_URL": ""
 }

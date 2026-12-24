@@ -25,7 +25,7 @@ The toolbar only exists in the preview. It's never copied to Jcink, so you don't
 The toolbar is split into **five sections**, divided by a `|`:
 
 ```
-⋮⋮  Index  Forum  Topic  Profile  Member list | Group: own ▾ | Sample data forms ▾ | Copy code | ⚠️ 1   ×
+⋮⋮  Index  Forum  Topic  Profile  Member list  All pages | Group: own ▾ | Sample data forms ▾ | Copy code | ⚠️ 1   ×
 ```
 
 | Section | What it does |
@@ -51,6 +51,7 @@ These links open the main pages of your board in the same tab:
 | **Topic** | The first topic | `localhost:3000/index.php?showtopic=1` |
 | **Profile** | The first member's profile | `localhost:3000/index.php?showuser=1` |
 | **Member list** | The member list | `localhost:3000/index.php?act=Members` |
+| **All pages** | A list of every page you can preview | `localhost:3000/__pages` |
 
 The link for the kind of page you're on is **bold**. For example, **Topic** is bold on any topic, whichever one it is. A category page (`?c=1`) counts as the index. Pages that aren't in the list, like search, have no bold link.
 

@@ -1,0 +1,43 @@
+{
+  "welcome": "Welcome to our store. To navigate, choose an option from the menu.",
+  "categories": [
+    {"id":1,"name":"Awards","description":"Show off what your character has achieved."},
+    {"id":2,"name":"Occupations","description":"Badges for your character's job."},
+    {"id":3,"name":"Limited Edition","description":"Only here for a short time, so grab them while you can. Once an event ends, its items leave the store and won't come back until the next one."},
+    {"id":4,"name":"Member Group Change","description":""}
+  ],
+  "items": [
+    {"id":1,"category":1,"name":"Night Owl","description":"Never asleep before 3 AM.","icon":"/data-images/award.svg","price":350,"stock":500},
+    {"id":2,"category":1,"name":"Early Bird","description":"Up before the sun.","icon":"/data-images/award.svg","price":350,"stock":493},
+    {"id":3,"category":1,"name":"Bookworm","description":"Always has a book nearby.","icon":"/data-images/award.svg","price":350,"stock":486},
+    {"id":4,"category":1,"name":"Green Thumb","description":"Keeps every plant alive.","icon":"/data-images/award.svg","price":1000,"stock":479},
+    {"id":5,"category":1,"name":"Coffee Addict","description":"Runs on espresso.","icon":"/data-images/award.svg","price":350,"stock":472},
+    {"id":6,"category":1,"name":"Tea Person","description":"Has a kettle in every room.","icon":"/data-images/award.svg","price":350,"stock":465},
+    {"id":7,"category":1,"name":"Storyteller","description":"Has a tale for every occasion. Some of them are even true, but good luck working out which ones.","icon":"/data-images/award.svg","price":350,"stock":458},
+    {"id":8,"category":1,"name":"Secret Keeper","description":"Won't tell a soul.","icon":"/data-images/award.svg","price":1000,"stock":451},
+    {"id":9,"category":1,"name":"Troublemaker","description":"Started it.","icon":"/data-images/award.svg","price":350,"stock":444},
+    {"id":10,"category":1,"name":"Peacemaker","description":"Finished it.","icon":"/data-images/award.svg","price":350,"stock":0},
+    {"id":11,"category":1,"name":"Lucky","description":"Always finds a coin.","icon":"/data-images/award.svg","price":350,"stock":430},
+    {"id":12,"category":1,"name":"Unlucky","description":"Always loses it.","icon":"/data-images/award.svg","price":1000,"stock":423},
+    {"id":13,"category":1,"name":"Musician","description":"Plays an instrument.","icon":"/data-images/award.svg","price":350,"stock":416},
+    {"id":14,"category":1,"name":"Artist","description":"Paint on every shirt.","icon":"/data-images/award.svg","price":350,"stock":409},
+    {"id":15,"category":1,"name":"Chef","description":"Cooks without a recipe.","icon":"/data-images/award.svg","price":350,"stock":402},
+    {"id":16,"category":1,"name":"Terrible Cook","description":"Knows the fire brigade by name.","icon":"/data-images/award.svg","price":1000,"stock":395},
+    {"id":17,"category":1,"name":"Traveller","description":"Has a bag packed.","icon":"/data-images/award.svg","price":350,"stock":388},
+    {"id":18,"category":1,"name":"Homebody","description":"Would rather stay in.","icon":"/data-images/award.svg","price":350,"stock":381},
+    {"id":19,"category":1,"name":"Animal Lover","description":"Brings strays home.","icon":"/data-images/award.svg","price":350,"stock":374},
+    {"id":20,"category":1,"name":"Daredevil","description":"Did it for the thrill.","icon":"/data-images/award.svg","price":1000,"stock":367},
+    {"id":21,"category":1,"name":"Romantic","description":"Believes in love at first sight.","icon":"/data-images/award.svg","price":350,"stock":360},
+    {"id":22,"category":1,"name":"Cynic","description":"Does not.","icon":"/data-images/award.svg","price":350,"stock":353},
+    {"id":23,"category":1,"name":"Hero","description":"Saved the day.","icon":"/data-images/award.svg","price":350,"stock":346},
+    {"id":24,"category":1,"name":"Villain","description":"Ruined it.","icon":"/data-images/award.svg","price":1000,"stock":339},
+    {"id":25,"category":1,"name":"Local Legend","description":"Everyone knows the name.","icon":"/data-images/award.svg","price":350,"stock":332},
+    {"id":26,"category":1,"name":"New in Town","description":"Just arrived.","icon":"/data-images/award.svg","price":350,"stock":325},
+    {"id":27,"category":1,"name":"Old Soul","description":"Born in the wrong decade.","icon":"/data-images/award.svg","price":350,"stock":318},
+    {"id":28,"category":1,"name":"Survivor","description":"Still standing.","icon":"/data-images/award.svg","price":1000,"stock":311},
+    {"id":29,"category":2,"name":"Doctor","description":"Works at the hospital.","icon":"/data-images/award.svg","price":200,"stock":99},
+    {"id":30,"category":2,"name":"Teacher","description":"Works at the school.","icon":"/data-images/award.svg","price":200,"stock":99},
+    {"id":31,"category":2,"name":"Bartender","description":"Knows everyone's order.","icon":"/data-images/award.svg","price":200,"stock":99},
+    {"id":32,"category":3,"name":"Winter Festival","description":"Joined the first winter event.","icon":"/data-images/award.svg","price":50,"stock":12}
+  ]
+}

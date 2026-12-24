@@ -1,0 +1,33 @@
+<!-- |shared:store-menu| --> <td id="ucpcontent" class='store-edit_inventory' valign="top">
+  <div class="maintitle">Store</div>
+	<table width="100%" border="0" cellspacing="1" cellpadding="4">
+<script language='Javascript' type='text/javascript'>
+<!--
+	function check_edit(message) {
+		if(document.edit.username.value == "") {
+			alert(message);
+			return false;
+		}
+		return true;
+	}
+//-->
+</script>
+<form action="index.php?act=store&code=do_staff_inventory" name="edit" method="post" onSubmit="return check_edit('Please fill out all of the fields')">
+<input type='hidden' name='auth_key' value='local-preview' />
+  <tr>
+	<td class="pformleft" width="10%"><b>Username:</b></td>
+	<td class="pformleft" width="20%"><input type="text" name="username" class="forminput" /></td>
+ </tr>
+  <tr>
+ 	<td class="pformleft" width="10%"><b>Reason:</b></td>
+	<td class="pformleft" width="20%"><textarea name="reson" width="30" height="10" cols="40" rows="5" class="textinput"></textarea></td>
+  </tr> 
+  <tr>
+	<td class="pformleft" width="10%" colspan="2"><center><input type="submit" name="submit" value="Edit Inventory"></center></td>
+	</tr>
+</form></td>
+</table>
+</table>
+<!-- Hidden for now </div> -->
+
+<!--IBS.Copyright--><br/><div align='center' class='copyright'>Powered by IBStore</div><br />

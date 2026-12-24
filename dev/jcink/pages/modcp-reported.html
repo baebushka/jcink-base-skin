@@ -1,0 +1,61 @@
+<!-- |shared:modcp-menu| --><td valign='top' id="modcp-content">
+
+<div class='tableborder'>
+<div class='maintitle' align='left'>Reported Posts</div>
+<table border="0" cellspacing="1" cellpadding="4" width="100%"> 
+        <tr align='center'>
+	</div>
+        </tr> 
+        <tr align="center"> 
+ 	<td lol='lol' width='15%' class='pformstrip'>Reported by</td><td lol='lol' width='15%' class='pformstrip'>Reason</td><td lol='lol' width='15%' class='pformstrip'>In Forum</td><td lol='lol' width='25%' class='pformstrip'>Direct Post Link</td><td lol='lol' width='20%' class='pformstrip'>Time of Report</td><td lol='lol' width='10%' class='pformstrip'>IP Address</td><td lol='lol' width='10%' class='pformstrip'>Status</td><td lol='lol' width='5%' class='pformstrip'>Select</td>
+  </tr> <td class='row4' align='center' colspan='8'>No reports were found.</td></table><div class='pformstrip'>
+   
+	
+	<div style='float: left;'>With selected reports:
+	 <select class='forminput' name='mark'>
+	  <option value='0'>----------------</option>
+	 <option value='solved'>Mark as Done</option>
+	 <option value='invalid'>Mark as Invalid</option>
+	 <option value='delete'>Delete Report(s)</option>
+	 </select> <input type='submit' value='Go' class='forminput' />
+  </div>
+ </form>
+
+<form onsubmit="if(document.jumpmenu.f.value == -1){return false;}" action='' method='POST' name='sortmenu'>
+<input type='hidden' name='search_type' value='m.status'>
+<div align='right'>View: <select onchange="if(this.options[this.selectedIndex].value != -1){ document.sortmenu.submit() }" class='forminput' name='search_string'>
+	 Filter: <option value='-1'>All Reports</option>
+	 <option value='1'>Pending</option>
+	 <option value='2'>Invalid</option>
+	 <option value='0'>Done</option>
+	 </select></div></form>
+
+  </div>
+  </div>
+ <br />
+<form action='index.php?act=modcp&CODE=reported' method='post'>
+<div class='tableborder'>
+<div class='maintitle'>Search</div>
+
+<table width='100%' cellspacing='0' cellpadding='5' align='center' border='0'>
+ <tr align="center"> 
+ 	<td class='pformstrip' colspan='2'>Input your search below</td>
+	</tr>
+<tr>
+<td class='pformleft'  width='40%'  valign='middle'><b>Search for...</b></td>
+<td class='pformright'  width='60%'  valign='middle'><input type='text' name='search_string' value='' size='30' class='forminput'></td>
+</tr>
+<tr>
+<td class='pformleft'  width='40%'  valign='middle'><b>Search by...</b></td>
+<td class='pformright'  width='60%'  valign='middle'>
+<select name='search_type' class='forminput'>
+	<option value='reporter_name'>Reporter name</option><option value='name'>Forum name</option><option value='ip_address'>IP Address</option><option value='post_id'>Post ID #</option>
+</select>
+</td>
+</tr>
+<tr><td align='center' class='pformstrip' colspan='2' ><input type='submit' value='Search' id='button' accesskey='s' class='forminput'></td></tr>
+</form></table></div><br />
+
+</td>
+
+<!-- |shared:modcp-end| -->

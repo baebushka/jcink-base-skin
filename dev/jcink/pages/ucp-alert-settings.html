@@ -1,0 +1,94 @@
+<!-- |shared:ucp-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			     <form action="index.php?auth_key=local-preview" method="post">
+<input type='hidden' name='act' value='UserCP' />
+<input type='hidden' name='CODE' value='do_alerts_settings' />
+<div class='tableborder'>
+<table width="100%">
+	<tr>
+	  <td align='left' class='pformstrip' width='60%'>Action Type</td>
+	  <td width='20%'  class='pformstrip' align='center'>Send Alert?</td>
+	  <td width='20%'  class='pformstrip' align='center'>Send Email?</td>
+	</tr>
+	<tr>
+	  <td align='left' width='60%' class='row4'><strong>New Personal Message Received to Inbox</strong></td>
+	  <td width='20%' align='center' class='row4'><input type='checkbox' name='pm_alerts' value='1' 0 /></td>
+	  <td width='20%' align='center' class='row4'><input type='checkbox' name='pm_alerts_email' value='1' checked="checked"></td>
+	</tr>
+	<tr>
+	  <td align='left' width='60%' class='row4'><strong>New Friend Request Received</strong></td>
+	  <td width='20%' align='center' class='row4'><input type='checkbox' name='friend_alerts' value='1' checked="checked" /></td>
+	  <td width='20%' align='center' class='row4'><input type='checkbox' name='fr_alerts_email' value='1' 0></td>
+	</tr>
+	<tr>
+	  <td align='left' width='60%' class='row4'><strong>New Comment on Profile</strong></td>
+	  <td width='20%' align='center' class='row4'><input type='checkbox' name='pfc_alerts' value='1' checked="checked" /></td>
+	  <td width='20%' align='center' class='row4'><input type='checkbox' name='pfc_alerts_email' value='1' 0></td>
+	</tr>	
+	<tr>
+	  <td align='left' width='60%' class='row4'><strong>New Topic Posted in Subscribed Forum</strong></td>
+	  <td width='20%' align='center' class='row4'><input type='checkbox' name='sub_f_alerts' value='1' checked="checked"  /></td>
+	  <td width='20%' align='center' class='row4'><input type='checkbox' name='sub_f_alerts_email' value='1' checked="checked" ></td>
+	</tr>
+	<tr>
+	  <td align='left' width='60%' class='row4'><strong>New Replies Posted in Subscribed Topic</strong></td>
+	  <td width='20%' align='center' class='row4'><input type='checkbox' name='sub_t_alerts' value='1' checked="checked" /></td>
+	  <td width='20%' align='center' class='row4'><input type='checkbox' name='sub_t_alerts_email' value='1' checked="checked" ></td>
+	</tr>
+	<tr>
+	  <td align='left' width='60%' class='row4'><strong>Quoted Your Username in a Topic or Post</strong></td>
+	  <td width='20%' align='center' class='row4'><input type='checkbox' name='quoted_alerts' value='1' checked="checked" /></td>
+	  <td width='20%' align='center' class='row4'><input type='checkbox' name='qu_alerts_email' value='1' 0></td>
+	</tr>
+	<tr>
+	  <td align='left' width='60%' class='row4'><strong>@User Tagged You in a Topic or Post</strong></td>
+	  <td width='20%' align='center' class='row4'><input type='checkbox' name='utag_alerts' value='1' checked="checked" /></td>
+	  <td width='20%' align='center' class='row4'><input type='checkbox' name='utag_alerts_email'  value='1' checked="checked"></td>
+	</tr>	
+	<!-- Features yet to be developed -->	
+	<!--
+		<tr>
+		<td align='left' width='60%' class='row4'><strong>'Liked' your Topic or Post</strong></td>
+		  <td width='20%' align='center' class='row4'><input type='checkbox' name='liked_alerts' value='1' checked="checked" /></td>
+		  <td width='20%' align='center' class='row4'><input type='checkbox' name='lik_tp_alerts_email' value='1' 0></td>
+		</tr>
+		<tr>
+		  <td align='left' width='60%' class='row4'><strong>+/- Reputation To Your Profile</strong></td>
+		  <td width='20%' align='center' class='row4'><input type='checkbox' name='rep_alerts' value='1' checked="checked" /></td>
+		  <td width='20%' align='center' class='row4'><input type='checkbox' name='rep_alerts_email' value='1' 0></td>
+		</tr>
+		<tr>
+		  <td align='left' width='60%' class='row4'><strong>New Award/Badge Received</strong></td>
+		  <td width='20%' align='center' class='row4'><input type='checkbox' name='award_alerts' value='1' checked="checked" /></td>
+		  <td width='20%' align='center' class='row4'><input type='checkbox' name='award_alerts_email' value='1' 0></td>
+		</tr> 
+	-->
+	<tr>
+	  <td align='left' class='pformstrip' width='50%'>Setting</td>
+	  <td width='40%'  class='pformstrip' align='center' colspan='2'>Enabled</td>
+	</tr>
+		<tr>
+		  <td align='left' width='60%' class='row4'><strong>Push all alerts to my parent account (if subaccount)?</strong></td>
+		  <td width='20%' align='center' class='row4' colspan='2'><input type='checkbox' name='push_to_parent' value='1' checked="checked"></td>
+		</tr> 
+		<tr>
+		  <td align='left' width='60%' class='row4'><strong>Auto subscribe to topics you create for alert notifications?</strong></td>
+		  <td width='20%' align='center' class='row4' colspan='2'><input type='checkbox' name='auto_sub_t' value='1' 0></td>
+		</tr>
+		<tr>
+		  <td align='left' width='60%' class='row4'><strong>Mark all alerts as read upon viewing the alert menu?</strong></td>
+		  <td width='20%' align='center' class='row4' colspan='2'><input type='checkbox' name='mark_all_as_read' value='1' 0></td>
+		</tr> 		
+	</table>	
+	<div class="pformstrip" align="center"><input type="submit" value="Change my Alerts settings" class='forminput' /></div>
+	<!-- Features yet to be developed -->
+	<input type='hidden' name='liked_alerts' value='1' />
+	<input type='hidden' name='lik_tp_alerts_email' value='1'>
+	<input type='hidden' name='rep_alerts' value='1' />
+	<input type='hidden' name='rep_alerts_email' value='1'>
+	<input type='hidden' name='award_alerts' value='1' />
+	<input type='hidden' name='award_alerts_email' value='1'>
+</form> </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->

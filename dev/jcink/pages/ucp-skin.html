@@ -1,0 +1,42 @@
+<!-- |shared:ucp-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			     <script language='Javascript' type="text/javascript">
+  <!--
+	function do_preview() {
+		
+		var f = document.prefs.u_skin;
+		
+		if (f.options[f.selectedIndex].value == -1) {
+			return false;
+		}
+		
+		window.open( "index.php?s=&" + 'skinid='+f.options[f.selectedIndex].value, 'Preview', 'width=800,height=600,top=0,left=0,resizable=1,scrollbars=1,location=no,directories=no,status=no,menubar=no,toolbar=no');
+		
+	}
+  -->
+</script>
+
+<form action="index.php?auth_key=local-preview" method="post" name='prefs'>
+<input type='hidden' name='act' value='UserCP' />
+<input type='hidden' name='CODE' value='07' />
+<div class="pformstrip">Your Account Options</div>                
+<table width="100%">
+<tr>
+  <td width="50%">Please select a language for the board interface</td>
+  <td align='left' class='row2'><select name='u_language' class='forminput'>
+<option value='en' selected>English</option></select></td>
+</tr>
+</table>
+<div class="pformstrip">Board 'Skin'</div>                
+<table width="100%">
+<tr>
+  <td width="50%">You may choose a 'skin' to use.<br />This will change the way the board looks</td>
+  <td align='left' class='row2'><select name='u_skin' class='forminput'>
+<option value='1'><!-- |skin_name| --></option></select> &nbsp;&nbsp; <input type='button' value='Preview this skin' class='forminput' onclick='do_preview()' /></td>
+</tr>
+</table>
+<div class="pformstrip" align="center"><input type='submit' name='submit' value='Change my Account Options' class='forminput' /></div>
+</form> </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->

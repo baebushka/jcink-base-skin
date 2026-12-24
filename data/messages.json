@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "to": 1,
+    "from": 2,
+    "title": "Question about my application",
+    "date": "Today, 1:12 PM",
+    "read": false,
+    "body": "Hi! I just posted my application.<br /><br />Is it okay if my character <b>already knows</b> someone in the city, or should they be new in town?"
+  },
+  {
+    "id": 2,
+    "to": 1,
+    "from": 4,
+    "title": "Affiliation request",
+    "date": "Yesterday, 8:30 PM",
+    "read": true,
+    "body": "Hello! We'd love to affiliate with your board.<br /><br />Our button is ready whenever you are."
+  },
+  {
+    "id": 3,
+    "to": 1,
+    "from": 2,
+    "title": "Thread idea?",
+    "date": "Yesterday, 4:05 PM",
+    "read": true,
+    "body": "I had an idea for a thread: a power cut, a crowded diner, and nobody can leave.<br /><br /><i>Interested?</i>"
+  },
+  {
+    "id": 4,
+    "to": 2,
+    "from": 1,
+    "title": "Welcome to the board!",
+    "date": "Today, 9:05 AM",
+    "read": false,
+    "body": "Hi Jane, welcome! Send me a message if you need anything."
+  }
+]

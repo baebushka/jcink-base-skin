@@ -9,6 +9,7 @@ const { esc, inlineJson, PAGE_CSS, FORM_CSS, COPY_JS, radios, openFile } = requi
 const forums = require("./forums-page");
 const membersEditor = require("./members-page");
 const devToolbar = require("./dev-toolbar");
+const { listPages } = require("./captured-pages");
 const { toolbar } = devToolbar;
 
 const PORT = process.env.PORT || 3000;
@@ -559,6 +560,23 @@ ${pieces(skin).map(card).join("")}
 </script></body></html>`;
 }
 
+// ---- Every page the preview can show (/__pages) ----
+function pagesPage() {
+  const groups = new Map([["Built from your HTML Templates", [["Board index", "/"], ["Forum", "/index.php?showforum=1"], ["Topic", "/index.php?showtopic=1"], ["Profile", "/index.php?showuser=1"], ["Member list", "/index.php?act=Members"]]]]);
+  for (const p of Object.values(listPages())) groups.set(p.group, [...(groups.get(p.group) || []), [p.label, `/${p.address}`]]);
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All pages</title>
+<style>${PAGE_CSS}
+  .groups{columns:3 260px;column-gap:12px;margin-top:16px}
+  section{break-inside:avoid;padding:10px 12px}
+  section a{display:block;color:#7c3aed;padding:3px 0;text-decoration:none}
+  section a:hover{text-decoration:underline}
+</style></head><body><main>
+<h1>All pages</h1>
+<p>Every board page you can preview. Except for the first group, Jcink builds these itself, so only your wrapper, stylesheet and macros change how they look.</p>
+<div class="groups">${[...groups].map(([name, links]) => `<section><h2>${esc(name)}</h2>${links.map(([label, href]) => `<a href="${esc(href)}">${esc(label)}</a>`).join("")}</section>`).join("")}</div>
+</main></body></html>`;
+}
+
 const TYPES = { ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".jpg": "image/jpeg", ".gif": "image/gif", ".svg": "image/svg+xml", ".webp": "image/webp" };
 const clients = new Set();
 
@@ -599,10 +617,11 @@ http
       if (p === "/__fields") return send(res, 200, "text/html; charset=utf-8", fieldsPage());
       if (p === "/__forums") return send(res, 200, "text/html; charset=utf-8", forums.page());
       if (p === "/__members") return send(res, 200, "text/html; charset=utf-8", membersEditor.page());
+      if (p === "/__pages") return send(res, 200, "text/html; charset=utf-8", pagesPage());
       if (p === "/__skin.xml") return send(res, 200, "application/xml", skinXml());
       if (p === "/__templates.xml") return send(res, 200, "application/xml", templatesXml());
-      // Jcink's default images live on its CDN.
-      if (p.startsWith("/style_images/")) {
+      // Jcink's default images and scripts live on its CDN.
+      if (p.startsWith("/style_images/") || p.startsWith("/html/")) {
         res.writeHead(302, { Location: `https://files.jcink.net${p}` });
         return res.end();
       }
@@ -624,7 +643,7 @@ http
       send(res, 500, "text/html; charset=utf-8", `<pre style="padding:16px;color:#b00">${esc(err.message)}\n\n${esc(err.stack)}</pre><script>new EventSource("/__live").onmessage=()=>location.reload()</script>`);
     }
   })
-  .listen(PORT, () => console.log(`Jcink preview: http://localhost:${PORT}\nCopy to Jcink: http://localhost:${PORT}/__copy\nMember groups: http://localhost:${PORT}/__groups\nProfile fields: http://localhost:${PORT}/__fields\nForums: http://localhost:${PORT}/__forums\nMembers: http://localhost:${PORT}/__members`));
+  .listen(PORT, () => console.log(`Jcink preview: http://localhost:${PORT}\nCopy to Jcink: http://localhost:${PORT}/__copy\nAll pages: http://localhost:${PORT}/__pages\nMember groups: http://localhost:${PORT}/__groups\nProfile fields: http://localhost:${PORT}/__fields\nForums: http://localhost:${PORT}/__forums\nMembers: http://localhost:${PORT}/__members`));
 
 // Stylesheet edits swap in place; anything else reloads the page.
 let timer;
