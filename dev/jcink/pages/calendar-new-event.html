@@ -1,0 +1,588 @@
+<script language="javascript1.2" type="text/javascript">
+<!--
+var MessageMax  = "1024000";
+var Override    = "";
+MessageMax      = parseInt(MessageMax);
+
+if ( MessageMax < 0 )
+{
+	MessageMax = 0;
+}
+	
+function emo_pop()
+{
+  window.open('index.php?act=legends&CODE=emoticons&s=','Legends','width=250,height=500,resizable=yes,scrollbars=yes'); 
+}
+function bbc_pop()
+{
+  window.open('index.php?act=legends&CODE=bbcode&s=','Legends','width=700,height=500,resizable=yes,scrollbars=yes'); 
+}	
+function CheckLength() {
+
+	p = document.REPLIER.Post.value;
+	word_count = p.split(" ").length;
+	
+	MessageLength  = document.REPLIER.Post.value.length;
+	
+	message  = "";
+		if (MessageMax > 0) {
+			message = "Post: The maximum allowed length is " + MessageMax + " characters.";
+		} else {
+			message = "";
+		}
+		
+		alert(message + MessageLength + " characters, " + word_count + " words");
+}
+	
+	function ValidateForm(isMsg) {
+		MessageLength  = document.REPLIER.Post.value.length;
+		errors = "";
+		
+		if (isMsg == 1)
+		{
+			if (document.REPLIER.msg_title.value.length < 2)
+			{
+				errors = "You must enter a message title";
+			}
+		}
+	
+		if (MessageLength < 2) {
+			 errors = "You must enter a message to post!";
+		}
+		if (MessageMax !=0) {
+			if (MessageLength > MessageMax) {
+				errors = "The maximum allowed length is " + MessageMax + " characters. Current Characters: " + MessageLength;
+			}
+		}
+		if (errors != "" && Override == "") {
+			alert(errors);
+			return false;
+		} else {
+			document.REPLIER.submit.disabled = true;
+			return true;
+		}
+	}
+	
+	// IBC Code stuff
+
+	var text_enter_url      = "Enter the complete URL for the hyperlink";
+	var text_enter_url_name = "Enter the title of the webpage";
+	var text_enter_image    = "Enter the complete URL for the image";
+	var text_enter_email    = "Enter the email address";
+	var text_enter_flash    = "Enter the URL to the Flash movie.";
+	var text_code           = "Usage: [CODE] Your Code Here.. [/CODE]";
+	var text_quote          = "Usage: [QUOTE] Your Quote Here.. [/QUOTE]";
+	var error_no_url        = "You must enter a URL";
+	var error_no_title      = "You must enter a title";
+	var error_no_email      = "You must enter an email address";
+	var error_no_width      = "You must enter a width";
+	var error_no_height     = "You must enter a height";
+	var prompt_start        = "Enter the text to be formatted";
+	
+	var help_bold           = "Insert Bold Text (alt + b)";
+	var help_italic         = "Insert Italic Text (alt + i)";
+	var help_under          = "Insert Underlined Text (alt + u)";
+	var help_font           = "Insert Font Face tags";
+	var help_size           = "Insert Font Size tags";
+	var help_color          = "Insert Font Color tags";
+	var help_close          = "Close all open tags";
+	var help_url            = "Insert Hyperlink (alt+ h)";
+	var help_img            = "Image (alt + g) [img]http://www.dom.com/img.gif[/img]";
+	var help_email          = "Insert Email Address (alt + e)";
+	var help_quote          = "Insert Quoted Text (alt + q)";
+	var help_list           = "Create a list (alt + l)";
+	var help_code           = "Insert Monotype Text (alt + p)";
+	var help_click_close    = "Click button again to close";
+	var list_prompt         = "Enter a list item. Click 'cancel' or leave blank to end the list";
+	
+	
+	//-->
+</script>
+
+<form action='index.php?act=calendar&amp;code=addnewevent' method='post' name='REPLIER' onSubmit='return ValidateForm()'><script language='Javascript' type='text/javascript'>
+	<!--
+	function PopUp(url, name, width,height,center,resize,scroll,posleft,postop) {
+		if (posleft != 0) { x = posleft }
+		if (postop  != 0) { y = postop  }
+	
+		if (!scroll) { scroll = 1 }
+		if (!resize) { resize = 1 }
+	
+		if ((parseInt (navigator.appVersion) >= 4 ) && (center)) {
+		  X = (screen.width  - width ) / 2;
+		  Y = (screen.height - height) / 2;
+		}
+		if (scroll != 0) { scroll = 1 }
+	
+		var Win = window.open( url, name, 'width='+width+',height='+height+',top='+Y+',left='+X+',resizable='+resize+',scrollbars='+scroll+',location=no,directories=no,status=no,menubar=no,toolbar=no');
+	 }
+
+	function changeDiv(id, method)
+	{
+		var itm = null;
+		if (document.getElementById) {
+			itm = document.getElementById(id);
+		} else if (document.all)     {
+			itm = document.all[id];
+		} else if (document.layers)   {
+			itm = document.layers[id];
+		}
+		
+		if (itm.style)
+		{
+			if ( method == 'show' )
+			{
+				itm.style.display = "";
+			}
+			else
+			{
+				itm.style.display = "none";
+			}
+		}
+		else
+		{
+			itm.visibility = "show";
+		}
+	}
+	
+	function selecttype()
+	{
+		
+		if ( document.REPLIER.eventtype[1].checked == true )
+		{
+			// Ranged date...
+			
+			changeDiv( 'rangeshow', 'show' );
+			changeDiv( 'rangehide', 'none' );
+			changeDiv( 'recurshow', 'none' );
+			changeDiv( 'recurhide', 'show' );
+		}
+		else if ( document.REPLIER.eventtype[2].checked == true )
+		{
+			// Repeating event
+			
+			changeDiv( 'rangeshow', 'none' );
+			changeDiv( 'rangehide', 'show' );
+			changeDiv( 'recurshow', 'show' );
+			changeDiv( 'recurhide', 'none' );
+		}
+		else
+		{
+			changeDiv( 'rangeshow', 'none' );
+			changeDiv( 'rangehide', 'show' );
+			changeDiv( 'recurshow', 'none' );
+			changeDiv( 'recurhide', 'show' );
+		}
+	}
+	
+	function changeColour(BOXid, val)
+	{
+		document.all.BOXid.style.backgroundColor = val;
+	}
+	//-->
+</script>
+
+<table class='tableborder' cellpadding="0" cellspacing="0" width="100%">
+<tr>
+ <td class='maintitle' colspan="2">&nbsp;&nbsp;Add New Event</td>
+</tr>
+        
+<tr> 
+          <td class="pformleft"><strong>Event Title</strong></td>
+          <td class="pformright"><input type='text' size='40' maxlength='255' name='event_title' class='forminput' value='' /></td>
+        </tr><tr> 
+          <td class="pformleft" valign='top'><strong>Date for Event</strong></td>
+          <td class="pformright">
+          	<table cellpadding='3'>
+          	<tr>
+          	 <td><input type='radio' name='eventtype' id='single' onclick='selecttype();' class='radiobutton' value='single' checked="checked"><strong><label for='single'>Event On/Starts</label></strong></td>
+          	 <td><select name='e_day' class='forminput'>	<option value='1'>1
+	<option value='2'>2
+	<option value='3'>3
+	<option value='4'>4
+	<option value='5'>5
+	<option value='6'>6
+	<option value='7'>7
+	<option value='8'>8
+	<option value='9'>9
+	<option value='10'>10
+	<option value='11'>11
+	<option value='12'>12
+	<option value='13'>13
+	<option value='14'>14
+	<option value='15'>15
+	<option value='16'>16
+	<option value='17'>17
+	<option value='18'>18
+	<option value='19'>19
+	<option value='20'>20
+	<option value='21'>21
+	<option value='22'>22
+	<option value='23'>23
+	<option value='24' selected>24
+	<option value='25'>25
+	<option value='26'>26
+	<option value='27'>27
+	<option value='28'>28
+	<option value='29'>29
+	<option value='30'>30
+	<option value='31'>31
+</select>&nbsp;&nbsp;<select name='e_month' class='forminput'>	<option value='1'>January
+	<option value='2'>February
+	<option value='3'>March
+	<option value='4'>April
+	<option value='5'>May
+	<option value='6'>June
+	<option value='7'>July
+	<option value='8'>August
+	<option value='9'>September
+	<option value='10'>October
+	<option value='11'>November
+	<option value='12' selected>December
+</select>&nbsp;&nbsp;<select name='e_year' class='forminput'>	<option value='2006'>2006
+	<option value='2007'>2007
+	<option value='2008'>2008
+	<option value='2009'>2009
+	<option value='2010'>2010
+	<option value='2011'>2011
+	<option value='2012'>2012
+	<option value='2013'>2013
+	<option value='2014'>2014
+	<option value='2015'>2015
+	<option value='2016'>2016
+	<option value='2017'>2017
+	<option value='2018'>2018
+	<option value='2019'>2019
+	<option value='2020'>2020
+	<option value='2021'>2021
+	<option value='2022'>2022
+	<option value='2023'>2023
+	<option value='2024'>2024
+	<option value='2025'>2025
+	<option value='2026' selected>2026
+	<option value='2027'>2027
+	<option value='2028'>2028
+	<option value='2029'>2029
+	<option value='2030'>2030
+	<option value='2031'>2031
+	<option value='2032'>2032
+	<option value='2033'>2033
+	<option value='2034'>2034
+	<option value='2035'>2035
+	<option value='2036'>2036
+</select></td>
+          	</tr>
+          	<tr>
+          	 <td><input type='radio' name='eventtype' id='range' onclick='selecttype();' class='radiobutton' value='range'><strong><label for='range'>Ranged Event...</label></strong></td>
+          	 <td>
+          	    <div id='rangeshow' style='display:none'>
+          	      <table cellpadding='3'>
+          	       <tr>
+          	        <td><strong>Ends</strong></td>
+          	        <td><select name='end_day' class='forminput'>	<option value='1'>1
+	<option value='2'>2
+	<option value='3'>3
+	<option value='4'>4
+	<option value='5'>5
+	<option value='6'>6
+	<option value='7'>7
+	<option value='8'>8
+	<option value='9'>9
+	<option value='10'>10
+	<option value='11'>11
+	<option value='12'>12
+	<option value='13'>13
+	<option value='14'>14
+	<option value='15'>15
+	<option value='16'>16
+	<option value='17'>17
+	<option value='18'>18
+	<option value='19'>19
+	<option value='20'>20
+	<option value='21'>21
+	<option value='22'>22
+	<option value='23'>23
+	<option value='24' selected>24
+	<option value='25'>25
+	<option value='26'>26
+	<option value='27'>27
+	<option value='28'>28
+	<option value='29'>29
+	<option value='30'>30
+	<option value='31'>31
+</select>&nbsp;&nbsp;<select name='end_month' class='forminput'>	<option value='1'>January
+	<option value='2'>February
+	<option value='3'>March
+	<option value='4'>April
+	<option value='5'>May
+	<option value='6'>June
+	<option value='7'>July
+	<option value='8'>August
+	<option value='9'>September
+	<option value='10'>October
+	<option value='11'>November
+	<option value='12' selected>December
+</select>&nbsp;&nbsp;<select name='end_year' class='forminput'>	<option value='2006'>2006
+	<option value='2007'>2007
+	<option value='2008'>2008
+	<option value='2009'>2009
+	<option value='2010'>2010
+	<option value='2011'>2011
+	<option value='2012'>2012
+	<option value='2013'>2013
+	<option value='2014'>2014
+	<option value='2015'>2015
+	<option value='2016'>2016
+	<option value='2017'>2017
+	<option value='2018'>2018
+	<option value='2019'>2019
+	<option value='2020'>2020
+	<option value='2021'>2021
+	<option value='2022'>2022
+	<option value='2023'>2023
+	<option value='2024'>2024
+	<option value='2025'>2025
+	<option value='2026' selected>2026
+	<option value='2027'>2027
+	<option value='2028'>2028
+	<option value='2029'>2029
+	<option value='2030'>2030
+	<option value='2031'>2031
+	<option value='2032'>2032
+	<option value='2033'>2033
+	<option value='2034'>2034
+	<option value='2035'>2035
+	<option value='2036'>2036
+</select></td>
+          	       </tr>
+          	       <tr>
+          	       	<td><strong>Background</strong></td>
+          	       	<td><select name='bg' class='forminput' onchange="document.REPLIER.stylebg.style.backgroundColor = this.options[this.selectedIndex].value;"><option value='white'>white</option>
+<option value='black'>black</option>
+<option value='aliceblue'>aliceblue</option>
+<option value='lightslategray'>lightslategray</option>
+<option value='blue'>blue</option>
+<option value='gray'>gray</option>
+<option value='yellow'>yellow</option>
+<option value='orange'>orange</option>
+<option value='red'>red</option>
+<option value='lightblue'>lightblue</option>
+<option value='darkblue' selected="selected">darkblue</option>
+<option value='aqua'>aqua</option>
+<option value='green'>green</option>
+<option value='lime'>lime</option>
+<option value='maroon'>maroon</option>
+<option value='navy'>navy</option>
+<option value='silver'>silver</option>
+<option value='teal'>teal</option>
+</select> <input type='text' name='style' size='5' readonly='readonly' id='stylebg' style='border:2px inset black;' /></td>
+          	       </tr>
+          	       <tr>
+          	       	<td><strong>Text</strong></td>
+          	       	<td><select name='ft' class='forminput' onchange="document.REPLIER.styleft.style.backgroundColor = this.options[this.selectedIndex].value;"><option value='white' selected="selected">white</option>
+<option value='black'>black</option>
+<option value='aliceblue'>aliceblue</option>
+<option value='lightslategray'>lightslategray</option>
+<option value='blue'>blue</option>
+<option value='gray'>gray</option>
+<option value='yellow'>yellow</option>
+<option value='orange'>orange</option>
+<option value='red'>red</option>
+<option value='lightblue'>lightblue</option>
+<option value='darkblue'>darkblue</option>
+<option value='aqua'>aqua</option>
+<option value='green'>green</option>
+<option value='lime'>lime</option>
+<option value='maroon'>maroon</option>
+<option value='navy'>navy</option>
+<option value='silver'>silver</option>
+<option value='teal'>teal</option>
+</select> <input type='text' name='style2' size='5' readonly='readonly' id='styleft' style='border:2px inset black;' /></td>
+          	       </tr>
+          	      </table>
+          	    </div>
+          	    <div id='rangehide' style='display:show'>------------</div>
+          	 </td>
+          	</tr>
+          	<tr>
+          	 <td><input type='radio' name='eventtype' id='recur'  onclick='selecttype();' class='radiobutton' value='recur' ><strong><label for='recur'>Recurring Event...</label></strong></td>
+          	 <td>
+          	     <div id='recurshow' style='display:none'>
+          	     	<strong>Every</strong> <select name='recur_unit' class='forminput'><option value='w'>Week</option><option value='m'>Month</option><option value='y'>Year</option></select>
+          	     	<strong>Until</strong> <select name='recend_day' class='forminput'>	<option value='1'>1
+	<option value='2'>2
+	<option value='3'>3
+	<option value='4'>4
+	<option value='5'>5
+	<option value='6'>6
+	<option value='7'>7
+	<option value='8'>8
+	<option value='9'>9
+	<option value='10'>10
+	<option value='11'>11
+	<option value='12'>12
+	<option value='13'>13
+	<option value='14'>14
+	<option value='15'>15
+	<option value='16'>16
+	<option value='17'>17
+	<option value='18'>18
+	<option value='19'>19
+	<option value='20'>20
+	<option value='21'>21
+	<option value='22'>22
+	<option value='23'>23
+	<option value='24' selected>24
+	<option value='25'>25
+	<option value='26'>26
+	<option value='27'>27
+	<option value='28'>28
+	<option value='29'>29
+	<option value='30'>30
+	<option value='31'>31
+</select><select name='recend_month' class='forminput'>	<option value='1'>January
+	<option value='2'>February
+	<option value='3'>March
+	<option value='4'>April
+	<option value='5'>May
+	<option value='6'>June
+	<option value='7'>July
+	<option value='8'>August
+	<option value='9'>September
+	<option value='10'>October
+	<option value='11'>November
+	<option value='12' selected>December
+</select>&nbsp;&nbsp;<select name='recend_year' class='forminput'>	<option value='2006'>2006
+	<option value='2007'>2007
+	<option value='2008'>2008
+	<option value='2009'>2009
+	<option value='2010'>2010
+	<option value='2011'>2011
+	<option value='2012'>2012
+	<option value='2013'>2013
+	<option value='2014'>2014
+	<option value='2015'>2015
+	<option value='2016'>2016
+	<option value='2017'>2017
+	<option value='2018'>2018
+	<option value='2019'>2019
+	<option value='2020'>2020
+	<option value='2021'>2021
+	<option value='2022'>2022
+	<option value='2023'>2023
+	<option value='2024'>2024
+	<option value='2025'>2025
+	<option value='2026' selected>2026
+	<option value='2027'>2027
+	<option value='2028'>2028
+	<option value='2029'>2029
+	<option value='2030'>2030
+	<option value='2031'>2031
+	<option value='2032'>2032
+	<option value='2033'>2033
+	<option value='2034'>2034
+	<option value='2035'>2035
+	<option value='2036'>2036
+</select>
+          	     </div>
+          	     <div id='recurhide' style='display:show'>------------</div>
+          	 </td>
+			</tr>
+			</table>
+          </td>
+        </tr><tr> 
+          <td class="pformleft"><strong>Type of Event</strong></td>
+          <td class="pformright"><select name='e_type' class='forminput'><option value='public'>Public Event (Viewable by all)</option><option value='private'>Personal Event (Viewable by you only)</option></select></td>
+        </tr><tr> 
+          <td class="pformleft"><b>Admin Option</b> (only applies to public events)<br />Click on which groups can see this event (Admin group always selected), or leave alone so all groups can see this event.<br />Multiple group selection allowed</td>
+          <td class="pformright"><select name='e_groups[]' class='forminput' size='5' multiple><!-- |group_options| --></select></td>
+        </tr> <tr id='code-buttons-header'>
+   <td class='pformstrip' colspan="2">Code Buttons</td>
+ </tr>
+ <tr id='code-buttons'>
+   <td class='pformleft'>
+	   <input type='radio' class='radiobutton' name='bbmode' value='ezmode' onclick='setmode(this.value)' />&nbsp;<b>Guided Mode</b><br />
+	   <input type='radio' class='radiobutton' name='bbmode' value='normal' onclick='setmode(this.value)' checked="checked" />&nbsp;<b>Normal Mode</b>
+	   <script type='text/javascript' src='//files.jcink.net/html/jbfcode.js'></script>
+   </td>
+   <td class='pformright'>
+	<span id='bbcode-buttons'>
+	   <input type='button' accesskey='b' value=' B '       onclick='simpletag("B")' class='codebuttons' name='B' style="font-weight:bold" onmouseover="hstat('bold')" />
+	   <input type='button' accesskey='i' value=' I '       onclick='simpletag("I")' class='codebuttons' name='I' style="font-style:italic" onmouseover="hstat('italic')" />
+	   <input type='button' accesskey='u' value=' U '       onclick='simpletag("U")' class='codebuttons' name='U' style="text-decoration:underline" onmouseover="hstat('under')" />
+
+	   <select name='ffont' class='codebuttons' onchange="alterfont(this.options[this.selectedIndex].value, 'FONT')"  onmouseover="hstat('font')">
+	   <option value='0'>FONT</option>
+	   <option value='Arial' style='font-family:Arial'>Arial</option>
+	   <option value='Times' style='font-family:Times'>Times</option>
+	   <option value='Courier' style='font-family:Courier'>Courier</option>
+	   <option value='Impact' style='font-family:Impact'>Impact</option>
+	   <option value='Geneva' style='font-family:Geneva'>Geneva</option>
+	   <option value='Optima' style='font-family:Optima'>Optima</option>
+	   </select><select name='fsize' class='codebuttons' onchange="alterfont(this.options[this.selectedIndex].value, 'SIZE')" onmouseover="hstat('size')">
+	   <option value='0'>SIZE</option>
+	   <option value='1'>Small</option>
+	   <option value='7'>Large</option>
+	   <option value='14'>Largest</option>
+	   </select><select name='fcolor' class='codebuttons' onchange="alterfont(this.options[this.selectedIndex].value, 'COLOR')" onmouseover="hstat('color')">
+	   <option value='0'>COLOR</option>
+	   <option value='blue' style='color:blue'>Blue</option>
+	   <option value='red' style='color:red'>Red</option>
+	   <option value='purple' style='color:purple'>Purple</option>
+	   <option value='orange' style='color:orange'>Orange</option>
+	   <option value='yellow' style='color:yellow'>Yellow</option>
+	   <option value='gray' style='color:gray'>Gray</option>
+	   <option value='green' style='color:green'>Green</option>
+	   </select>
+	   <select name='talign' class='codebuttons' onchange="alterfont(this.options[this.selectedIndex].value, 'ALIGN')"  onmouseover="hstat('ALIGN')">
+	   <option value=''>ALIGN</option>	  
+	   <option value='left'>Left</option>
+	   <option value='center'>Center</option>
+	   <option value='right'>Right</option>
+	   </select>
+	   &nbsp; <a href='javascript:closeall();' onmouseover="hstat('close')">Close all Tags</a>
+	   <br />
+	   <input type='button' accesskey='h' value=' LINK ' onclick='tag_url()'            class='codebuttons' name='url' onmouseover="hstat('url')" />
+	   <input type='button' accesskey='g' value=' IMG '     onclick='tag_image()'          class='codebuttons' name='img' onmouseover="hstat('img')" />
+	   <input type='button' accesskey='e' value=' @TAG  '   onclick='tag_username()'     class='codebuttons' name='taguser' onmouseover="hstat('taguser')" />
+	   <input type='button' accesskey='q' value=' QUOTE '   onclick='simpletag("QUOTE")'   class='codebuttons' name='QUOTE' onmouseover="hstat('quote')" />
+	   <input type='button' accesskey='p' value=' CODE '    onclick='simpletag("CODE")'    class='codebuttons' name='CODE' onmouseover="hstat('code')" />
+	   <input type='button' accesskey='l' value=' LIST '     onclick='tag_list()'          class='codebuttons' name="LIST" onmouseover="hstat('list')" />
+	   <!--<input type='button' accesskey='l' value=' SQL '     onclick='simpletag("SQL")'     class='codebuttons' name='SQL'>
+	   <input type='button' accesskey='t' value=' HTML '    onclick='simpletag("HTML")'    class='codebuttons' name='HTML'>-->
+	   
+	   <input type='button' class='codebuttons' value=' HIDE ' onclick="document.forms['REPLIER'].elements['Post'].value=document.forms['REPLIER'].elements['Post'].value+'[HIDE][/HIDE]'">
+	   </span>
+	   <br />
+	   Open Tags:&nbsp;<input type='text' name='tagcount' size='3' maxlength='3' style='font-size:10px;font-family:verdana,arial;border:0px;font-weight:bold;' readonly="readonly" class='row1' value="0" />
+	   &nbsp;<input type='text' name='helpbox' size='50' maxlength='120' style='width:auto;font-size:10px;font-family:verdana,arial;border:0px' readonly="readonly" class='row1' value="Hint: Use Guided Mode for helpful prompts" />
+	</td>
+   </tr>
+   <tr id='enter-your-post-header'>
+     <td colspan="2" class='pformstrip'>Enter your Post</td>
+   </tr>
+   <tr id='enter-your-post'>
+     <td class='pformleft' align='center'>
+	   <!--SMILIE TABLE-->
+	   <br /><div class='desc'><strong><a href='javascript:CheckLength()'>Check Post Length</a> &middot; <a href='javascript:bbc_pop()'>BB Code Help</a></strong></div>
+     </td>
+     <td class="pformright" valign='top'>
+  	
+		<textarea cols='80' rows='20' name='Post' tabindex='3' class='textinput'></textarea>
+
+		</td>
+   </tr>
+   <tr id='post-options'>
+	<td class='pformleft'><b>Post Options</b></td>
+	<td class='pformright'>
+	 <input type='checkbox' name='enableemo' class='checkbox' value='yes' checked="checked" />&nbsp;<b>Enable</b> emoticons?
+	 <!--IBF.SIG-->
+	 <!--IBF.TRACK-->
+	</td>
+   </tr> <tr>
+  <td class='pformstrip' align='center' style='text-align:center' colspan="2"><input type="submit" name="submit" value="Add Calendar Event" tabindex='4' class='forminput'></td>
+</tr>
+</table>
+</form>
+<br />
+<br clear="all" />

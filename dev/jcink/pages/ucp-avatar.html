@@ -1,0 +1,110 @@
+<!-- |shared:ucp-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			     <script langauge='javascript' type="text/javascript">
+<!--
+var url_input      = "https://";
+var remove_pressed = 0;
+
+
+function select_url() {
+  restore_it();
+}
+
+function select_upload() {
+  
+  try
+  {
+	  if ( document.creator.url_avatar.value != "" ) {
+		  url_input = document.creator.url_avatar.value;
+	  }
+	
+	  document.creator.url_avatar.value = "";
+  }
+  catch(nourl)
+  {
+  	  return true;
+  }
+}
+
+
+function restore_it()
+{
+	if (url_input != "")
+	{
+		document.creator.url_avatar.value = url_input;
+	}
+}
+
+function checkform()
+{
+	if ( remove_pressed != 1 )
+	{
+		return true;
+	}
+	else
+	{
+		fcheck = confirm("Remove your avatar?");
+		if ( fcheck == true )
+		{
+			return true;
+		}
+		else
+		{
+			return false;
+		}
+	}
+}
+  
+//-->
+</script>
+<div class="pformstrip">Your Avatar Settings</div>
+<p>Your avatar must be no bigger than 160 pixels by 160 pixels in size. Uploaded avatars from your computer must be no larger than 1024 KB.<br />The following file types are allowed: <strong>gif .jpeg .jpg .swf .png</strong></p>
+<div class="pformstrip">Your Current Avatar</div>
+<div class="tablepad" align="center"><br />No avatar selected </div>
+
+<div id='gallery_form'>
+<div class="pformstrip">Pre-installed avatars</div>
+<form action='index.php?act=UserCP&amp;CODE=getgallery' method='post'>
+<table class='tablebasic' cellpadding='4'>
+<tr>
+ <td class='pformleft'>Choose an avatar from one of our galleries</td>
+ <td class='pformright'><select name='av_cat' class='forminput'>
+<option value='-'>No galleries available</option>
+</select>
+&nbsp;&nbsp;<input type="submit" value="Go!" name="submit" class="forminput" /></td>
+</tr>
+</table>
+</form>
+</div>
+
+<form action='index.php?auth_key=local-preview' method='post'  enctype='multipart/form-data' name='creator' onsubmit="return checkform();">
+<input type='hidden' name='act' value='UserCP' />
+<input type='hidden' name='CODE' value='25' />
+<input type='hidden' name='MAX_FILE_SIZE' value='1048576' />
+<div class="pformstrip">Your image avatars</div>
+<table class='tablebasic' cellpadding='4'>
+<tr>
+  <td class='pformleft'>Enter a URL to an online avatar image</td>
+  <td class='pformright'><input type='text' size='40' maxlength='128' name='url_avatar' value='https://' class='forminput' placeholder="https://" onfocus='select_url()' />&nbsp;&nbsp;(<a href='javascript:restore_it()'>Restore</a>)</td>
+</tr>
+</table>
+<table class='tablebasic' cellpadding='4'>
+<tr>
+  <td class='pformleft'>Upload a new image from your computer</td>
+  <td class='pformright'><input type='file' size='30' name='upload_avatar' class='forminput' onfocus='select_upload()' onclick='select_upload()' accept='.gif,.jpeg,.jpg,.png' /></td>
+</tr>
+</table>
+<table class='tablebasic' cellpadding='4'>
+<tr>
+ <td class='pformleft'>&nbsp;</td>
+ <td class='pformright'><strong>Image Scale On</strong><br />(This will scale the image down for you if it's too big in pixel size)</td>
+</tr>
+</table>
+<div align="center" class="pformstrip">
+  <input type="submit" name="submit" value="Update Avatar" class='forminput' />
+  <input type="submit" name="remove" onclick="remove_pressed=1;" value="Remove Avatar" class='forminput' />
+</div>
+</form> </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->

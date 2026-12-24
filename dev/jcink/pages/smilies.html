@@ -1,0 +1,54 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml"> 
+ <head> 
+  <meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />   
+  <title>Emoticons</title>
+  <% CSS %>
+ </head>
+ <script language='JavaScript' type="text/javascript">
+ <!--
+ function buddy_pop() { window.open('index.php?act=buddy&s=','BrowserBuddy','width=250,height=500,resizable=yes,scrollbars=yes'); }
+ function chat_pop(cw,ch)  { window.open('index.php?s=&act=chat&pop=1','Chat','width='+cw+',height='+ch+',resizable=yes,scrollbars=yes'); }
+ function multi_page_jump( url_bit, total_posts, per_page )
+ {
+ pages = 1; cur_st = parseInt(""); cur_page  = 1;
+ if ( total_posts % per_page == 0 ) { pages = total_posts / per_page; }
+  else { pages = Math.ceil( total_posts / per_page ); }
+ msg = "Please enter a page number to jump to between 1 and" + " " + pages;
+ if ( cur_st > 0 ) { cur_page = cur_st / per_page; cur_page = cur_page -1; }
+ show_page = 1;
+ if ( cur_page < pages )  { show_page = cur_page + 1; }
+ if ( cur_page >= pages ) { show_page = cur_page - 1; }
+  else { show_page = cur_page + 1; }
+ userPage = prompt( msg, show_page );
+ if ( userPage > 0  ) {
+	 if ( userPage < 1 )     {    userPage = 1;  }
+	 if ( userPage > pages ) { userPage = pages; }
+	 if ( userPage == 1 )    {     start = 0;    }
+	 else { start = (userPage - 1) * per_page; }
+	 window.location = url_bit + "&st=" + start;
+ }
+ }
+ //-->
+ </script>
+ <body id='emoticons_popup'>
+ <div style='text-align:left'>
+ <script language='javascript'>
+<!--
+	function add_smilie(code)
+	{
+		opener.document.REPLIER.Post.value += ' ' + code + ' ';
+		//return true;
+	}
+//-->
+</script><div class='tableborder'>
+  <div class='maintitle'>Emoticons</div>
+  <table class='tablebasic' cellspacing='1' cellpadding='4'>
+  <tr>
+	 <td width='50%' align='center' class='pformstrip' valign='middle'>Code</td>
+	 <td width='50%' align='center' class='pformstrip' valign='middle'>Image</td>
+  </tr>	  </table>
+	</div>
+ </div>
+ </body>
+</html>

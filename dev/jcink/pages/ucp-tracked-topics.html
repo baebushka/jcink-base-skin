@@ -1,0 +1,80 @@
+<!-- |shared:ucp-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			     <!-- inbox folder -->
+  <script language='JavaScript' type='text/javascript'>
+  <!--
+  function CheckAll(cb) {
+	  var fmobj = document.mutliact;
+	  for (var i=0;i<fmobj.elements.length;i++) {
+		  var e = fmobj.elements[i];
+		  if ((e.name != 'allbox') && (e.type=='checkbox') && (!e.disabled)) {
+			  e.checked = fmobj.allbox.checked;
+		  }
+	  }
+  }
+  function CheckCheckAll(cb) {	
+	  var fmobj = document.mutliact;
+	  var TotalBoxes = 0;
+	  var TotalOn = 0;
+	  for (var i=0;i<fmobj.elements.length;i++) {
+		  var e = fmobj.elements[i];
+		  if ((e.name != 'allbox') && (e.type=='checkbox')) {
+			  TotalBoxes++;
+			  if (e.checked) {
+				  TotalOn++;
+			  }
+		  }
+	  }
+	  if (TotalBoxes==TotalOn) {fmobj.allbox.checked=true;}
+	  else {fmobj.allbox.checked=false;}
+  }
+  //-->
+  </script>
+
+<div class='pformstrip'>Current Subscriptions <span style="float: right;">Sort by: [ <a href='index.php?act=UserCP&amp;CODE=26&amp;sort_by=last_post'>Last Post</a> | <a href='index.php?act=UserCP&amp;CODE=26&amp;f=all'>Forum & Last Post</a> ]</span></div>
+
+
+<form action="index.php?" name='mutliact' method="post">
+<input type='hidden' name='act' value='UserCP' />
+<input type='hidden' name='CODE' value='27' />
+
+<br />
+<div align="center" class="tableborder">
+<table width="100%" cellspacing="1" cellpadding="4">
+<tr>
+  <td class='titlemedium' align='left' width='5%'>&nbsp;</td>
+  <th class='titlemedium' align='left' width='55%'>Topic</th>
+  <th class='titlemedium' align='center' width='5%'>Replies</th>
+  <th class='titlemedium' align='center' width='5%'>Views</th>
+  <th class='titlemedium' align='left' width='25%'>Last Post</th>
+  <td align='center' width='5%' class='titlemedium'><input name="allbox" type="checkbox" value="Check All" onClick="CheckAll();"></td>
+</tr>                 <tr>
+                   <td class='row3' align='center' colspan='6'>There are no subscriptions to show, try selecting a less restrictive date range</td>
+                 </tr><tr>
+ <td align='center' class='titlemedium' valign='middle' colspan='6'><input type='submit' class='forminput' value='Unsubscribe'>&nbsp;&nbsp;with selected</td>
+</tr>
+</table>
+</div>
+</form>
+
+<div align="right" style="padding:5px"><i>Subscribed areas are delivered as email or alert notifications per your preferences.</i></div>
+<div align="right" style="padding:5px">
+ 	<form action='index.php?act=UserCP&amp;CODE=26' method='post'>
+	<input type='hidden' name='sort_by' value=''>
+ 	Show topics from: <select class='forminput' name='datecut'><option value='1'>Last day</option>
+<option value='1'>Last 1 days</option>
+<option value='7'>Last 7 days</option>
+<option value='14'>Last 14 days</option>
+<option value='21'>Last 21 days</option>
+<option value='30' selected>Last 30 days</option>
+<option value='60'>Last 60 days</option>
+<option value='90'>Last 90 days</option>
+<option value='365'>Last 365 days</option>
+<option value='1000'>the beginning</option>
+</select>
+ 	<input type='submit' class='forminput' value='Go'>
+ 	</form>
+</div> </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->

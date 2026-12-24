@@ -1,0 +1,85 @@
+<script language='Javascript' type="text/javascript">
+<!--
+function checkvalues() {
+   f = document.dateline;
+   if (f.st_day.value < f.end_day.value) {
+	   alert("You cannot search for active topics using those dates. The first date MUST be older than the second date.");
+	   return false;
+   }
+   if (f.st_day.value == f.end_day.value) {
+	   alert("You cannot search for active topics using those dates. The first date MUST be older than the second date.");
+	   return false;
+   }
+}
+-->
+</script>
+<br />
+<form action='index.php?act=Search&amp;CODE=getactive' method='post' name='dateline' onsubmit='return checkvalues();'>
+<div class="pagelinks"></div>
+<div align="right" style="width:35%;text-align:center;margin-right:0;margin-left:auto">
+ <fieldset class="search">
+   <legend><strong>Show me active topics posted...</strong></legend>
+   <label for='st_day'>From</label>&nbsp;
+   <select name='st_day' id='st_day' class='forminput'>
+	<option value='s1'>Yesterday</option>
+	<option value='s2'>2 days ago</option>
+	<option value='s3'>3 days ago</option>
+	<option value='s4'>4 days ago</option>
+	<option value='s5'>5 days ago</option>
+	<option value='s6'>6 days ago</option>
+	<option value='s7'>Last Week</option>
+	<option value='s30'>Last Month</option>
+   </select>
+   &nbsp;
+   <label for='end_day'>To</label>&nbsp;
+   <select name='end_day' id='end_day' class='forminput'>
+	<option value='e0'>Today</option>
+	<option value='e1'>Yesterday</option>
+	<option value='e2'>2 days ago</option>
+	<option value='e3'>3 days ago</option>
+	<option value='e4'>4 days ago</option>
+	<option value='e5'>5 days ago</option>
+	<option value='e6'>6 days ago</option>
+	<option value='e7'>Last Week</option>
+   </select>
+   &nbsp;
+   <input type='submit' value='&gt;&gt;' title="Submit form and get the requested active topics" class='forminput'>
+ </fieldset>
+</div>
+</form>
+<br />
+<div id='active-topics'>
+	<div class="tableborder">
+	  <div class="maintitle">Active Topics</div>
+	  <table class="tablebasic" cellspacing="1" cellpadding="4">
+		<tr>
+		   <td class='titlemedium' colspan='2' >&nbsp;</td>
+		   <th align='left' class='titlemedium'>Topic Title</th>
+		   <th align='center' class='titlemedium'>Forum</th>
+		   <th align='center' class='titlemedium'>Topic Starter</th>
+		   <th align='center' class='titlemedium'>Replies</th>
+		   <th align='center' class='titlemedium'>Views</th>
+		   <th class='titlemedium'>Last Action</th>
+		</tr><tr><td colspan='8' class='row1' align='center'><strong>There were no active topics during those date ranges</strong></td></tr>	</table>
+	<div class="titlemedium">Showing Results ( topics,   posts found)</div>
+	</div>
+</div>
+<br />
+<div></div>
+
+<div align='left' class="wrapmini">
+	<{B_NEW}>&nbsp;&nbsp;Open Topic (new replies)
+	<br /><{B_NORM}>&nbsp;&nbsp;Open Topic (no new replies)
+	<br /><{B_HOT}>&nbsp;&nbsp;Hot Topic (new replies)
+	<br /><{B_HOT_NN}>&nbsp;&nbsp;Hot Topic (no new replies)
+</div>
+
+<div align='left' class="wrapmini">
+	<{B_POLL}>&nbsp;&nbsp;Poll (new votes)
+	<br /><{B_POLL_NN}>&nbsp;&nbsp;Poll (no new votes)
+	<br /><{B_LOCKED}>&nbsp;&nbsp;Locked Topic
+	<br /><{B_MOVED}>&nbsp;&nbsp;Moved Topic
+</div>
+<br />
+
+<br clear="all" />

@@ -1,0 +1,59 @@
+<script language='JavaScript' type="text/javascript">
+<!--
+function contact_admin() {
+
+  // Very basic spam bot stopper
+	  
+  admin_email_one = 'admin';
+  admin_email_two = 'example.com';
+  
+  window.location = 'mailto:'+admin_email_one+'@'+admin_email_two+'?subject=Error on the forums';
+  
+}
+
+//-->
+</script>
+<div id="board-message">
+<div class="tableborder">
+ <div class="maintitle"><img src='style_images/1/nav_m.gif' alt='' width='8' height='8' />&nbsp;Board Message</div>
+</div>
+<div class="tablefill">
+  Sorry, an error occurred. If you are unsure on how to use a feature, or don't know why you got this error message, try looking through the help files for more information.<br /><br />
+  <b>The error returned was:</b>
+  <br /><br />
+  <span class='postcolor' style='padding:10px'>Sorry, but this function isn't available to guests</span>
+  <br /><br />
+  <form action='index.php' method='post'>
+<input type='hidden' name='act' value='Login' />
+<input type='hidden' name='CODE' value='01' />
+<input type='hidden' name='s' value='' />
+<input type='hidden' name='referer' value='act=UserCP&CODE=00' />
+<input type='hidden' name='CookieDate' value='1' />
+<div class="tableborder">
+  <div class="titlemedium">You are not logged in, you may log in below</div>
+  <table width='100%'>
+   <tr>
+	<td class="pformleft">Your account username</td>
+	<td class="pformright"><input type='text' size='20' maxlength='64' name='UserName' class='forminput' /></td>
+   </tr>
+   <tr>
+	<td class="pformleft">Your account password</td>
+	<td class="pformright"><input type='password' size='20' name='PassWord' class='forminput' /></td>
+   </tr>
+  </table>
+  <div class="pformstrip" align="center"><input type='submit' name='submit' value='Log In' class='forminput' /></div>
+</div>
+</form>
+  <!--IBF.POST_TEXTAREA-->
+  <br /><br />
+  <b>Useful Links</b>
+  <br /><br />
+  &middot; <a href='index.php?act=Reg&amp;CODE=10'>Forgotten Password Recovery</a><br />
+  &middot; <a href='index.php?act=Reg&amp;CODE=00'>Register a new account</a><br />
+  &middot; <a href='index.php?act=Help&amp;CODE=00'>Our help documentation</a><br />
+  &middot; <a href='javascript:contact_admin();'>Contact the forums administrator</a>
+</div>
+<div class="tableborder">
+ <div class="pformstrip" align="center">&lt; <a href='javascript:history.go(-1)'>Go Back</a></div>
+</div>
+</div>

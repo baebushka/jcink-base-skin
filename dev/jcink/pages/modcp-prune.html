@@ -1,0 +1,60 @@
+<!-- |shared:modcp-menu| --><td valign='top' id="modcp-content">
+
+<!-- <div class='tableborder'>
+ <div align='center' class='pformstrip'>
+  <a href='index.php?act=modcp&amp;CODE=showforums'>Manage Your Forums</a> &middot;
+  <a href='index.php?act=modcp&amp;CODE=members'>Manage Members</a> &middot;
+  <a href='index.php?act=modcp&amp;CODE=ip'>IP Address Tools</a>
+ </div>
+</div>
+<br /> -->
+<!-- IBF.CONFIRM -->
+<div class='tableborder'>
+  <div class='maintitle'>Mass Prune / Move Topics</div>
+  <div class='pformstrip'>Prune Help</div>
+  <div class='tablepad'>You may remove topics or move topics to another forum based on your criteria. To move topics, choose a destination forum from the drop down menu. To simply remove the topics, choose 'PRUNE ONLY' from the forums drop down menu. Moving topics will not leave moved links in the source forum</div>
+  <form name='ibform' action='index.php?' method='POST'>
+  <input type='hidden' name='s' value=''>
+  <input type='hidden' name='act' value='modcp'>
+  <input type='hidden' name='CODE' value='prune'>
+  <input type='hidden' name='check' value='1'>
+  <div class='pformstrip'>Prune Settings</div>
+   <table width='100%' cellspacing='0'>
+
+   <tr>
+	<td class='pformleftw'><b>Forum to Prune</b></td>
+	<td class='pformright'><select name='f' class='forminput'><option value='prune'>Select a forum...</option><!-- |forum_options| -->
+</select></td>
+   </tr>
+
+   <tr>
+	<td class='pformleftw'><b>Prune Action</b> ('Move to' or Prune)</td>
+	<td class='pformright'><select name='df' class='forminput'><option value='prune'>PRUNE ONLY, DON'T MOVE</option><!-- |forum_options| -->
+</select></td>
+   </tr>
+   <tr>
+	<td class='pformleftw'><b>(Re)move topics with no new posts over [x] days.</b><br />(x = value entered)</td>
+	<td class='pformright'><input type='text' size='40' name='dateline' value='' class='forminput' /></td>
+   </tr>
+   <tr>
+	<td class='pformleftw'><b>(Re)move which type of topic?</b></td>
+	<td class='pformright'><select name='topic_type' class='forminput'><option value='open'>Open Topics only</option><option value='closed'>Locked Topics only</option><option value='link'>Move linked Topics only</option><option value='all'>Any type of topic</option></select>
+ &nbsp; <input type='checkbox' id='cbox' name='ignore_pin' value='1' checked='checked' class='checkbox' />&nbsp;<label for='cbox'>Leave Pinned Topics?</label></td>
+   </tr>
+   <tr>
+	<td class='pformleftw'><b>..with less than [x] replies</b><br />(Leave this blank to remove topics regardless of replies)</td>
+	<td class='pformright'><input type='text' size='40' name='posts' value='' class='forminput' /></td>
+   </tr>
+   <tr>
+	<td class='pformleftw'><b>...started by member</b><br />(Leave blank to (re)move regardless of topic starter)</td>
+	<td class='pformright'><input type='text' size='40' name='member' value='' class='forminput' /></td>
+   </tr>
+   </table>
+  <div class='pformstrip' align='center'><input type='submit' value='Check Form Submission' class='forminput' /></div>
+  </form>
+</div>
+
+
+</td>
+
+<!-- |shared:modcp-end| -->

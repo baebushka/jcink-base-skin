@@ -1,0 +1,30 @@
+<!-- |shared:store-menu| --> <td id="ucpcontent" class='store-donate_item' valign="top">
+  <div class="maintitle">Store</div>
+	<table width="100%" border="0" cellspacing="1" cellpadding="4">
+<form action="index.php?act=store&code=donate_item" method="post" onSubmit="return check('Are you sure you want to perform this action?')">
+<input type='hidden' name='auth_key' value='local-preview' />
+  <tr>
+	<td class="pformleft" width="10%"><strong>Member to give the item To: </strong></td>
+	<td class="pformleft" width="20%"><input type="text" name="username" value=""  class="forminput" required="required" /></td>
+  </tr>
+  <tr>
+	<td class="pformleft" width="10%"><strong>Item to send Member: </strong></td>
+	<td class="pformleft" width="20%"><select name="item" class="forminput" /><option value='no_items'>You don't have any items</option></select>
+</td>
+ <tr>
+	<td class="pformleft" width="10%"><b>Item quantity to send:</b></td>
+	<td class="pformleft" width="20%"><input type="number" min="1" name="item_quantity" class="forminput" value="1" />
+</td> 
+  <tr>
+	<td class="pformleft" width="10%"><strong>Message to send the Member: </strong></td>
+	<td class="pformleft" width="20%"><textarea name="message" width="30" height="10" cols="40" rows="5" class="textinput"></textarea></td>
+  <tr>
+	<td class="pformleft" width="10%" colspan="2"><center><input type="submit" name="submit" value="Send" disabled></center></td>
+   </tr>
+  </tr>
+</form></td>
+</table>
+</table>
+<!-- Hidden for now </div> -->
+
+<!--IBS.Copyright--><br/><div align='center' class='copyright'>Powered by IBStore</div><br />

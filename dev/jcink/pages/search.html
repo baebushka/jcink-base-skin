@@ -1,0 +1,124 @@
+<script type="text/javascript">
+<!--
+function go_gadget_simple()
+{
+	window.location = "index.php?s=&act=Search&mode=simple&f=";
+}
+function win_pop()
+{
+    window.open('index.php?s=&act=Search&CODE=explain','WIN','width=400,height=300,resizable=yes,scrollbars=yes'); 
+}
+-->
+</script>
+<form action="index.php?act=Search&amp;CODE=01" method="post" name='sForm' onsubmit="document.getElementById('perf_search').disabled='true';">
+
+<div class="tableborder">
+<table cellpadding='4' cellspacing='0' border='0' width='100%'>
+<tr>
+	<td colspan='2' class="maintitle"  align='center'>Search Keywords</td>
+</tr>
+<tr>
+	<td class='pformstrip' width='50%'>Search by Keywords</td>
+	<td class='pformstrip' width='50%'>Filter by Member Name (optional)</td>
+</tr>
+<tr>
+	<td class='row1' valign='top'>
+	  <input type='text' maxlength='100' size='40' name='keywords' id="keywords" class='forminput' />
+	  <br /><br />
+	  <label for="keywords">Enter a keyword or phrase to search by.</label> &#091; <a href='#' title='Find out how to improve your search with boolean operators' onclick='win_pop()'>Advanced Usage Help</a> &#093;
+	</td>
+	<td class='row1' valign='top'>
+	<table width='100%' cellpadding='4' cellspacing='0' border='0' align='center'>
+	<tr>
+	 <td><input type='text' maxlength='100' size='50' name='namesearch' class='forminput' /></td>
+	</tr>
+	<tr>
+	<td width='40%'><input type='checkbox' name='matchtopics' id='matchtopics' value='1' class="checkbox" /><label for="matchtopics">Search topics started by this member only</label></td>
+   </tr>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<br />
+<div class="tableborder">
+<table cellpadding='4' cellspacing='0' border='0' width='100%'>         
+<tr>
+	<td colspan='2' class="maintitle"  align='center'>Search Options</td>
+</tr>
+
+<tr>
+	<td class='pformstrip' width='50%' valign='middle'>Search Where</td>
+	<td class='pformstrip' width='50%' valign='middle'>Refine Search</td>
+</tr>
+
+<tr>
+	<td class='row1' valign='middle'>
+	  <select name='forums[]' class='forminput' size='10' multiple='multiple'>
+<option value='all' selected="selected">&raquo; All Forums</option><!-- |search_forums| --></select>
+	  <br />
+	  <input type='checkbox' name='searchsubs' value='1' id="searchsubs" checked="checked" />&nbsp;<label for="searchsubs">Search in child forums if sub category is chosen?</label>
+	</td>
+	<td class='row1' valign='top'>
+		<table cellspacing='4' cellpadding='0' width='100%' align='center' border='0'>
+		<tr>
+		 <td valign='top'>
+		   <fieldset class="search">
+		     <legend><strong>Search posts from...</strong></legend>
+			 <select name='prune' class='forminput'>
+<option value='1'>Today</option>
+			 <option value='7'>7 days ago and...</option>
+			 <option value='30'>30 days ago and...</option>
+			 <option value='60'>60 days ago and...</option>
+			 <option value='90'>90 days ago and...</option>
+			 <option value='180'>180 days ago and...</option>
+			 <option value='365'>365 days ago and...</option>
+			 <option value='0' selected='selected'>Any date</option>
+			 </select>
+			 <br />
+			 <input type='radio' name='prune_type' id="prune_older" value='older' class='radiobutton' />&nbsp;<label for="prune_older">Older</label>
+			 <br />
+			 <input type='radio' name='prune_type' id="prune_newer" value='newer' class='radiobutton' checked="checked" />&nbsp;<label for="prune_newer">Newer</label>
+		  </fieldset>
+		</td>
+		<td valign='top'>
+		  <fieldset class="search">
+		     <legend><strong>Sort results by...</strong></legend>
+			 <select name='sort_key' class='forminput'>
+			 <option value='last_post'>Last Posting Date</option>
+			 <option value='posts'>Number of Replies</option>
+			 <option value='starter_name'>Poster Name</option>
+			 <option value='forum_id'>Forum Name</option>
+			 </select>
+			 <br /><input type='radio' name='sort_order' id="sort_desc" class="radiobutton" value='desc' checked="checked" /><label for="sort_desc">descending order</label>
+			 <br /><input type='radio' name='sort_order' id="sort_asc" class="radiobutton" value='asc' /><label for="sort_asc">ascending order</label>
+		  </fieldset>
+		</td>
+		</tr>
+		<tr>
+		 <td nowrap="nowrap">
+		   <fieldset class="search">
+		     <legend><strong>Search Where</strong></legend>
+			 <input type='radio' name='search_in' class="radiobutton" id="search_in_posts" value='posts' checked="checked" /><label for="search_in_posts">Search entire post</label>
+			 <br />
+			 <input type='radio' name='search_in' class="radiobutton" id="search_in_titles" value='titles' /><label for="search_in_titles">Search titles only</label>
+		   </fieldset>
+		 </td>
+		 <td>
+		    <fieldset class="search">
+		     <legend><strong>Result Type</strong></legend>
+		     <input type='radio' name='result_type' class="radiobutton" value='topics' id="result_topics" checked="checked" /><label for="result_topics">Show results as topics</label>
+		     <br />
+		     <input type='radio' name='result_type' class="radiobutton" value='posts' id="result_posts" /><label for="result_posts">Show results as posts</label>
+		   </fieldset>
+		 </td>
+		</tr>
+		</table>
+	</td>
+</tr>
+<tr>
+	<td class='pformstrip' colspan='2' align='center'><input type='submit' value='Perform the search' class='forminput' id='perf_search' onclick="document.getElementById('perf_search').value='Peforming search... please wait';" /></td>
+</tr>
+</table>
+</div>
+</form>

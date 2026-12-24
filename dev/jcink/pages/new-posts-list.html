@@ -1,0 +1,55 @@
+<div></div>
+<br />
+<div id='search-topics'>
+	<div class="tableborder">
+	<div class="maintitle">&nbsp;Your topics &middot; <a style='text-decoration:underline' href='index.php?act=Login&amp;CODE=05'>Mark all forums as read and return to index</a></div>
+	<table class="tablebasic" cellpadding="2" cellspacing="1" width="100%">
+	  <tr>
+		 <td class='titlemedium' colspan='2'>&nbsp;</td>
+		 <td align='left' class='titlemedium'>Topic Title</td>
+		 <td align='center' class='titlemedium'>Forum</td>
+		 <td align='center' class='titlemedium'>Topic Starter</td>
+		 <td align='center' class='titlemedium'>Replies</td>
+		 <td align='center' class='titlemedium'>Views</td>
+		 <td class='titlemedium'>Last Action</td>
+	  </tr><!-- each new_topics -->    <!-- Begin Topic Entry <!-- |topic_id| --> -->
+    <tr> 
+	  <td align='center' class='row4'><!-- |topic_icon| --></td>
+      <td align='center' width='3%' class='row2'>&nbsp;</td>
+      <td class='row4'>
+	  <table width='100%' border='0' cellspacing='0' cellpadding='0'>
+		  <tr> 
+			<td valign='middle'><a href='index.php?showtopic=<!-- |topic_id| -->&amp;view=getnewpost'><{NEW_POST}></a></td>
+            <td> <a href='index.php?showtopic=<!-- |topic_id| -->&amp;hl='><!-- |topic_title| --></a>  <!-- |topic_pages| --></td>
+          </tr>
+        </table>
+        <span class='desc'><!-- |topic_desc| --></span></td>
+      <td class='row4' width='20%' align='center'><a href='index.php?showforum=<!-- |forum_id| -->'><!-- |forum_name| --></a></td>
+      <td align='center' class='row2'><a href='index.php?showuser=<!-- |starter_id| -->'><!-- |starter_name| --></a></td>
+      <td align='center' class='row4'><!-- |topic_replies| --></td>
+      <td align='center' class='row2'><!-- |topic_views| --></td>
+      <td class='row2'><!-- |last_date| --><br /><a href='index.php?showtopic=<!-- |topic_id| -->&amp;view=getlastpost'>Last Post by:</a> <b><b><a href='index.php?showuser=<!-- |last_id| -->'><!-- |last_name| --></a></b></b></td>
+    </tr>
+    <!-- End Topic Entry <!-- |topic_id| --> --><!-- /each -->	</table>
+	<div class="titlemedium">Showing Results (<!-- |new_topics_total| --> topics, 0  posts found)</div>
+	</div>
+</div>
+<br />
+<div></div>
+
+<div align='left' class="wrapmini">
+	<{B_NEW}>&nbsp;&nbsp;Open Topic (new replies)
+	<br /><{B_NORM}>&nbsp;&nbsp;Open Topic (no new replies)
+	<br /><{B_HOT}>&nbsp;&nbsp;Hot Topic (new replies)
+	<br /><{B_HOT_NN}>&nbsp;&nbsp;Hot Topic (no new replies)
+</div>
+
+<div align='left' class="wrapmini">
+	<{B_POLL}>&nbsp;&nbsp;Poll (new votes)
+	<br /><{B_POLL_NN}>&nbsp;&nbsp;Poll (no new votes)
+	<br /><{B_LOCKED}>&nbsp;&nbsp;Locked Topic
+	<br /><{B_MOVED}>&nbsp;&nbsp;Moved Topic
+</div>
+<br />
+
+<br clear="all" />

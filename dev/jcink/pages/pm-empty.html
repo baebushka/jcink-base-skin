@@ -1,0 +1,34 @@
+<!-- |shared:pm-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			     <form action="index.php?" method="post">
+<input type='hidden' name='act' value='Msg' />
+<input type='hidden' name='CODE' value='dofolderdelete' />
+<div class="pformstrip">Empty PM Folders</div>
+<p>You may remove your stored personal messages - simply choose which folders you wish to empty and click on the continue button.<br />Note: There is no undo - please double check before continuing.</p>
+<div class="tableborder">
+<table cellpadding='4' cellspacing='1' width="100%">
+<tr>
+  <th class="titlemedium">Folder</th>
+  <th class="titlemedium">No. PMs</th>
+  <th class="titlemedium">Empty?</th>
+</tr><tr>
+  <td class="row1"><strong>Unsent PMs</strong></td>
+  <td class="row1" align="center">0</td>
+  <td class="row1" align="center"><input type="checkbox" class="checkbox" name="its_unsent" value="1" /></td>
+</tr><tr>
+  <td class="row1"><strong>Inbox</strong></td>
+  <td class="row1" align="center">0</td>
+  <td class="row1" align="center"><input type="checkbox" class="checkbox" name="its_in" value="1" /></td>
+</tr><tr>
+  <td class="row1"><strong>Sent Items</strong></td>
+  <td class="row1" align="center">0</td>
+  <td class="row1" align="center"><input type="checkbox" class="checkbox" name="its_sent" value="1" /></td>
+</tr><tr>
+  <td class="row2" colspan='3' align='center'><input type="checkbox" class="checkbox" name="save_unread" value="1" checked="checked"/> <strong>Keep Unread PMs?</strong></td>
+</tr></table>
+<div class="pformstrip" align="center"><input type='submit' value='Continue' class='forminput'></div>
+</div>
+</form> </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->

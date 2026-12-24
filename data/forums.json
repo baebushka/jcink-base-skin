@@ -14,6 +14,7 @@
             "title": "Welcome to the board!",
             "description": "Read this first",
             "type": "pinned",
+            "new_posts": true,
             "views": 120,
             "posts": [
               { "author": 1, "date": "Today, 9:00 AM", "body": "Hi everyone, and welcome! Please read the rules before posting.<br /><br /><b>Bold</b>, <i>italic</i>, and <a href='#'>a link</a> so you can style post content.<div class='quotetop'>QUOTE (Jane Doe)</div><div class='quotemain'>This is what a quote looks like.</div>" },
@@ -26,9 +27,21 @@
             "description": "What happens next",
             "type": "regular",
             "hot": true,
+            "new_posts": true,
             "views": 842,
             "posts": [
-              { "author": 1, "date": "Yesterday, 6:12 PM", "body": "The city is changing..." }
+              { "author": 1, "date": "Yesterday, 6:12 PM", "body": "The city is changing..." },
+              { "author": 2, "date": "Yesterday, 6:20 PM", "body": "Oh no. What did you do to it?" },
+              { "author": 1, "date": "Yesterday, 6:24 PM", "body": "Nothing permanent." },
+              { "author": 3, "date": "Yesterday, 6:31 PM", "body": "That's not reassuring." },
+              { "author": 4, "date": "Yesterday, 6:40 PM", "body": "Is the bridge still there?" },
+              { "author": 1, "date": "Yesterday, 6:42 PM", "body": "Most of it." },
+              { "author": 2, "date": "Yesterday, 6:55 PM", "body": "I had a thread on that bridge!" },
+              { "author": 3, "date": "Yesterday, 7:03 PM", "body": "You still do. It's just shorter now." },
+              { "author": 4, "date": "Yesterday, 7:15 PM", "body": "Can new characters join in?" },
+              { "author": 1, "date": "Yesterday, 7:18 PM", "body": "Yes, everyone is welcome." },
+              { "author": 2, "date": "Yesterday, 7:30 PM", "body": "I'll post an opener tonight." },
+              { "author": 4, "date": "Yesterday, 7:44 PM", "body": "Count me in." }
             ]
           }
         ]
@@ -79,6 +92,7 @@
             "title": "Neon and rain",
             "description": "open thread",
             "type": "regular",
+            "new_posts": true,
             "views": 33,
             "posts": [
               { "author": 1, "date": "Today, 11:20 AM", "body": "The rain hadn't stopped in three days." },

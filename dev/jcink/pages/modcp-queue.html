@@ -1,0 +1,58 @@
+<!-- |shared:modcp-menu| --><td valign='top' id="modcp-content">
+
+<form action='index.php?act=modcp&CODE=doqueued' method='POST'><input type='hidden' name='key' value='local-preview'><div class='tableborder'>
+<div class='maintitle' align='left'><!-- I don't think anyone will ever know how crazy it was to figure out how to speed this one up. Thank IPB for adding an entirely useless field called post_title in the posts database :D --> Moderation Queue -> Viewing: All </div>
+<table border="0" cellspacing="1" cellpadding="4" width="100%"> 
+        <tr align='center'>
+	</div>
+        </tr> 
+        <tr align="center"> 
+ 	<td lol='lol' width='15%' class='pformstrip'>Posted by</td><td lol='lol' width='15%' class='pformstrip'>The Post</td><td lol='lol' width='15%' class='pformstrip'>In Forum</td><td lol='lol' width='25%' class='pformstrip'>Topic Title</td><td lol='lol' width='20%' class='pformstrip'>Time of Post</td><td lol='lol' width='10%' class='pformstrip'>IP</td><td lol='lol' width='5%' class='pformstrip'>Select</td>
+  </tr> <td class='row4' align='center' colspan='8'>No queued posts have been found.</td></table><div class='pformstrip'>
+   
+	
+	<div style='float: left;'>With selected posts:
+	 <select class='forminput' name='mark'>
+	 <option value='approve'>Approve</option>
+	 <option value='delete'>Delete</option>
+	 </select> <input type='submit' value='Go' class='forminput' />
+  </div>
+ </form>
+
+<form onsubmit="if(document.jumpmenu.f.value == -1){return false;}" action='index.php?act=modcp&CODE=queue&forum_id=&ptype=' method='POST' name='sortmenu'>
+<div align='right'>View: <select onchange="if(this.options[this.selectedIndex].value != -1){ document.sortmenu.submit() }" class='forminput' name='ptype'>
+	 Filter: <option value=''>-------</option>
+	 <option value='0'>All Pending</option>
+	 <option value='topics'>Topics Only</option>
+	 <option value='posts'>Posts Only</option>
+	 </select></div></form>
+
+  </div>
+  </div>
+ <br />
+<form action='index.php?act=modcp&CODE=queue' method='post'>
+<div class='tableborder'>
+<div class='maintitle'>Search</div>
+
+<table width='100%' cellspacing='0' cellpadding='5' align='center' border='0'>
+ <tr align="center"> 
+ 	<td class='pformstrip' colspan='2'>Input your search below</td>
+	</tr>
+<tr>
+<td class='pformleft'  width='40%'  valign='middle'><b>Search for...</b></td>
+<td class='pformright'  width='60%'  valign='middle'><input type='text' name='search_string' value='' size='30' class='forminput'></td>
+</tr>
+<tr>
+<td class='pformleft'  width='40%'  valign='middle'><b>Search by...</b></td>
+<td class='pformright'  width='60%'  valign='middle'>
+<select name='search_type' class='forminput'>
+	<option value='author_name'>Member Name</option><option value='name'>Forum name</option><option value='ip_address'>IP Address</option>
+</select>
+</td>
+</tr>
+<tr><td align='center' class='pformstrip' colspan='2' ><input type='submit' value='Search' id='button' accesskey='s' class='forminput'></td></tr>
+</form></table></div><br />
+
+</td>
+
+<!-- |shared:modcp-end| -->

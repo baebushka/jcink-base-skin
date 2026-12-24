@@ -1,0 +1,107 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml"> 
+ <head> 
+  <meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />   
+  <title>BB Code</title>
+  <% CSS %>
+ </head>
+ <script language='JavaScript' type="text/javascript">
+ <!--
+ function buddy_pop() { window.open('index.php?act=buddy&s=','BrowserBuddy','width=250,height=500,resizable=yes,scrollbars=yes'); }
+ function chat_pop(cw,ch)  { window.open('index.php?s=&act=chat&pop=1','Chat','width='+cw+',height='+ch+',resizable=yes,scrollbars=yes'); }
+ function multi_page_jump( url_bit, total_posts, per_page )
+ {
+ pages = 1; cur_st = parseInt(""); cur_page  = 1;
+ if ( total_posts % per_page == 0 ) { pages = total_posts / per_page; }
+  else { pages = Math.ceil( total_posts / per_page ); }
+ msg = "Please enter a page number to jump to between 1 and" + " " + pages;
+ if ( cur_st > 0 ) { cur_page = cur_st / per_page; cur_page = cur_page -1; }
+ show_page = 1;
+ if ( cur_page < pages )  { show_page = cur_page + 1; }
+ if ( cur_page >= pages ) { show_page = cur_page - 1; }
+  else { show_page = cur_page + 1; }
+ userPage = prompt( msg, show_page );
+ if ( userPage > 0  ) {
+	 if ( userPage < 1 )     {    userPage = 1;  }
+	 if ( userPage > pages ) { userPage = pages; }
+	 if ( userPage == 1 )    {     start = 0;    }
+	 else { start = (userPage - 1) * per_page; }
+	 window.location = url_bit + "&st=" + start;
+ }
+ }
+ //-->
+ </script>
+ <body id='bbcode_popup'>
+ <div style='text-align:left'>
+ <div style='padding:6px'><strong>What is BB Code?</strong><br /><br />BB Code is a quick and easy way to add effects or formatting to your posts.<br />It is used in a similar format to HTML tags which you may already be familiar with.<br />Below is a quick guide to the most common BB Code uses.</div>
+<br /><div class='tableborder'>
+  <div class='maintitle'>BB Code</div>
+  <table class='tablebasic' cellspacing='1' cellpadding='4'>
+  <tr>
+	 <td width='50%' align='center' class='pformstrip' valign='middle'>You Type</td>
+	 <td width='50%' align='center' class='pformstrip' valign='middle'>We Show</td>
+  </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[b]</span>This is sample text<span style='color:#F00;font-weight:bold;'>[/b]</span></td>
+	  <td align='left' class='row2' valign='middle'><b>This is sample text</b></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[s]</span>This is sample text<span style='color:#F00;font-weight:bold;'>[/s]</span></td>
+	  <td align='left' class='row2' valign='middle'><s>This is sample text</s></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[i]</span>This is sample text<span style='color:#F00;font-weight:bold;'>[/i]</span></td>
+	  <td align='left' class='row2' valign='middle'><i>This is sample text</i></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[u]</span>This is sample text<span style='color:#F00;font-weight:bold;'>[/u]</span></td>
+	  <td align='left' class='row2' valign='middle'><u>This is sample text</u></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[email]</span>admin@example.com<span style='color:#F00;font-weight:bold;'>[/email]</span></td>
+	  <td align='left' class='row2' valign='middle'><a href='mailto:admin@example.com'>admin@example.com</a></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[email=admin@example.com]</span>Click here!<span style='color:#F00;font-weight:bold;'>[/email]</span></td>
+	  <td align='left' class='row2' valign='middle'><a href='mailto:admin@example.com'>Click here!</a></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[url]</span>http://www.domain.com<span style='color:#F00;font-weight:bold;'>[/url]</span></td>
+	  <td align='left' class='row2' valign='middle'><a href='http://www.domain.com' rel='nofollow noopener' target='_blank'>http://www.domain.com</a></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[url=http://www.domain.com]</span>Click here!<span style='color:#F00;font-weight:bold;'>[/url]</span></td>
+	  <td align='left' class='row2' valign='middle'><a href='http://www.domain.com' rel='nofollow noopener' target='_blank'>Click here!</a></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[size=7]</span>This is sample text<span style='color:#F00;font-weight:bold;'>[/size]</span></td>
+	  <td align='left' class='row2' valign='middle'><span style='font-size:14pt;line-height:100%'>This is sample text</span></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[font=times]</span>This is sample text<span style='color:#F00;font-weight:bold;'>[/font]</span></td>
+	  <td align='left' class='row2' valign='middle'><span style='font-family:times'>This is sample text</span></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[color=red]</span>This is sample text<span style='color:#F00;font-weight:bold;'>[/color]</span></td>
+	  <td align='left' class='row2' valign='middle'><span style='color:red'>This is sample text</span></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[img]</span>style_images/1/icon11.gif<span style='color:#F00;font-weight:bold;'>[/img]</span></td>
+	  <td align='left' class='row2' valign='middle'><img src='style_images/1/icon11.gif' border='0' alt='user posted image' /></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[list]</span>[*]List Item [*]List Item<span style='color:#F00;font-weight:bold;'>[/list]</span></td>
+	  <td align='left' class='row2' valign='middle'><ul><li>List Item </li><li>List Item</li></ul></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[list=1]</span>[*]List Item [*]List Item<span style='color:#F00;font-weight:bold;'>[/list]</span></td>
+	  <td align='left' class='row2' valign='middle'><ol type='1'><li>List Item </li><li>List Item</li></ol></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[list=a]</span>[*]List Item [*]List Item<span style='color:#F00;font-weight:bold;'>[/list]</span></td>
+	  <td align='left' class='row2' valign='middle'><ol type='a'><li>List Item </li><li>List Item</li></ol></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[list=i]</span>[*]List Item [*]List Item<span style='color:#F00;font-weight:bold;'>[/list]</span></td>
+	  <td align='left' class='row2' valign='middle'><ol type='i'><li>List Item </li><li>List Item</li></ol></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[quote]</span>This is sample text<span style='color:#F00;font-weight:bold;'>[/quote]</span></td>
+	  <td align='left' class='row2' valign='middle'><!--QuoteBegin--><table border='0' align='center' width='95%' cellpadding='3' cellspacing='1' id='QUOTE-WRAP'><tr><td><b>QUOTE</b> </td></tr><tr><td id='QUOTE'><!--QuoteEBegin-->This is sample text<!--QuoteEnd--></td></tr></table><!--QuoteEEnd--></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[code]</span>$this_var = "Hello World!";<span style='color:#F00;font-weight:bold;'>[/code]</span></td>
+	  <td align='left' class='row2' valign='middle'><!--c1--><table border='0' align='center' width='95%' cellpadding='3' cellspacing='1' id='CODE-WRAP'><tr><td><b>CODE</b> </td></tr><tr><td id='CODE'><!--ec1-->$this_var = "Hello World!";<!--c2--></td></tr></table><!--ec2--></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[sql]</span>SELECT t.tid FROM a_table t WHERE t.val="This Value"<span style='color:#F00;font-weight:bold;'>[/sql]</span></td>
+	  <td align='left' class='row2' valign='middle'><!--sql--><table border='0' align='center' width='95%' cellpadding='3' cellspacing='1' id='SQL-WRAP'><tr><td><b>SQL</b> </td></tr><tr><td id='CODE'><!--sql1--><span style='color:blue;font-weight:bold'>SELECT</span> t.tid <span style='color:green'>FROM</span> <span style='color:orange'>a_table</span> t <span style='color:green'>WHERE</span> t.val<span style='color:orange'>=</span>"This Value" <!--sql2--></td></tr></table><!--sql3--></td>
+   </tr>   <tr>
+	  <td align='left' class='row1' valign='middle'><span style='color:#F00;font-weight:bold;'>[hr]</span><span style='color:#F00;font-weight:bold;'></span></td>
+	  <td align='left' class='row2' valign='middle'><hr></td>
+   </tr>	  </table>
+	</div>
+ </div>
+ </body>
+</html>

@@ -1,0 +1,40 @@
+<!-- |shared:ucp-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			     <form action="index.php?auth_key=local-preview" method="post">
+<input type='hidden' name='act' value='UserCP' />
+<input type='hidden' name='CODE' value='03' />
+<div class="pformstrip">Privacy Settings</div>
+<br />
+<table width="100%">
+<tr>
+  <td align='right' valign='top'><input type='checkbox' name='hide_email' value='1'  /></td>
+  <td align='left' width='100%'><b>Hide my email address from other members</b><br />Enabling this option will deny other members sending you an email via the board.</td>
+</tr>  
+<tr>
+  <td align='right' valign='top'><input type='checkbox' name='admin_send' value='1'  /></td>
+  <td align='left'  width='100%'><b>Send me any updates sent by the board administrator</b><br />Enabling this option will add your email address to the administrators mail list and you will receive any updates sent.</td>
+</tr>
+</table>
+<br />
+<div class="pformstrip">Board Preferences</div>
+<br />
+<table width="100%">
+<tr>
+  <td align='right' valign='top'><input type='checkbox' name='send_full_msg' value='1'  /></td>
+  <td align='left'  width='100%'><b>Include a copy of the post when emailing me from a subscribed topic</b><br />Enabling this option will send a plain text version of the post in the subscription email.</td>
+</tr>
+<tr>
+  <td align='right' valign='top'><input type='checkbox' name='pm_reminder' value='1'  /></td>
+  <td align='left'  width='100%'><b>Send a confirmation email when I receive a new private message</b><br />Enabling this option will send an email confirmation of any new private messages sent to you.</td>
+</tr>
+<tr>
+  <td align='right' valign='top'><input type='checkbox' name='auto_track' value='1'  /></td>
+  <td align='left'  width='100%'><b>Enable 'Email Notification' by default?</b><br />Enabling this option will automatically subscribe you to any topic you start or reply to.</td>
+</tr>
+</table>
+<br />
+<div class="pformstrip" align="center"><input type="submit" value="Amend my email settings" class='forminput' /></div>
+</form> </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->

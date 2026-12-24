@@ -1,0 +1,234 @@
+<!-- |shared:pm-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			     <script language="javascript1.2" type="text/javascript">
+<!--
+var MessageMax  = "";
+var Override    = "";
+MessageMax      = parseInt(MessageMax);
+
+if ( MessageMax < 0 )
+{
+	MessageMax = 0;
+}
+	
+function emo_pop()
+{
+  window.open('index.php?act=legends&CODE=emoticons&s=','Legends','width=250,height=500,resizable=yes,scrollbars=yes'); 
+}
+function bbc_pop()
+{
+  window.open('index.php?act=legends&CODE=bbcode&s=','Legends','width=700,height=500,resizable=yes,scrollbars=yes'); 
+}	
+function CheckLength() {
+
+	p = document.REPLIER.Post.value;
+	word_count = p.split(" ").length;
+	
+	MessageLength  = document.REPLIER.Post.value.length;
+	
+	message  = "";
+		if (MessageMax > 0) {
+			message = "Post: The maximum allowed length is " + MessageMax + " characters.";
+		} else {
+			message = "";
+		}
+		
+		alert(message + MessageLength + " characters, " + word_count + " words");
+}
+	
+	function ValidateForm(isMsg) {
+		MessageLength  = document.REPLIER.Post.value.length;
+		errors = "";
+		
+		if (isMsg == 1)
+		{
+			if (document.REPLIER.msg_title.value.length < 2)
+			{
+				errors = "You must enter a message title";
+			}
+		}
+	
+		if (MessageLength < 2) {
+			 errors = "You must enter a message to post!";
+		}
+		if (MessageMax !=0) {
+			if (MessageLength > MessageMax) {
+				errors = "The maximum allowed length is " + MessageMax + " characters. Current Characters: " + MessageLength;
+			}
+		}
+		if (errors != "" && Override == "") {
+			alert(errors);
+			return false;
+		} else {
+			document.REPLIER.submit.disabled = true;
+			return true;
+		}
+	}
+	
+	// IBC Code stuff
+
+	var text_enter_url      = "Enter the complete URL for the hyperlink";
+	var text_enter_url_name = "Enter the title of the webpage";
+	var text_enter_image    = "Enter the complete URL for the image";
+	var text_enter_email    = "Enter the email address";
+	var text_enter_flash    = "Enter the URL to the Flash movie.";
+	var text_code           = "Usage: [CODE] Your Code Here.. [/CODE]";
+	var text_quote          = "Usage: [QUOTE] Your Quote Here.. [/QUOTE]";
+	var error_no_url        = "You must enter a URL";
+	var error_no_title      = "You must enter a title";
+	var error_no_email      = "You must enter an email address";
+	var error_no_width      = "You must enter a width";
+	var error_no_height     = "You must enter a height";
+	var prompt_start        = "Enter the text to be formatted";
+	
+	var help_bold           = "Insert Bold Text (alt + b)";
+	var help_italic         = "Insert Italic Text (alt + i)";
+	var help_under          = "Insert Underlined Text (alt + u)";
+	var help_font           = "Insert Font Face tags";
+	var help_size           = "Insert Font Size tags";
+	var help_color          = "Insert Font Color tags";
+	var help_close          = "Close all open tags";
+	var help_url            = "Insert Hyperlink (alt+ h)";
+	var help_img            = "Image (alt + g) [img]http://www.dom.com/img.gif[/img]";
+	var help_email          = "Insert Email Address (alt + e)";
+	var help_quote          = "Insert Quoted Text (alt + q)";
+	var help_list           = "Create a list (alt + l)";
+	var help_code           = "Insert Monotype Text (alt + p)";
+	var help_click_close    = "Click button again to close";
+	var list_prompt         = "Enter a list item. Click 'cancel' or leave blank to end the list";
+	
+	
+	//-->
+</script>
+
+
+<script language='javascript' type="text/javascript">
+<!--
+function find_users()
+{
+  url = "index.php?act=legends&CODE=finduser_one&s=&entry=textarea&name=carbon_copy&sep=line";
+  window.open(url,'FindUsers','width=400,height=250,resizable=yes,scrollbars=yes'); 
+}
+//-->
+</script>
+<form action="index.php?" method="post" name='REPLIER' onsubmit='return ValidateForm(1)'>
+<input type='hidden' name='act' value='Msg' />
+<input type='hidden' name='CODE' value='04' />
+<input type='hidden' name='MODE' value='01' />
+<input type='hidden' name='OID'  value='' />
+<input type='hidden' name='auth_key' value='local-preview' />
+<input type='hidden' name='auth_key' value='local-preview' />
+<table width="100%" cellspacing="0">
+<tr>
+  <td colspan='2' class='pformstrip'>Recipients Name</td>
+</tr>
+<tr>
+  <td class="pformleft"><b>Choose from your address book</b></td>
+  <td class="pformright">&nbsp;</td>
+</tr>  
+<tr>
+  <td class="pformleft"><b><u>OR</u> Enter the members name here</b></td>
+  <td class="pformright"><input type='text' name='entered_name' size='50' value='<!-- |pm_to| -->' tabindex="1" class='forminput' /></td>
+</tr>
+     
+<tr>
+<td colspan='2' class='pformstrip'>Carbon copy to other members</td>
+</tr>
+<tr>
+<td class="pformleft"><b>You may enter up to 100 names in the carbon copy box</b>.<br /><br />One line per name.</td>
+<td class='pformright'>
+ <textarea name='carbon_copy' rows='5' cols='40' class='textinput'></textarea><br />
+ <input type='button' class='forminput' name='findusers' onclick='find_users()' value='Search for user names' />
+</td>
+</tr>
+<tr>
+  <td colspan='2' class='pformstrip'>Enter your message. (Privacy Warning: PM contents may be logged or monitored)</td>
+</tr>
+<tr>
+  <td class="pformleft"><b>Message Title</b></td>
+  <td class="pformright"><input type='text' name='msg_title' size='40' tabindex="2" maxlength='40' value='<!-- |pm_reply_title| -->' class='forminput' /></td>
+</tr> <tr id='code-buttons-header'>
+ <td class='pformstrip' colspan="2">Code Buttons</td>
+ </tr>
+ <tr id='code-buttons'>
+   <td class='pformleft'>
+	   <input type='radio' name='bbmode' class='radiobutton' value='ezmode' onclick='setmode(this.value)' />&nbsp;<b>Guided Mode</b><br />
+	   <input type='radio' name='bbmode' class='radiobutton' value='normal' onclick='setmode(this.value)' checked="checked" />&nbsp;<b>Normal Mode</b>
+	   <script type='text/javascript' src='//files.jcink.net/html/jbfcode.js'></script>
+   </td>
+   <td class='pformright'>
+	<span id='bbcode-buttons'>
+	   <input type='button' accesskey='b' value=' B '       onclick='simpletag("B")' class='codebuttons' name='B' style="font-weight:bold" onmouseover="hstat('bold')" />
+	   <input type='button' accesskey='i' value=' I '       onclick='simpletag("I")' class='codebuttons' name='I' style="font-style:italic" onmouseover="hstat('italic')" />
+	   <input type='button' accesskey='u' value=' U '       onclick='simpletag("U")' class='codebuttons' name='U' style="text-decoration:underline" onmouseover="hstat('under')" />
+	   	   
+	   <select name='ffont' class='codebuttons' onchange="alterfont(this.options[this.selectedIndex].value, 'FONT')"  onmouseover="hstat('font')">
+	   <option value='0'>FONT</option>
+	   <option value='Arial' style='font-family:Arial'>Arial</option>
+	   <option value='Times' style='font-family:Times'>Times</option>
+	   <option value='Courier' style='font-family:Courier'>Courier</option>
+	   <option value='Impact' style='font-family:Impact'>Impact</option>
+	   <option value='Geneva' style='font-family:Geneva'>Geneva</option>
+	   <option value='Optima' style='font-family:Optima'>Optima</option>
+	   </select><select name='fsize' class='codebuttons' onchange="alterfont(this.options[this.selectedIndex].value, 'SIZE')" onmouseover="hstat('size')">
+	   <option value='0'>SIZE</option>
+	   <option value='1'>Small</option>
+	   <option value='7'>Large</option>
+	   <option value='14'>Largest</option>
+	   </select><select name='fcolor' class='codebuttons' onchange="alterfont(this.options[this.selectedIndex].value, 'COLOR')" onmouseover="hstat('color')">
+	   <option value='0'>COLOR</option>
+	   <option value='blue' style='color:blue'>Blue</option>
+	   <option value='red' style='color:red'>Red</option>
+	   <option value='purple' style='color:purple'>Purple</option>
+	   <option value='orange' style='color:orange'>Orange</option>
+	   <option value='yellow' style='color:yellow'>Yellow</option>
+	   <option value='gray' style='color:gray'>Gray</option>
+	   <option value='green' style='color:green'>Green</option>
+	   </select>
+	   &nbsp; <a href='javascript:closeall();' onmouseover="hstat('close')">Close all Tags</a>
+	   <br />
+	   <input type='button' accesskey='h' value=' LINK ' onclick='tag_url()'            class='codebuttons' name='url' onmouseover="hstat('url')" />
+	   <input type='button' accesskey='g' value=' IMG '     onclick='tag_image()'          class='codebuttons' name='img' onmouseover="hstat('img')" />
+	   <input type='button' accesskey='q' value=' QUOTE '   onclick='simpletag("QUOTE")'   class='codebuttons' name='QUOTE' onmouseover="hstat('quote')" />
+	   <input type='button' accesskey='p' value=' CODE '    onclick='simpletag("CODE")'    class='codebuttons' name='CODE' onmouseover="hstat('code')" />
+	   <input type='button' accesskey='l' value=' LIST '     onclick='tag_list()'          class='codebuttons' name="LIST" onmouseover="hstat('list')" />
+	   <!--<input type='button' accesskey='l' value=' SQL '     onclick='simpletag("SQL")'     class='codebuttons' name='SQL'>
+	   <input type='button' accesskey='t' value=' HTML '    onclick='simpletag("HTML")'    class='codebuttons' name='HTML'>-->
+	   </span>
+	   <br />
+	   Open Tags:&nbsp;<input type='text' name='tagcount' size='3' maxlength='3' style='font-size:10px;font-family:verdana,arial;border:0px;font-weight:bold;' readonly="readonly" class='row1' value="0" />
+	   &nbsp;<input type='text' name='helpbox' size='50' maxlength='120' style='width:auto;font-size:10px;font-family:verdana,arial;border:0px' readonly="readonly" class='row1' value="Hint: Use Guided Mode for helpful prompts" />
+	</td>
+   </tr>
+   <tr id='enter-your-post-header'>
+     <td colspan="2" class='pformstrip'>Enter your Post</td>
+   </tr>
+   <tr>
+     <td class='pformleft'>
+	   <!--SMILIE TABLE-->
+	   <br />
+	   (<a href='javascript:CheckLength()'>Check Post Length</a>)
+     </td>
+     <td class="pformright" valign='top'><textarea cols='70' rows='15' name='Post' tabindex='3' class='textinput'><!-- |pm_reply_body| --></textarea></td>
+   </tr><tr>
+ <td colspan='2' class='pformstrip'>Options</td>
+</tr>
+<tr>
+ <td class="pformleft">&nbsp;</td>
+ <td class="pformright">
+	<input type='checkbox' name='add_sent' value='yes' />&nbsp;<b>Add a copy of this message to my sent items folder</b>
+	<br /><input type='checkbox' name='add_tracking' value='1' />&nbsp;<b>Track this message?</b>
+ </td>
+</tr>
+<tr>
+ <td class='pformstrip' align='center' colspan='2'>
+  <input type="submit" value="Send Message" tabindex="4" accesskey="s" class='forminput' name='submit' />
+  <input type="submit" value="Preview Message" tabindex="5" class='forminput' name='preview' />
+  <input type="submit" value="Save (Send later)" tabindex="6" class='forminput' name='save' />
+ </td>
+</tr>
+</table>
+</form> </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->

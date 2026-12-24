@@ -1,0 +1,66 @@
+<!-- |shared:modcp-menu| --><td valign='top' id="modcp-content">
+
+
+<script>
+function PopUp(url, name, width,height,center,resize,scroll,posleft,postop) {
+    if (posleft != 0) { x = posleft }
+    if (postop  != 0) { y = postop  }
+
+    if (!scroll) { scroll = 1 }
+    if (!resize) { resize = 1 }
+
+    if ((parseInt (navigator.appVersion) >= 4 ) && (center)) {
+      X = (screen.width  - width ) / 2;
+      Y = (screen.height - height) / 2;
+    }
+    if (scroll != 0) { scroll = 1 }
+
+    var Win = window.open( url, name, 'width='+width+',height='+height+',top='+Y+',left='+X+',resizable='+resize+',scrollbars='+scroll+',location=no,directories=no,status=no,menubar=no,toolbar=no');
+	}
+	</script><div class='tableborder'>
+<div class='maintitle' align='left'>Awaiting Moderation</div>
+<table border="0" cellspacing="1" cellpadding="4" width="100%"> 
+        <tr align='center'>
+	</div>
+        </tr> 
+        <tr align="center"> 
+ 	<td lol='lol' width='15%' class='pformstrip'>Type</td><td lol='lol' width='15%' class='pformstrip'>Total Waiting</td><td lol='lol' width='15%' class='pformstrip'>Newest</td>
+  </tr> <tr>   <td class='row4' align='left'><!-- Code monkey get up get coffe --> <b>Topics</b></td>
+   <td class='row4' align='center'><!-- Code monkey go to job --><a href='index.php?act=modcp&CODE=queue&ptype=topics'>0</a></td>
+   <td class='row4' align='center'><!-- Code monkey  have boring meeting --> --</td>
+</tr><tr>   <td class='row4' align='left'><!-- Boring manager rob --> <b>Posts</b></td>
+   <td class='row4' align='center'><!-- Rob say code monkey very diligent: but his output stink --> <a href='index.php?act=modcp&CODE=queue&ptype=posts'>0</a></td>
+   <td class='row4' align='center'><!-- His code not functional or elegant. What do code monkey think? --> --</td>
+</tr><tr>   <td class='row4' align='left'><!-- CODE MONKEY THINK MAYBE MANAGER OUGHT TO WRITE GOD DAMN LOGIN PAGE HIMSELF --> <b>Members</b></td>
+   <td class='row4' align='center'><!-- CODE MONKEY NOT SAY IT, OUT LOUD --><a href='index.php?act=modcp&CODE=validating'>0</a></td>
+   <td class='row4' align='center'><!-- CODE MONKEY NOT CRAZY, JUST PROUD. Code monkey like fritos... --> --</td>
+</tr><tr>   <td class='row4' align='left'><b>Reports</b></td>
+   <td class='row4' align='center'><a href='index.php?act=modcp&CODE=reported&search_type=m.status&search_string=1'>0</a></td>
+   <td class='row4' align='center'>--</td>
+</tr></table>
+ </div><br /><div class='tableborder'>
+<div class='maintitle' align='left'>Last 5 Moderator Logs</div>
+<table border="0" cellspacing="1" cellpadding="4" width="100%"> 
+        <tr align='center'>
+	</div>
+        </tr> 
+        <tr align="center"> 
+ 	<td lol='lol' width='15%' class='pformstrip'>Member Name</td><td lol='lol' width='15%' class='pformstrip'>Action</td><td lol='lol' width='15%' class='pformstrip'>Forum</td><td lol='lol' width='25%' class='pformstrip'>Location</td><td lol='lol' width='20%' class='pformstrip'>Time of Action</td><td lol='lol' width='10%' class='pformstrip'>IP</td>
+  </tr> </table>
+ </div><br /><div class='tableborder'>
+<div class='maintitle' align='left'>Last 5 Warn Log Entries</div>
+<table border="0" cellspacing="1" cellpadding="4" width="100%"> 
+        <tr align='center'>
+	</div>
+        </tr> 
+        <tr align="center"> 
+ 	<td lol='lol' width='1%' class='pformstrip'>Type</td><td lol='lol' width='20%' class='pformstrip'>Username</td><td lol='lol' width='20%' class='pformstrip'>Date</td><td lol='lol' width='10%' class='pformstrip'>Contacted?</td><td lol='lol' width='8%' class='pformstrip'>Suspended</td><td lol='lol' width='5%' class='pformstrip'>Queued</td><td lol='lol' width='10%' class='pformstrip'>Restricted</td><td lol='lol' width='15%' class='pformstrip'>Warned By</td>
+  </tr> </table>
+ </div>
+
+
+
+
+</td>
+
+<!-- |shared:modcp-end| -->

@@ -1,0 +1,183 @@
+<!-- |shared:pm-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			     <!-- inbox folder -->
+<script language='JavaScript' type="text/javascript">
+<!--
+
+var ie  = document.all  ? 1 : 0;
+//var ns4 = document.layers ? 1 : 0;
+
+function hl(cb)
+{
+   if (ie)
+   {
+	   while (cb.tagName != "TR")
+	   {
+		   cb = cb.parentElement;
+	   }
+   }
+   else
+   {
+	   while (cb.tagName != "TR")
+	   {
+		   cb = cb.parentNode;
+	   }
+   }
+   cb.className = 'hlight';
+}
+
+function dl(cb) {
+   if (ie)
+   {
+	   while (cb.tagName != "TR")
+	   {
+		   cb = cb.parentElement;
+	   }
+   }
+   else
+   {
+	   while (cb.tagName != "TR")
+	   {
+		   cb = cb.parentNode;
+	   }
+   }
+   cb.className = 'dlight';
+}
+
+function cca(cb) {
+   if (cb.checked)
+   {
+	   hl(cb);
+   }
+   else
+   {
+	   dl(cb);
+   }
+}
+	   
+function CheckAll(cb) {
+	var fmobj = document.mutliact;
+	for (var i=0;i<fmobj.elements.length;i++) {
+		var e = fmobj.elements[i];
+		if ((e.name != 'allbox') && (e.type=='checkbox') && (!e.disabled)) {
+			e.checked = fmobj.allbox.checked;
+			if (fmobj.allbox.checked)
+			{
+			   hl(e);
+			}
+			else
+			{
+			   dl(e);
+			}
+		}
+	}
+}
+function CheckCheckAll(cb) {	
+	var fmobj = document.mutliact;
+	var TotalBoxes = 0;
+	var TotalOn = 0;
+	for (var i=0;i<fmobj.elements.length;i++) {
+		var e = fmobj.elements[i];
+		if ((e.name != 'allbox') && (e.type=='checkbox')) {
+			TotalBoxes++;
+			if (e.checked) {
+				TotalOn++;
+			}
+		}
+	}
+	if (TotalBoxes==TotalOn) {fmobj.allbox.checked=true;}
+	else {fmobj.allbox.checked=false;}
+}
+
+function select_read() {	
+	var fmobj = document.mutliact;
+	for (var i=0;i<fmobj.elements.length;i++) {
+		var e = fmobj.elements[i];
+		if ((e.type=='hidden') && (e.value == 1) && (! isNaN(e.name) ))
+		{
+			eval("fmobj.msgid_" + e.name + ".checked=true;");
+			hl(e);
+		}
+	}
+}
+
+function unselect_all() {	
+	var fmobj = document.mutliact;
+	for (var i=0;i<fmobj.elements.length;i++) {
+		var e = fmobj.elements[i];
+		if (e.type=='checkbox') {
+			e.checked=false;
+			dl(e);
+		}
+	}
+}
+
+//-->
+</script>
+<div class="pformstrip">Sent Items</div>
+<table width="100%" style="padding:6px">
+<tr>
+ <td valign="middle">
+  <!-- LEFT -->
+  <table style="width:250px" cellspacing="1" class="tableborder">
+   <tr>
+	<td class='row1' align='left' colspan='3'>Your folders are <!-- |pm_percent| -->% full</td>
+   </tr>
+   <tr>
+	<td align='left' valign='middle' class='row2' colspan='3'><img src='style_images/1/bar_left.gif' border='0' width='4' height='11' align='middle' alt='' /><img src='style_images/1/bar.gif' border='0' width='<!-- |pm_bar_width| -->' height='11' align='middle' alt='' /><img src='style_images/1/bar_right.gif' border='0' width='4' height='11' align='middle' alt='' /></td>
+   </tr>
+   <tr>
+	 <td class='row1' width='33%' align='left' valign='middle'>0%</td>
+	 <td class='row1' width='33%' align='center' valign='middle'>50%</td>
+	 <td class='row1' width='33%' align='right' valign='middle'>100%</td>
+   </tr>
+  </table>
+ </td>
+ <!-- RIGHT -->
+ <td align="right" valign="bottom" style="line-height:100%;">
+  Pages: <a href='index.php?act=Msg&&amp;CODE=1&amp;&st=0&amp;VID=sent&amp;sort='>View all</a><br /><br />
+  <a href='javascript:select_read()'>Select read messages</a> :: <a href='javascript:unselect_all()'>Unselect all</a><br /><br />
+  <form action="index.php?CODE=01&amp;act=Msg" name='jump' method="post">
+  <b>Jump to folder: </b>&nbsp; <select name='VID' class='forminput'>
+<option value='in'>Inbox</option>
+<option value='sent' selected='selected'>Sent Items</option>
+<!--EXTRA--></select>
+
+ <input type='submit' name='submit' value='Go!' class='forminput' />
+  </form>
+ </td>
+</tr>
+</table>
+
+<!-- INBOX TABLE -->
+  
+<form action="index.php?CODE=06&amp;act=Msg" name='mutliact' method="post">
+<div class="tableborder">
+  <table cellpadding='4' cellspacing='1' width="100%">
+  <tr>
+	<th width='5%'  class='titlemedium'>&nbsp;</th>
+	<th width='35%' class='titlemedium'><a href='index.php?act=Msg&amp;CODE=01&amp;VID=sent&amp;sort=title&amp;st='><b>Message Title</b></a></th>
+	<th width='30%' class='titlemedium'><a href='index.php?act=Msg&amp;CODE=01&amp;VID=sent&amp;sort=name&amp;st='><b>This message was sent to</b></a></th>
+	<th width='25%' class='titlemedium'><a href='index.php?act=Msg&amp;CODE=01&amp;VID=sent&amp;sort=msg_date&amp;st='><b>Date</b></a></th>
+	<th width='5%'  class='titlemedium'><input name="allbox" type="checkbox" value="Check All" onclick="CheckAll();" /></th>
+  </tr>      <tr>
+      <td class='row1' colspan='5' align='center'><b>No messages found</b></td>                
+      </tr>  <tr>
+   <td align='right' class='titlemedium' colspan='5'> 	
+	<div style="float: left;"><input type='text' name='search' placeholder='Search this folder...' size='20' maxlength='60' class='textinput' onfocus="this.value=''" />&nbsp;<input type='submit' name='go_search_folder' value='Go' class='forminput' /></div>
+	 <input type='submit' name='move' value='move to' class='forminput' /> <select name='VID' class='forminput'>
+<option value='in'>Inbox</option>
+<option value='sent' selected='selected'>Sent Items</option>
+<!--EXTRA--></select>
+
+ or <input type='submit' name='delete' value='delete' class='forminput' /> the selected messages
+  </td>
+</tr>
+</table>
+</div>
+</form>
+<div class="wrapmini" style="padding:6px"><{M_READ}>&nbsp;Read messages<br /><{M_UNREAD}>&nbsp;Unread messages</div>
+<div align="right" style="padding:6px">Pages: <a href='index.php?act=Msg&&amp;CODE=1&amp;&st=0&amp;VID=sent&amp;sort='>View all</a><br /><i>You have <!-- |pm_total| --> messages out of <!-- |pm_max| --> maximum storable messages</i></div> </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->

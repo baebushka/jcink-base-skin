@@ -1,0 +1,35 @@
+<!-- |shared:ucp-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			     <script language='Javascript' type="text/javascript">
+   var msg = "";
+   if ( msg != "")
+   {
+	   alert(msg);
+   }
+</script>
+
+<form action="index.php?" method="post" name='form1'>
+<input type='hidden' name='act' value='UserCP' />
+<input type='hidden' name='CODE' value='09' />
+<div class="pformstrip">Change your registered email address</div>
+<p><b>Your current email address:</b> admin@example.com</p>
+<table width="100%" style="padding:6px">
+<tr>
+  <td width='40%'><strong>Enter your new email address</strong></td>
+  <td align='left'><input type='text' name='in_email_1' value='' class='forminput' /></td>
+</tr>
+<tr>
+  <td><strong>Confirm the new email address</strong></td>
+  <td align='left'><input type='text' name='in_email_2' value='' class='forminput' /></td>
+</tr>
+<tr>
+  <td><strong>Your Current Password</strong></td>
+  <td align='left'><input type='password' name='password' value='' class='forminput' /></td>
+</tr>
+</table>
+<!--ANTIBOT-->
+<div align="center" class="pformstrip"><input type="submit" name='change_email' value="Change my Email Address" class='forminput' /></div>
+</form> </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->

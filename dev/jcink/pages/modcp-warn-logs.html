@@ -1,0 +1,54 @@
+<!-- |shared:modcp-menu| --><td valign='top' id="modcp-content">
+
+<script>
+function PopUp(url, name, width,height,center,resize,scroll,posleft,postop) {
+    if (posleft != 0) { x = posleft }
+    if (postop  != 0) { y = postop  }
+
+    if (!scroll) { scroll = 1 }
+    if (!resize) { resize = 1 }
+
+    if ((parseInt (navigator.appVersion) >= 4 ) && (center)) {
+      X = (screen.width  - width ) / 2;
+      Y = (screen.height - height) / 2;
+    }
+    if (scroll != 0) { scroll = 1 }
+
+    var Win = window.open( url, name, 'width='+width+',height='+height+',top='+Y+',left='+X+',resizable='+resize+',scrollbars='+scroll+',location=no,directories=no,status=no,menubar=no,toolbar=no');
+	}
+	</script><div class='tableborder'>
+<div class='maintitle' align='left'>Warn Log Entries</div>
+<table border="0" cellspacing="1" cellpadding="4" width="100%"> 
+        <tr align='center'>
+	</div>
+        </tr> 
+        <tr align="center"> 
+ 	<td lol='lol' width='1%' class='pformstrip'>Type</td><td lol='lol' width='20%' class='pformstrip'>Username</td><td lol='lol' width='20%' class='pformstrip'>Date</td><td lol='lol' width='10%' class='pformstrip'>Contacted?</td><td lol='lol' width='8%' class='pformstrip'>Suspended</td><td lol='lol' width='5%' class='pformstrip'>Queued</td><td lol='lol' width='10%' class='pformstrip'>Restricted</td><td lol='lol' width='15%' class='pformstrip'>Warned By</td>
+  </tr> </table>
+ </div><br />
+<form action='index.php?act=modcp&CODE=warnlogs' method='post'>
+<div class='tableborder'>
+<div class='maintitle'>Search</div>
+
+<table width='100%' cellspacing='0' cellpadding='5' align='center' border='0'>
+ <tr align="center"> 
+ 	<td class='pformstrip' colspan='2'>Input your search below</td>
+	</tr>
+<tr>
+<td class='pformleft'  width='40%'  valign='middle'><b>Search for...</b></td>
+<td class='pformright'  width='60%'  valign='middle'><input type='text' name='search_string' value='' size='30' class='forminput'></td>
+</tr>
+<tr>
+<td class='pformleft'  width='40%'  valign='middle'><b>Search by...</b></td>
+<td class='pformright'  width='60%'  valign='middle'>
+<select name='search_type' class='forminput'>
+	<option value='l.wlog_mid'>Username warned</option><option value='l.wlog_addedby'>Warned by</option>
+</select>
+</td>
+</tr>
+<tr><td align='center' class='pformstrip' colspan='2' ><input type='submit' value='Search' id='button' accesskey='s' class='forminput'></td></tr>
+</form></table></div><br />
+
+</td>
+
+<!-- |shared:modcp-end| -->

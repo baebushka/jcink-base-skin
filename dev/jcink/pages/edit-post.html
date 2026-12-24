@@ -1,0 +1,296 @@
+<script language="javascript1.2" type="text/javascript">
+<!--
+var MessageMax  = "";
+var Override    = "";
+MessageMax      = parseInt(MessageMax);
+
+if ( MessageMax < 0 )
+{
+	MessageMax = 0;
+}
+	
+function emo_pop()
+{
+  window.open('index.php?act=legends&CODE=emoticons&s=','Legends','width=250,height=500,resizable=yes,scrollbars=yes'); 
+}
+function bbc_pop()
+{
+  window.open('index.php?act=legends&CODE=bbcode&s=','Legends','width=700,height=500,resizable=yes,scrollbars=yes'); 
+}	
+function CheckLength() {
+
+	p = document.REPLIER.Post.value;
+	word_count = p.split(" ").length;
+	
+	MessageLength  = document.REPLIER.Post.value.length;
+	
+	message  = "";
+		if (MessageMax > 0) {
+			message = "Post: The maximum allowed length is " + MessageMax + " characters.";
+		} else {
+			message = "";
+		}
+		
+		alert(message + MessageLength + " characters, " + word_count + " words");
+}
+	
+	function ValidateForm(isMsg) {
+		MessageLength  = document.REPLIER.Post.value.length;
+		errors = "";
+		
+		if (isMsg == 1)
+		{
+			if (document.REPLIER.msg_title.value.length < 2)
+			{
+				errors = "You must enter a message title";
+			}
+		}
+	
+		if (MessageLength < 2) {
+			 errors = "You must enter a message to post!";
+		}
+		if (MessageMax !=0) {
+			if (MessageLength > MessageMax) {
+				errors = "The maximum allowed length is " + MessageMax + " characters. Current Characters: " + MessageLength;
+			}
+		}
+		if (errors != "" && Override == "") {
+			alert(errors);
+			return false;
+		} else {
+			document.REPLIER.submit.disabled = true;
+			return true;
+		}
+	}
+	
+	// IBC Code stuff
+
+	var text_enter_url      = "Enter the complete URL for the hyperlink";
+	var text_enter_url_name = "Enter the title of the webpage";
+	var text_enter_image    = "Enter the complete URL for the image";
+	var text_enter_email    = "Enter the email address";
+	var text_enter_flash    = "Enter the URL to the Flash movie.";
+	var text_code           = "Usage: [CODE] Your Code Here.. [/CODE]";
+	var text_quote          = "Usage: [QUOTE] Your Quote Here.. [/QUOTE]";
+	var error_no_url        = "You must enter a URL";
+	var error_no_title      = "You must enter a title";
+	var error_no_email      = "You must enter an email address";
+	var error_no_width      = "You must enter a width";
+	var error_no_height     = "You must enter a height";
+	var prompt_start        = "Enter the text to be formatted";
+	
+	var help_bold           = "Insert Bold Text (alt + b)";
+	var help_italic         = "Insert Italic Text (alt + i)";
+	var help_under          = "Insert Underlined Text (alt + u)";
+	var help_font           = "Insert Font Face tags";
+	var help_size           = "Insert Font Size tags";
+	var help_color          = "Insert Font Color tags";
+	var help_close          = "Close all open tags";
+	var help_url            = "Insert Hyperlink (alt+ h)";
+	var help_img            = "Image (alt + g) [img]http://www.dom.com/img.gif[/img]";
+	var help_email          = "Insert Email Address (alt + e)";
+	var help_quote          = "Insert Quoted Text (alt + q)";
+	var help_list           = "Create a list (alt + l)";
+	var help_code           = "Insert Monotype Text (alt + p)";
+	var help_click_close    = "Click button again to close";
+	var list_prompt         = "Enter a list item. Click 'cancel' or leave blank to end the list";
+	
+	
+	//-->
+</script>
+
+<form action='index.php?' method='post' name='REPLIER' onsubmit='return ValidateForm()'><input type='hidden' name='st' value='0' />
+<input type='hidden' name='act' value='Post' />
+<input type='hidden' name='s' value='' />
+<input type='hidden' name='f' value='1' />
+<input type='hidden' name='auth_key' value='local-preview' />
+
+<input type='hidden' name='CODE' value='09' />
+<input type='hidden' name='t' value='1' />
+<input type='hidden' name='p' value='1' />
+<input type='hidden' name='st' value='0' /><br />
+<script language='Javascript' type='text/javascript'>
+	<!--
+	function PopUp(url, name, width,height,center,resize,scroll,posleft,postop) {
+		if (posleft != 0) { x = posleft }
+		if (postop  != 0) { y = postop  }
+	
+		if (!scroll) { scroll = 1 }
+		if (!resize) { resize = 1 }
+	
+		if ((parseInt (navigator.appVersion) >= 4 ) && (center)) {
+		  X = (screen.width  - width ) / 2;
+		  Y = (screen.height - height) / 2;
+		}
+		if (scroll != 0) { scroll = 1 }
+	
+		var Win = window.open( url, name, 'width='+width+',height='+height+',top='+Y+',left='+X+',resizable='+resize+',scrollbars='+scroll+',location=no,directories=no,status=no,menubar=no,toolbar=no');
+	 }
+	//-->
+</script>
+
+<table class='tableborder' cellpadding="0" cellspacing="0" width="100%" id="posting-form">
+<tr>
+ <td class='maintitle' colspan="2">Editing a post in <!-- |topic_title| --></td>
+</tr>
+      
+
+<tr id='topic-settings-header'>
+ <td colspan="2" class='pformstrip'>Topic Settings</td>
+</tr>
+<tr id='topic-title'>
+  <td class='pformleft'>Topic Title</td>
+  <td class='pformright'><input type='text' size='40' maxlength='50' name='TopicTitle' value='<!-- |topic_title| -->' tabindex='1' class='forminput' /></td>
+</tr>
+<tr id='topic-desc'>
+   <td class='pformleft'>Topic Description</td>
+   <td class='pformright'><input type='text' size='40' maxlength='40' name='TopicDesc' value='' tabindex='2' class='forminput' /></td>
+</tr>
+<!--POLL BOX-->
+ <tr id='code-buttons-header'>
+   <td class='pformstrip' colspan="2">Code Buttons</td>
+ </tr>
+ <tr id='code-buttons'>
+   <td class='pformleft'>
+	   <input type='radio' class='radiobutton' name='bbmode' value='ezmode' onclick='setmode(this.value)' />&nbsp;<b>Guided Mode</b><br />
+	   <input type='radio' class='radiobutton' name='bbmode' value='normal' onclick='setmode(this.value)' checked="checked" />&nbsp;<b>Normal Mode</b>
+	   <script type='text/javascript' src='//files.jcink.net/html/jbfcode.js'></script>
+   </td>
+   <td class='pformright'>
+	<span id='bbcode-buttons'>
+	   <input type='button' accesskey='b' value=' B '       onclick='simpletag("B")' class='codebuttons' name='B' style="font-weight:bold" onmouseover="hstat('bold')" />
+	   <input type='button' accesskey='i' value=' I '       onclick='simpletag("I")' class='codebuttons' name='I' style="font-style:italic" onmouseover="hstat('italic')" />
+	   <input type='button' accesskey='u' value=' U '       onclick='simpletag("U")' class='codebuttons' name='U' style="text-decoration:underline" onmouseover="hstat('under')" />
+
+	   <select name='ffont' class='codebuttons' onchange="alterfont(this.options[this.selectedIndex].value, 'FONT')"  onmouseover="hstat('font')">
+	   <option value='0'>FONT</option>
+	   <option value='Arial' style='font-family:Arial'>Arial</option>
+	   <option value='Times' style='font-family:Times'>Times</option>
+	   <option value='Courier' style='font-family:Courier'>Courier</option>
+	   <option value='Impact' style='font-family:Impact'>Impact</option>
+	   <option value='Geneva' style='font-family:Geneva'>Geneva</option>
+	   <option value='Optima' style='font-family:Optima'>Optima</option>
+	   </select><select name='fsize' class='codebuttons' onchange="alterfont(this.options[this.selectedIndex].value, 'SIZE')" onmouseover="hstat('size')">
+	   <option value='0'>SIZE</option>
+	   <option value='1'>Small</option>
+	   <option value='7'>Large</option>
+	   <option value='14'>Largest</option>
+	   </select><select name='fcolor' class='codebuttons' onchange="alterfont(this.options[this.selectedIndex].value, 'COLOR')" onmouseover="hstat('color')">
+	   <option value='0'>COLOR</option>
+	   <option value='blue' style='color:blue'>Blue</option>
+	   <option value='red' style='color:red'>Red</option>
+	   <option value='purple' style='color:purple'>Purple</option>
+	   <option value='orange' style='color:orange'>Orange</option>
+	   <option value='yellow' style='color:yellow'>Yellow</option>
+	   <option value='gray' style='color:gray'>Gray</option>
+	   <option value='green' style='color:green'>Green</option>
+	   </select>
+	   <select name='talign' class='codebuttons' onchange="alterfont(this.options[this.selectedIndex].value, 'ALIGN')"  onmouseover="hstat('ALIGN')">
+	   <option value=''>ALIGN</option>	  
+	   <option value='left'>Left</option>
+	   <option value='center'>Center</option>
+	   <option value='right'>Right</option>
+	   </select>
+	   &nbsp; <a href='javascript:closeall();' onmouseover="hstat('close')">Close all Tags</a>
+	   <br />
+	   <input type='button' accesskey='h' value=' LINK ' onclick='tag_url()'            class='codebuttons' name='url' onmouseover="hstat('url')" />
+	   <input type='button' accesskey='g' value=' IMG '     onclick='tag_image()'          class='codebuttons' name='img' onmouseover="hstat('img')" />
+	   <input type='button' accesskey='e' value=' @TAG  '   onclick='tag_username()'     class='codebuttons' name='taguser' onmouseover="hstat('taguser')" />
+	   <input type='button' accesskey='q' value=' QUOTE '   onclick='simpletag("QUOTE")'   class='codebuttons' name='QUOTE' onmouseover="hstat('quote')" />
+	   <input type='button' accesskey='p' value=' CODE '    onclick='simpletag("CODE")'    class='codebuttons' name='CODE' onmouseover="hstat('code')" />
+	   <input type='button' accesskey='l' value=' LIST '     onclick='tag_list()'          class='codebuttons' name="LIST" onmouseover="hstat('list')" />
+	   <!--<input type='button' accesskey='l' value=' SQL '     onclick='simpletag("SQL")'     class='codebuttons' name='SQL'>
+	   <input type='button' accesskey='t' value=' HTML '    onclick='simpletag("HTML")'    class='codebuttons' name='HTML'>-->
+	   <input type='button' accesskey='d' value=' DOHTML '   onclick='simpletag("DOHTML")'   class='codebuttons' name='DOHTML' onmouseover="hstat('dohtml')" />
+	   <input type='button' class='codebuttons' value=' HIDE ' onclick="document.forms['REPLIER'].elements['Post'].value=document.forms['REPLIER'].elements['Post'].value+'[HIDE][/HIDE]'">
+	   </span>
+	   <br />
+	   Open Tags:&nbsp;<input type='text' name='tagcount' size='3' maxlength='3' style='font-size:10px;font-family:verdana,arial;border:0px;font-weight:bold;' readonly="readonly" class='row1' value="0" />
+	   &nbsp;<input type='text' name='helpbox' size='50' maxlength='120' style='width:auto;font-size:10px;font-family:verdana,arial;border:0px' readonly="readonly" class='row1' value="Hint: Use Guided Mode for helpful prompts" />
+	</td>
+   </tr>
+   <tr id='enter-your-post-header'>
+     <td colspan="2" class='pformstrip'>Enter your Post</td>
+   </tr>
+   <tr id='enter-your-post'>
+     <td class='pformleft' align='center'>
+	   <!--SMILIE TABLE-->
+	   <br /><div class='desc'><strong><a href='javascript:CheckLength()'>Check Post Length</a> &middot; <a href='javascript:bbc_pop()'>BB Code Help</a></strong></div>
+     </td>
+     <td class="pformright" valign='top'>
+  	
+		<textarea cols='80' rows='20' name='Post' tabindex='3' class='textinput'><!-- |first_post_text| --></textarea>
+
+		</td>
+   </tr>
+   <tr id='post-options'>
+	<td class='pformleft'><b>Post Options</b></td>
+	<td class='pformright'>
+	 <input type='checkbox' name='enableemo' class='checkbox' value='yes' checked="checked" />&nbsp;<b>Enable</b> emoticons?
+	 <br /><input type='checkbox' name='enablesig' class='checkbox' value='yes' checked="checked" />&nbsp;<b>Enable</b> signature?
+	 <!--IBF.TRACK-->
+	</td>
+   </tr>
+<!--QUOTE BOX-->
+ <tr id='post-icon-options'>
+  <td class='pformleft'><b>Post Icons</b></td>
+  <td class='pformright'>
+	<input type="radio" class="radiobutton" name="iconid" value="1" />&nbsp;&nbsp;<img src='style_images/1/icon1.gif'  align='middle' alt='' />&nbsp;&nbsp;&nbsp;<input type="radio" class="radiobutton" name="iconid" value="2"  />&nbsp;&nbsp;<img src='style_images/1/icon2.gif'  align='middle' alt='' />&nbsp;&nbsp;&nbsp;<input type="radio" class="radiobutton" name="iconid" value="3"  />&nbsp;&nbsp;<img src='style_images/1/icon3.gif'  align='middle' alt='' />&nbsp;&nbsp;&nbsp;<input type="radio" class="radiobutton" name="iconid" value="4"  />&nbsp;&nbsp;<img src='style_images/1/icon4.gif'  align='middle' alt='' />&nbsp;&nbsp;&nbsp;<input type="radio" class="radiobutton" name="iconid" value="5"  />&nbsp;&nbsp;<img src='style_images/1/icon5.gif'  align='middle' alt='' />&nbsp;&nbsp;&nbsp;<input type="radio" class="radiobutton" name="iconid" value="6"  />&nbsp;&nbsp;<img src='style_images/1/icon6.gif'  align='middle' alt='' />&nbsp;&nbsp;&nbsp;<input type="radio" class="radiobutton" name="iconid" value="7"  />&nbsp;&nbsp;<img src='style_images/1/icon7.gif'  align='middle' alt='' /><br />
+	<input type="radio" class="radiobutton" name="iconid" value="8" />&nbsp;&nbsp;<img src='style_images/1/icon8.gif'  align='middle' alt='' />&nbsp;&nbsp;&nbsp;<input type="radio" class="radiobutton" name="iconid" value="9"  />&nbsp;&nbsp;<img src='style_images/1/icon9.gif'  align='middle' alt='' />&nbsp;&nbsp;&nbsp;<input type="radio" class="radiobutton" name="iconid" value="10"  />&nbsp;&nbsp;<img src='style_images/1/icon10.gif'  align='middle' alt='' />&nbsp;&nbsp;&nbsp;<input type="radio" class="radiobutton" name="iconid" value="11"  />&nbsp;&nbsp;<img src='style_images/1/icon11.gif'  align='middle' alt='' />&nbsp;&nbsp;&nbsp;<input type="radio" class="radiobutton" name="iconid" value="12"  />&nbsp;&nbsp;<img src='style_images/1/icon12.gif'  align='middle' alt='' />&nbsp;&nbsp;&nbsp;<input type="radio" class="radiobutton" name="iconid" value="13"  />&nbsp;&nbsp;<img src='style_images/1/icon13.gif'  align='middle' alt='' />&nbsp;&nbsp;&nbsp;<input type="radio" class="radiobutton" name="iconid" value="14"  />&nbsp;&nbsp;<img src='style_images/1/icon14.gif'  align='middle' alt='' /><br />
+    <input type="radio" class="radiobutton" name="iconid" value="0" checked="checked" />&nbsp;&nbsp;[ Use None ]
+  </td>
+ </tr>
+
+  <tr id='post-as-header'>
+    <td colspan="2" class='pformstrip'>Post as user</td>
+  </tr>
+  <tr id='post-as'>
+    <td class='pformleft'>Select sub-account author...</span></td>
+    <td width='100%' class='pformright'>
+	
+	<script>
+	function edit_sub_user() {
+		if(document.getElementById('post_as_menu').value == -1){
+			document.getElementById('post_as_selector').innerHTML="<input type='text' class='forminput' name='post_as_username' size='40' placeholder='Enter username of any member here...'>";
+		}
+	}
+	</script>
+	
+	<span id="post_as_selector">
+		<select id='post_as_menu' name='post_as' class='forminput' onchange='edit_sub_user()'>
+		<option value='0'>-- Current author (don't change) --</option>
+		<option value='<!-- |viewer_id| -->'><!-- |viewer_name| --></option><option value='-1'>Enter username...</option>		
+		</select>
+	</span>
+	</td>
+  </tr>
+  
+<tr id='edit-by-line'>
+  <td class='pformleft'><b>Edit Options</b></td>
+  <td class='pformright'><input type='checkbox' name='add_edit' value='1'  class='forminput' />&nbsp;<b>Add</b> the 'Edit by' line in this post?</td>
+</tr>
+ <tr>
+  <td class='pformstrip' align='center' style='text-align:center' colspan="2">
+	<input type="submit" name="submit" value="Submit Modified Post" tabindex='4' class='forminput' accesskey='s' />
+	<input type="submit" name="preview" value="Preview Post" tabindex='5' class='forminput' />
+  </td>
+</tr>
+</table>
+</form>
+<br />
+<br clear="all" /><br />
+<div id='topic-summary'>
+	<div class="tableborder">
+	  <div class="pformstrip">Last 10 Posts [ In reverse order ]</div>
+	  <table cellpadding='6' cellspacing='1' border='0' width='100%'><!-- each posts_desc -->  <tr>
+    <td class='post2' valign='top' width='20%'><b><!-- |author_name| --></b></td>
+    <td class='post2' valign='top' width='80%'>Posted on <!-- |post_date| --></td>
+  </tr>
+  <tr>
+    <td class='post1' valign='top' width='20%'>&nbsp;</td>
+    <td class='post1' valign='top' width='80%'><div class='postcolor'> <!-- |post| --></div></td>
+  </tr><!-- /each -->
+  </table>
+  <div class="pformstrip"><a href="javascript:PopUp('index.php?act=ST&amp;f=1&amp;t=1','TopicSummary',700,450,1,1)">Review the complete topic (launches new window)</a></div>
+</div>
+</div>

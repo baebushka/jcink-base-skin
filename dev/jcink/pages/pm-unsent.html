@@ -1,0 +1,56 @@
+<!-- |shared:pm-menu| --> <td id="ucpcontent" valign="top">
+  <div class='maintitle'>Welcome to your control panel </div>            
+			     <script language='JavaScript' type="text/javascript">
+<!--
+function CheckAll(cb) {
+	var fmobj = document.mutliact;
+	for (var i=0;i<fmobj.elements.length;i++) {
+		var e = fmobj.elements[i];
+		if ((e.name != 'allbox') && (e.type=='checkbox') && (!e.disabled)) {
+			e.checked = fmobj.allbox.checked;
+		}
+	}
+}
+function CheckCheckAll(cb) {	
+	var fmobj = document.mutliact;
+	var TotalBoxes = 0;
+	var TotalOn = 0;
+	for (var i=0;i<fmobj.elements.length;i++) {
+		var e = fmobj.elements[i];
+		if ((e.name != 'allbox') && (e.type=='checkbox')) {
+			TotalBoxes++;
+			if (e.checked) {
+				TotalOn++;
+			}
+		}
+	}
+	if (TotalBoxes==TotalOn) {fmobj.allbox.checked=true;}
+	else {fmobj.allbox.checked=false;}
+}
+//-->
+</script>
+
+<form action="index.php?CODE=06&amp;act=Msg&amp;saved=1" name='mutliact' method="post">
+<div class="pformstrip">Saved Unsent Messages</div>
+<br />
+<div class="tableborder">
+<table cellpadding='4' cellspacing='1' align='center' width='100%'>
+<tr>
+  <th align='left' width='5%' class='titlemedium'>&nbsp;</td>
+  <th align='left' width='30%' class='titlemedium'><b>Message Title</b></th>
+  <th align='left' width='30%' class='titlemedium'><b>Message For</b></th>
+  <th align='left' width='20%' class='titlemedium'><b>Saved Date</b></th>
+  <th align='left' width='10%' class='titlemedium'><b>CC Users?</b></th>
+  <th align='left' width='5%' class='titlemedium'><input name="allbox" type="checkbox" value="Check All" onclick="CheckAll();" /></th>
+</tr>      <tr>
+      <td class='row1' colspan='5' align='center'><b>No messages found</b></td>                
+      </tr><tr>
+ <td align='center' nowrap class='titlemedium' colspan='6'><input type='submit' name='delete' value='delete' class='forminput' /> the selected messages</td>
+</tr>
+</table>
+</div>
+</form>
+                   </td>
+</tr>
+</table>
+<!-- |shared:ucp-end| -->
