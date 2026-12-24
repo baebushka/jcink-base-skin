@@ -405,7 +405,7 @@ Jcink has no HTML Template for these, so the preview uses the HTML a real board 
 | **User CP** | My Controls, alerts, and every settings page |
 | **Personal messages** | Inbox, reading and replying to a message, sent, compose, saved, tracker, folders, archive, empty folders |
 | **Board pages** | Who's online, moderating team, top posters, Shoutbox and its rules, help, board rules, privacy policy |
-| **Guests** | Log in, register, lost password, board message, board offline |
+| **Guests** | Log in, register, lost password and its new password form, resend validation email, board message, board offline |
 | **Mod CP** | Home, queue, reported posts, logs, prune, members, warnings, IP tools, validation |
 | **Store** | Store home, bank, inventory, shop, and the other store pages |
 | **Pop-ups** | Who posted, My friends, smilies and BB Code help |

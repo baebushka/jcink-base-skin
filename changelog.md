@@ -15,7 +15,7 @@ Version numbers go up like this:
 
 ## 1.6.0 – 2026-12-24
 
-- [ 🆕 ] **84 more pages in the preview**: posting, search, calendar, User CP, personal messages, Mod CP, store, log in and register, help, who's online, pop-ups and more. They use the HTML a real board outputs (`dev/jcink/pages/`), filled with your sample data.
+- [ 🆕 ] **90 more pages in the preview**: posting, search, calendar, User CP, personal messages, Mod CP, store, log in and register, help, who's online, pop-ups and more. They use the HTML a real board outputs (`dev/jcink/pages/`), filled with your sample data.
 - [ 🆕 ] An **All pages** list (`localhost:3000/__pages`, or **All pages** in the toolbar) linking to every page.
 - [ 🆕 ] The **Alerts** page lists new and read alerts made from your sample topics, and the "Logged in as" bar shows how many are new.
 - [ 🆕 ] The **inbox** lists sample messages, read and unread, from the new `data/messages.json`. Click one to read it, and Reply or Quote to answer it with the recipient, title and quote filled in.

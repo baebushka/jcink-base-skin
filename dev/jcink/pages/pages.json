@@ -54,6 +54,8 @@
   "login": {"label":"Log in","group":"Guests","address":"index.php?act=Login","title":"Log In","nav":[["Log In"]],"guest":true},
   "register": {"label":"Register (terms)","group":"Guests","address":"index.php?act=Reg","title":"Registration Form","nav":[["Registration Terms"]],"guest":true},
   "lost-password": {"label":"Lost password","group":"Guests","address":"index.php?act=Reg&CODE=10","title":"Lost Password Form","nav":[["Lost Password Form"]],"guest":true},
+  "lost-password-new": {"label":"Lost password: enter a new password","group":"Guests","address":"index.php?act=Reg&CODE=lostpassform","title":"Activation Form","nav":[["Activation Form"]],"guest":true},
+  "resend-validation": {"label":"Resend validation email","group":"Guests","address":"index.php?act=Reg&CODE=reval","title":"Resend validation email","nav":[["Resend validation email"]],"guest":true},
   "board-message": {"label":"Board message: guests can't view this","group":"Guests","address":"index.php?act=UserCP&guest=1","title":"Board Message","nav":[],"guest":true},
   "board-offline": {"label":"Board offline","group":"Guests","address":"index.php?act=idx&offline=1","title":"Board Offline","nav":[],"guest":true},
   "modcp-home": {"label":"Mod CP home","group":"Mod CP","address":"index.php?act=modcp","title":"Moderators Control Panel","nav":[["Moderators CP Home","index.php?act=modcp"]]},
