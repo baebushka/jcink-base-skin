@@ -2,7 +2,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
-const { ROOT, SKIN, DATA, JCINK, NAME_RULE, nameProblem, saveSkinName, loadSkin, loadGroups, groupStyle } = require("./skin");
+const { ROOT, SKIN, DATA, JCINK, NAME_RULE, nameProblem, saveSkinName, saveWebpageSetting, loadSkin, loadGroups, groupStyle } = require("./skin");
 const { createRenderer } = require("./render");
 const { pieces, skinXml, templatesXml } = require("./pieces");
 const { esc, inlineJson, PAGE_CSS, FORM_CSS, COPY_JS, radios, openFile } = require("./page-kit");
@@ -533,11 +533,25 @@ function copyPage() {
   const skin = loadSkin();
   const name = String(skin.info.name ?? "");
   const problem = nameProblem(skin.info.name);
+  const all = pieces(skin);
+  const webpages = all.filter((p) => p.webpage);
+  const copied = webpages.filter((p) => p.webpage.copy);
+  const toggle = (p, setting, label) => `<td><label><input type="checkbox" data-webpage="${esc(p.label)}" data-setting="${setting}" aria-label="${esc(p.label)}: ${label}"${p.webpage[setting] ? " checked" : ""}> Yes</label></td>`;
+  const manage = webpages.length
+    ? `<table class="manage"><tr><th>Webpage</th><th>Include in copy?</th><th>Include in board wrappers?</th></tr>
+${webpages.map((p) => `<tr><td><a href="/${esc(p.webpage.url)}" target="_blank">${esc(p.label)}</a>${p.webpage.problem ? `<p class="problem">${esc(p.webpage.problem)}</p>` : ""}</td>${toggle(p, "copy", "include in copy")}${toggle(p, "wrapper", "include in board wrappers")}</tr>`).join("\n")}
+</table>
+<p id="webpage-error" class="problem" role="alert"></p>`
+    : "<p>You don't have any yet. To add one, save it as <code>skin/pages/NAME.html</code>. The file's name becomes its include key.</p>";
+  const webpageInfo = ({ key, url, problem, wrapper }) => `
+    <p>Include key <code>${esc(key)}</code> &middot; Address <a href="/${esc(url)}" target="_blank">${esc(url)}</a> &middot; ${wrapper ? `In the wrapper <code>&lt;% ${esc(key)} %&gt;</code>` : "Not used in the wrapper"}</p>
+    <p>Allow key use in Board Wrappers? <b>${wrapper ? "Yes" : "No"}</b></p>${problem ? `
+    <p class="problem">${esc(problem)}</p>` : ""}`;
   const card = (p) => `
 <section>
-  <header><div><h2>${esc(p.label)}</h2><p>${esc(p.where)} &middot; <code>${esc(p.file)}</code></p></div>
-  <button data-copy="${p.id}">Copy</button></header>
-  <textarea id="code-${p.id}" readonly spellcheck="false">${esc(p.code)}</textarea>
+  <header><div><h2>${esc(p.label)}</h2><p>${esc(p.where)} &middot; <code>${esc(p.file)}</code></p>${p.webpage ? webpageInfo(p.webpage) : ""}</div>
+  <button data-copy="${esc(p.id)}">Copy</button></header>
+  <textarea id="code-${esc(p.id)}" readonly spellcheck="false">${esc(p.code)}</textarea>
 </section>`;
   const macroRows = Object.entries(skin.macros)
     .map(([k, v]) => `<tr><td><code>&lt;{${esc(k)}}&gt;</code></td><td><textarea id="code-m-${esc(k)}" readonly rows="1">${esc(v)}</textarea></td><td><button data-copy="m-${esc(k)}">Copy</button></td></tr>`)
@@ -547,7 +561,9 @@ function copyPage() {
   .downloads{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 24px}
   .skin-name{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
   .skin-name input{font:inherit;padding:7px 10px;border:1px solid #d4d4d8;border-radius:6px;width:26ch}
-  #name-error{color:#b91c1c}
+  #name-error,.problem{color:#b91c1c}
+  section p a,.manage a{color:#7c3aed}
+  .manage th{text-align:left;font-size:12px;color:#71717a} .manage label{cursor:pointer}
   .downloads a{background:#18181b;color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:600}
 </style></head><body><main>
 <h1>Copy to Jcink</h1>
@@ -559,16 +575,36 @@ function copyPage() {
 </form>
 <p>Used for the file names and for everything Jcink imports from them. ${esc(NAME_RULE)}</p>
 <p id="name-error" role="alert">${esc(problem)}</p>
+<h2 style="margin:24px 0 4px">Manage webpages</h2>
+<p style="margin-bottom:8px">Your own pages from <code>skin/pages/</code>. <b>Include in copy</b> lists the page's code further down, before the macros. <b>Include in board wrappers</b> lets your wrapper use it as <code>&lt;% NAME %&gt;</code>. Changes save right away.</p>
+${manage}
 <div class="downloads"${problem ? " hidden style=\"display:none\"" : ""}>
   <a href="/__skin.xml" download="${esc(name)}-skin.xml">Download full skin XML (stylesheet + wrapper + macros + templates)</a>
   <a href="/__templates.xml" download="${esc(name)}-templates.xml">Download HTML templates XML only</a>
 </div>
-${pieces(skin).map(card).join("")}
+${all.filter((p) => !p.webpage).map(card).join("")}
+${copied.length ? `<h2 style="margin:24px 0 8px">Webpages</h2>
+<p style="margin-bottom:8px">ACP &gt; Skins &amp; Templates &gt; Webpage Maker. Create a webpage, fill in the include key and wrapper setting shown here, and paste the code into Content. These aren't in the XML files, so copy each one by hand.</p>
+${copied.map(card).join("")}` : ""}
 <h2 style="margin:24px 0 8px">Macros</h2>
 <p style="margin-bottom:8px">ACP &gt; Skins &amp; Templates &gt; Macros. Each key goes in its own box.</p>
 <table>${macroRows}</table>
 </main>
 <script>${COPY_JS}
+document.addEventListener("change", async (e) => {
+  const { webpage, setting } = e.target.dataset;
+  if (!webpage) return;
+  const value = e.target.checked;
+  const error = document.getElementById("webpage-error");
+  try {
+    const res = await fetch("/__copy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ webpage, setting, value }) });
+    if (res.ok) return location.reload();
+    error.textContent = (await res.json()).error;
+  } catch {
+    error.textContent = "Couldn't save. Is the preview still running?";
+  }
+  e.target.checked = !value;
+});
 document.getElementById("skin-name").addEventListener("submit", async (e) => {
   e.preventDefault();
   const res = await fetch("/__copy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: document.getElementById("name").value }) });
@@ -581,6 +617,8 @@ document.getElementById("skin-name").addEventListener("submit", async (e) => {
 // ---- Every page the preview can show (/__pages) ----
 function pagesPage() {
   const groups = new Map([["Built from your HTML Templates", [["Board index", "/"], ["Forum", "/index.php?showforum=1"], ["Topic", "/index.php?showtopic=1"], ["Profile", "/index.php?showuser=1"], ["Member list", "/index.php?act=Members"]]]]);
+  const own = pieces().filter((p) => p.webpage).map((p) => [p.label, `/${p.webpage.url}`]);
+  if (own.length) groups.set("Your webpages", own);
   for (const p of Object.values(listPages())) groups.set(p.group, [...(groups.get(p.group) || []), [p.label, `/${p.address}`]]);
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All pages</title>
 <style>${PAGE_CSS}
@@ -590,7 +628,7 @@ function pagesPage() {
   section a:hover{text-decoration:underline}
 </style></head><body><main>
 <h1>All pages</h1>
-<p>Every board page you can preview. Except for the first group, Jcink builds these itself, so only your wrapper, stylesheet and macros change how they look.</p>
+<p>Every board page you can preview. Apart from the ones built from your HTML Templates and your own webpages, Jcink builds these itself, so only your wrapper, stylesheet and macros change how they look.</p>
 <div class="groups">${[...groups].map(([name, links]) => `<section><h2>${esc(name)}</h2>${links.map(([label, href]) => `<a href="${esc(href)}">${esc(label)}</a>`).join("")}</section>`).join("")}</div>
 </main></body></html>`;
 }
@@ -618,7 +656,7 @@ http
       if (p === "/__skin/stylesheet.css") return send(res, 200, "text/css", loadSkin().stylesheet);
       const cookies = Object.fromEntries((req.headers.cookie || "").split(/;\s*/).filter(Boolean).map((c) => c.split("=")));
       if (p === "/__groups") return send(res, 200, "text/html; charset=utf-8", groupsPage(cookies));
-      const editors = { "/__copy": (body) => saveSkinName(body.name), "/__fields": changeFields, "/__fields/open": openFieldsFile, "/__forums": forums.change, "/__forums/open": forums.open, "/__members": membersEditor.change, "/__members/open": membersEditor.open };
+      const editors = { "/__copy": (body) => ("webpage" in body ? saveWebpageSetting(body) : saveSkinName(body.name)), "/__fields": changeFields, "/__fields/open": openFieldsFile, "/__forums": forums.change, "/__forums/open": forums.open, "/__members": membersEditor.change, "/__members/open": membersEditor.open };
       if (editors[p] && req.method === "POST") {
         // Only the Copy, Fields, Forums and Members pages may write or open files: a JSON body (which other websites can't send without asking) from this origin.
         const origin = req.headers.origin;

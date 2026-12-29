@@ -1,7 +1,7 @@
 // Shared pieces for the helper pages (/__copy, /__groups, /__fields, /__forums and /__members).
 const { spawn } = require("child_process");
 
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // JSON to put inside a <script>; "<" is escaped so a title can't close the tag.
 const inlineJson = (v) => JSON.stringify(v).replace(/</g, "\\u003c");

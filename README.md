@@ -203,8 +203,9 @@ Each file here matches **one box in your Jcink Admin CP**, under *Skins & Templa
 | `wrapper.html` | The **board wrapper**: the page layout around everything (logo, search bar, where the forum content sits). Uses tags like `<% BOARD %>` and `<% NAVIGATION %>`. | Board Wrappers |
 | `stylesheet.css` | The **stylesheet** (CSS): all colors, fonts, sizes and spacing. | Style Sheets |
 | `macros.json` | Your **macros**: little replacements Jcink swaps in, like buttons and icons. `<{A_REPLY}>` in your code becomes the "Add Reply" button. Starts as Jcink's default macro set. | Macros |
-| `skin.json` | Your skin's **name**, shared by the skin files and everything Jcink imports from them. Letters, numbers and spaces only, up to 24 characters. | – (just a setting) |
+| `skin.json` | Your skin's **name** and your webpages' settings. The name is shared by the skin files and everything Jcink imports from them. Letters, numbers and spaces only, up to 24 characters. | – (just a setting) |
 | `templates/` | Your **HTML templates**: one file per template (see below). | HTML Templates |
+| `pages/` | Your own **webpages**, if you have any: one file per page (see below). | Webpage Maker |
 | `images/` | A place for your own images while developing. They show at `/images/your-file.png` in the preview. Before going live, upload them somewhere public and use that link instead. | – |
 
 > 💡**How to read `macros.json`:** each line is `"NAME": "what it turns into"`. For example:
@@ -237,6 +238,33 @@ Inside templates you'll see **variables** like `<!-- |posts| -->`. Jcink replace
 Some variables only show in certain cases, as on Jcink. For example, `<!-- |quick_login| -->` only appears when you're logged out, so choose **Guests** in the toolbar's group dropdown to see it.
 
 > **Tip:** If you add a variable or macro the preview doesn't know, a **⚠ number** appears in the bottom-right toolbar. Click it to see what's missing.
+
+#### 📄 `skin/pages/`: your own webpages
+
+Jcink's **Webpage Maker** lets you create extra pages, for example a guidebook, or a block of CSS you want to keep out of your stylesheet. To add one to your project, save it as an `.html` file in `skin/pages/`. The folder comes with an example, `webpage-test.html`, which you can edit or delete.
+
+**The file's name is the page's include key**, which is how Jcink finds it. A file called `RULES.html` works in two ways:
+
+| Use it as | How |
+|---|---|
+| **A page of its own** | Open or link to `index.php?act=Pages&kid=RULES` (or just `?act=Pages&kid=RULES`), the same link as on Jcink. It shows inside your wrapper, where `<% BOARD %>` is. |
+| **A part of your wrapper** | Write `<% RULES %>` in `wrapper.html` where you want its code to go. |
+
+- Include keys can be **up to 12 characters**. Stick to letters, numbers, `-` and `_`, and match capitals exactly: `act=Pages&kid=rules` won't open `RULES.html`. The preview tells you when only the capitals are wrong.
+- Don't use the name of one of Jcink's own tags, like `BOARD` or `CSS`.
+- Webpages can use the same variables as your wrapper, like `<!-- |name| -->`, and your macros.
+- For CSS, put it inside `<style>` and `</style>`. For JavaScript, use `<script>` and `</script>`.
+
+**Manage webpages**, near the top of the Copy page, lists them all and asks two things about each one. Both start as Yes:
+
+| Question | If you turn it off |
+|---|---|
+| **Include in copy?** | Its code isn't listed on the Copy page. The page still works in the preview. |
+| **Include in board wrappers?** | `<% NAME %>` doesn't work in your wrapper, and the toolbar warns you if your wrapper uses it. The page still opens at its own address. |
+
+Your choices are saved in `skin/skin.json`.
+
+To put them on your board, see [Adding your webpages](#adding-your-webpages).
 
 ### 🗂️ `data/`: sample content (stays on your computer)
 
@@ -344,7 +372,7 @@ There are three ways. Pick whichever is easiest for you.
 2. Each box is labelled with where it goes in your Admin CP, for example *Skins & Templates → HTML Templates → Post Row*.
 3. Click **Copy**, open that spot in your Admin CP, select everything in the box, paste, and save.
 
-Macros are listed at the bottom, each with its own Copy button.
+[Your webpages](#adding-your-webpages) and macros are listed at the bottom, each with its own Copy button.
 
 ### Option 2: Import a skin file
 
@@ -371,7 +399,16 @@ This creates two files in the `dist/` folder:
 npm run copy -- post_row
 ```
 
-This puts the Post Row template on your clipboard, ready to paste. Type `npm run copy` on its own to see every name you can use (`wrapper`, `stylesheet`, `mini_profile`).
+This puts the Post Row template on your clipboard, ready to paste. Type `npm run copy` on its own to see every name you can use (`wrapper`, `stylesheet`, `mini_profile`). Your webpages start with `page-`, like `page-RULES`.
+
+### Adding your webpages
+
+Jcink's skin files don't include webpages, so add each one by hand:
+
+1. In your Admin CP, go to *Skins & Templates → Webpage Maker*. The first time, set **Turn webpages online?** to Yes. If your wrapper uses any of them, set **Enable Include Keys for Board Wrappers?** to Yes too. Save the settings.
+2. Create a new webpage. Give it a title, and type the **include key** shown on the Copy page.
+3. Set **Allow key use in Board Wrappers?** to the answer shown on the Copy page.
+4. On the Copy page, scroll down to **Webpages**, click **Copy**, paste the code into **Content**, and save.
 
 ---
 
@@ -390,6 +427,7 @@ Use the toolbar, or type these addresses into your browser. They're the same add
 | **Topic** | `localhost:3000/index.php?showtopic=1` | Post Row and Mini Profile, plus the Add Reply / New Poll / New Topic buttons* |
 | **Profile** | `localhost:3000/index.php?showuser=1` | Main Profile |
 | **Member list** | `localhost:3000/index.php?act=Members` | Member List Header, Member List Row |
+| **Your own webpages** | `localhost:3000/index.php?act=Pages&kid=NAME` | `skin/pages/NAME.html` |
 | **Guest view** of any page above | add `&guest=1` (or `?guest=1` on the index) | Shows "Welcome Guest ( Log In \| Register )" instead of the logged-in links |
 
 Change the number in an address to see a different forum, topic or member.
@@ -435,7 +473,7 @@ Forms on these pages don't save anything. Most lists (sent items, moderator logs
 
 - **Lists** with sent items, events or search results of more than one kind
 - **The registration form** after agreeing to the terms
-- **Awards**, and **Webpages** made with Jcink's Webpage Maker
+- **Awards**
 - **Mobile version**
 
 Any other `?act=` address shows a "This page isn't simulated locally" box. **Want one added?** Open that page on a Jcink board, choose *View Page Source* in your browser, and share the source in an issue on this project's GitHub page. Remove your email address, IP addresses and any `auth_key` values first.

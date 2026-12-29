@@ -13,6 +13,13 @@ Version numbers go up like this:
 
 ---
 
+## 1.8.0 – 2026-12-29
+
+- [ 🆕 ] **Your own webpages**, for Jcink's Webpage Maker. Save one as `skin/pages/NAME.html` to open it at `index.php?act=Pages&kid=NAME`, the same link as on Jcink (capitals have to match), or put it in your wrapper with `<% NAME %>`. See "Your own webpages" in the README.
+- [ 🆕 ] **Manage webpages** on the Copy page lists them all, says if a name won't work as an include key, and asks two things about each one: **Include in copy?** and **Include in board wrappers?** Both start as Yes.
+- [ 🆕 ] The **Copy page** has a **Webpages** section before the macros, with a Copy button for each one you include. **All pages** and `npm run copy` list them too.
+- [ 🆕 ] The toolbar warns about wrapper tags that aren't Jcink's and don't match a webpage, such as a misspelled `<% NAME %>`, and about webpages your wrapper uses that aren't included in board wrappers.
+
 ## 1.7.0 – 2026-12-28
 
 - [ 🆕 ] **Every variable in Jcink's [HTML Templates](https://jcink.com/wiki/jfh-html-templates) and [Board Wrappers](https://jcink.com/wiki/jfb-skinning-board-wrappers-advanced) guides now works in the preview.** New ones include the store totals (`<!-- |richest_member| -->`, `<!-- |points_total| -->`…), the group permissions (`<!-- |g_use_pm| -->`…) and `<!-- |server_load| -->`.
