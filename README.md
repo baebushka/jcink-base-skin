@@ -241,7 +241,7 @@ Some variables only show in certain cases, as on Jcink. For example, `<!-- |quic
 
 #### 📄 `skin/pages/`: your own webpages
 
-Jcink's **Webpage Maker** lets you create extra pages, for example a guidebook, or a block of CSS you want to keep out of your stylesheet. To add one to your project, save it as an `.html` file in `skin/pages/`. The folder starts empty.
+Jcink's **Webpage Maker** lets you create extra pages, for example a guidebook, or a block of CSS you want to keep out of your stylesheet. To add one to your project, save it as an `.html` file in `skin/pages/`. The folder comes with an example, `webpage-test.html`, which you can edit or delete.
 
 **The file's name is the page's include key**, which is how Jcink finds it. A file called `RULES.html` works in two ways:
 
