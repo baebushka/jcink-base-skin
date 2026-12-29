@@ -13,6 +13,12 @@ Version numbers go up like this:
 
 ---
 
+## 1.9.0 – 2026-12-29
+
+- [ 🆕 ] **Custom fonts** work in the preview. Put them in `skin/files/fonts/` and link to `/files/fonts/your-font.ttf` in an `@font-face` rule.
+- [ 🔁 ] `skin/images/` is now `skin/files/`, with an `images/` and a `fonts/` folder inside. Images are at `/files/images/your-file.png` instead of `/images/your-file.png`.
+- [ ⏺️ ] Your own images and fonts were never found, because the preview looked for them in the wrong folder.
+
 ## 1.8.0 – 2026-12-29
 
 - [ 🆕 ] **Your own webpages**, for Jcink's Webpage Maker. Save one as `skin/pages/NAME.html` to open it at `index.php?act=Pages&kid=NAME`, the same link as on Jcink (capitals have to match), or put it in your wrapper with `<% NAME %>`. See "Your own webpages" in the README.

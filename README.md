@@ -206,7 +206,18 @@ Each file here matches **one box in your Jcink Admin CP**, under *Skins & Templa
 | `skin.json` | Your skin's **name** and your webpages' settings. The name is shared by the skin files and everything Jcink imports from them. Letters, numbers and spaces only, up to 24 characters. | – (just a setting) |
 | `templates/` | Your **HTML templates**: one file per template (see below). | HTML Templates |
 | `pages/` | Your own **webpages**, if you have any: one file per page (see below). | Webpage Maker |
-| `images/` | A place for your own images while developing. They show at `/images/your-file.png` in the preview. Before going live, upload them somewhere public and use that link instead. | – |
+| `files/images/` | A place for your own images while developing. They show at `/files/images/your-file.png` in the preview. Before going live, upload them somewhere public and use that link instead. | – |
+| `files/fonts/` | The same for your own **fonts** (`.ttf`, `.otf`, `.woff` or `.woff2`), at `/files/fonts/your-font.ttf` (see below). | – |
+
+> 💡**Using your own font:** put the file in `skin/files/fonts/`, then add this to `stylesheet.css` and use the name you gave it:
+>
+> ```css
+> @font-face { font-family: "My Font"; src: url("/files/fonts/my-font.ttf"); }
+>
+> h1 { font-family: "My Font", sans-serif; }
+> ```
+>
+> These addresses only exist in the preview. Before going live, upload the font to your board's File Manager and put its full link in `url("...")`.
 
 > 💡**How to read `macros.json`:** each line is `"NAME": "what it turns into"`. For example:
 > 

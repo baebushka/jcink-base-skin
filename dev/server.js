@@ -633,7 +633,7 @@ function pagesPage() {
 </main></body></html>`;
 }
 
-const TYPES = { ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".jpg": "image/jpeg", ".gif": "image/gif", ".svg": "image/svg+xml", ".webp": "image/webp" };
+const TYPES = { ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".svg": "image/svg+xml", ".webp": "image/webp", ".ttf": "font/ttf", ".otf": "font/otf", ".woff": "font/woff", ".woff2": "font/woff2" };
 const clients = new Set();
 
 function send(res, status, type, body) {
@@ -681,12 +681,14 @@ http
         res.writeHead(302, { Location: `https://files.jcink.net${p}` });
         return res.end();
       }
-      // Your own images: skin/images/x.png -> /images/x.png. Sample data images: data/images/x.png -> /data-images/x.png.
-      const imageDir = p.startsWith("/images/") ? SKIN : p.startsWith("/data-images/") ? path.join(DATA, "images") : null;
-      if (imageDir) {
-        const file = path.join(imageDir, p.replace(/^\/(data-)?images/, ""));
-        if (file.startsWith(imageDir) && fs.existsSync(file)) {
-          res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
+      // Your own files: skin/files/fonts/x.ttf -> /files/fonts/x.ttf. Sample data images: data/images/x.png -> /data-images/x.png.
+      // The stylesheet is served from /__skin/, so its relative links (url("files/...")) arrive with that in front.
+      const [, folder, name] = p.match(/^(?:\/__skin)?\/(files|data-images)\/(.+)$/) || [];
+      if (folder) {
+        const dir = folder === "files" ? path.join(SKIN, "files") : path.join(DATA, "images");
+        const file = path.join(dir, name);
+        if (file.startsWith(dir + path.sep) && fs.statSync(file, { throwIfNoEntry: false })?.isFile()) {
+          res.writeHead(200, { "Content-Type": TYPES[path.extname(file).toLowerCase()] || "application/octet-stream", "Cache-Control": "no-cache" });
           return fs.createReadStream(file).pipe(res);
         }
       }
