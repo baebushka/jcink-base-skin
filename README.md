@@ -203,7 +203,7 @@ Each file here matches **one box in your Jcink Admin CP**, under *Skins & Templa
 | `wrapper.html` | The **board wrapper**: the page layout around everything (logo, search bar, where the forum content sits). Uses tags like `<% BOARD %>` and `<% NAVIGATION %>`. | Board Wrappers |
 | `stylesheet.css` | The **stylesheet** (CSS): all colors, fonts, sizes and spacing. | Style Sheets |
 | `macros.json` | Your **macros**: little replacements Jcink swaps in, like buttons and icons. `<{A_REPLY}>` in your code becomes the "Add Reply" button. Starts as Jcink's default macro set. | Macros |
-| `skin.json` | Your skin's **name**, used for the downloadable skin file. | – (just a setting) |
+| `skin.json` | Your skin's **name**, shared by the skin files and everything Jcink imports from them. Letters, numbers and spaces only, up to 24 characters. | – (just a setting) |
 | `templates/` | Your **HTML templates**: one file per template (see below). | HTML Templates |
 | `images/` | A place for your own images while developing. They show at `/images/your-file.png` in the preview. Before going live, upload them somewhere public and use that link instead. | – |
 
@@ -233,6 +233,8 @@ Each file here matches **one box in your Jcink Admin CP**, under *Skins & Templa
 | `member_list_row.html` | Member List Row | One member in the member list. |
 
 Inside templates you'll see **variables** like `<!-- |posts| -->`. Jcink replaces these with real information, such as the member's post count. The [Jcink HTML Templates Documentation](https://jcink.com/wiki/jfh-html-templates) lists every variable each template can use, and they all work here too.
+
+Some variables only show in certain cases, as on Jcink. For example, `<!-- |quick_login| -->` only appears when you're logged out, so choose **Guests** in the toolbar's group dropdown to see it.
 
 > **Tip:** If you add a variable or macro the preview doesn't know, a **⚠ number** appears in the bottom-right toolbar. Click it to see what's missing.
 
@@ -306,6 +308,23 @@ If you make a mistake, the preview shows a red error message naming the file and
 
 - **Rename the board:** in `data/board.json`, change `"board_name"`.
 - **Preview as a different member:** in `data/board.json`, change `"viewer"` to that member's `id`.
+- **Optional sample settings:** add any of these to fill in more variables. Leave them out if you don't need them.
+
+  | File | Setting | Example | Fills in |
+  |---|---|---|---|
+  | `members.json` | `photo` | `"/data-images/avatar-1.svg"` | `photo`, `photo_url`, `photo_macro` |
+  | `members.json` | `awards`, `inventory` | `[1, 3]` (item ids from `store.json`) | `awards`, `awards_total`, `member_inventory` |
+  | `members.json` | `reputation` | `5` | `reputation`, `rep` |
+  | `members.json` | `warn` | `2` (0 to 5) | `warn_text`, `warn_img` |
+  | `members.json` | `banked` | `300` | The store totals in Board Statistics |
+  | `members.json` | `name_prefix`, `name_suffix` | `"★ "` | The store-bought name prefix and suffix in the Mini Profile |
+  | `members.json` | `email` | `"me@example.com"` | `email` in the wrapper |
+  | `forums.json` (forum) | `moderators` | `[1]` (member ids) | `moderators`, and `is_mod` in the wrapper |
+  | `forums.json` (forum) | `viewing` | `2` | `viewing`, `forum_active` |
+  | `forums.json` (topic or post) | `icon` | `3` | `posticon` |
+  | `forums.json` (post) | `attachment` | `"<img src='…'>"` | `attachments` |
+  | `board.json` (`stats`) | `events`, `events_limit` | `"Winter Festival"`, `7` | `events`, `events_limit` |
+  | `groups.json` | Any permission from the wrapper guide | `"g_use_pm": 0` | The variable with the same name |
 - **Add a member:** in `data/members.json`, copy a whole `{ … }` member block, paste it after the last one (add a comma between them), and give it a new `id`.
 - **Add a topic:** in `data/forums.json`, copy a topic block inside a forum's `"topics"` list and change its `id`, title and posts. Each post's `"author"` is a member's `id`.
 - **Add a forum that links to another site:** give the forum a `"redirect_url"` (see the "Discord" forum in the sample).
@@ -329,6 +348,8 @@ Macros are listed at the bottom, each with its own Copy button.
 
 ### Option 2: Import a skin file
 
+First, **name your skin**: type a name at the top of the Copy page and click **Save name**, or change `"name"` in `skin/skin.json`. The XML files and everything Jcink imports from them share this one name. It can only use letters (capitals are kept), the numbers 0-9 and spaces, up to 24 characters (spaces count).
+
 In the terminal (open a second one if the preview is running in the first), type:
 
 ```bash
@@ -339,11 +360,9 @@ This creates two files in the `dist/` folder:
 
 | File | What's in it | Where to import it |
 |---|---|---|
-| `…-skin.xml` | Your **whole skin**: stylesheet, wrapper, macros and HTML templates, in the same layout as Jcink's own skin export. | *Admin CP → Skins & Templates → Manage Skin Sets* → upload box at the bottom |
-| `…-templates.xml` | Only your **HTML templates**. | *Admin CP → Skins & Templates → HTML Templates* → upload box |
+| `YourName-skin.xml` | Your **whole skin**: stylesheet, wrapper, macros and HTML templates, in the same layout as Jcink's own skin export. | *Admin CP → Skins & Templates → Manage Skin Sets* → upload box at the bottom |
+| `YourName-templates.xml` | Only your **HTML templates**, including Main Profile and Member List. | *Admin CP → Skins & Templates → HTML Templates* → upload box |
 
-> The **Main Profile** and **Member List** templates aren't included in Jcink's template files. Copy those two from the Copy page instead.
->
 > **Tip:** the first time, import as a new skin set marked *Hide from Members* so you can check it before switching your board over.
 
 ### Option 3: Copy from the terminal

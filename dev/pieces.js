@@ -1,5 +1,5 @@
 // The list of things you paste into the Jcink Admin CP, and the importable XML files.
-const { TEMPLATES, loadSkin } = require("./skin");
+const { TEMPLATES, checkedName, loadSkin } = require("./skin");
 
 function pieces(skin = loadSkin()) {
   return [
@@ -19,11 +19,11 @@ function pieces(skin = loadSkin()) {
 function skinXml(skin = loadSkin()) {
   const item = (name, value) => `<item name='${name}'>${value}</item>`;
   const macros = Object.entries(skin.macros).map(([k, v]) => item(k, v)).join("\n\t\t\t");
-  const templates = xmlTemplates(skin).map((t) => item(t.name, skin.templates[t.name].trimEnd())).join("\n\t\t\t");
+  const templates = xmlTemplates(skin).map((t) => item(t.xmlName || t.name, skin.templates[t.name].trimEnd())).join("\n\t\t\t");
   return `<?xml version="1.0"?>
 \t\t<skin>
 
-\t\t<skinname>${skin.info.name}</skinname>
+\t\t<skinname>${checkedName(skin.info.name)}</skinname>
 \t\t<date>${exportDate(new Date())}</date>
 
 \t\t<stylesheet>
@@ -61,17 +61,17 @@ function exportDate(d) {
   return `${weekday} ${day}${suffix} of ${month} ${d.getFullYear()} ${pad(h)}:${pad(d.getMinutes())}:${pad(d.getSeconds())} ${d.getHours() < 12 ? "AM" : "PM"}`;
 }
 
-const xmlTemplates = (skin) => TEMPLATES.filter((t) => t.xml !== false && skin.templates[t.name].trim());
+const xmlTemplates = (skin) => TEMPLATES.filter((t) => skin.templates[t.name].trim());
 
 // Same layout as Jcink's own default template set download (HTML Templates > import).
 function templatesXml(skin = loadSkin()) {
   const items = xmlTemplates(skin)
-    .map((t) => ` <item name='${t.name}'>${skin.templates[t.name].trimEnd()}</item>`)
+    .map((t) => ` <item name='${t.xmlName || t.name}'>${skin.templates[t.name].trimEnd()}</item>`)
     .join("\n");
   return `<?xml version="1.0"?>
 <skin>
 
-<skinname>${skin.info.name}</skinname>
+<skinname>${checkedName(skin.info.name)}</skinname>
 
 <templates>
 ${items}

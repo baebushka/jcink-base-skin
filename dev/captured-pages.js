@@ -44,6 +44,13 @@ function sampleAlerts(allTopics, viewer) {
   return [...alerts.filter((a) => a.unread), ...alerts.filter((a) => !a.unread)];
 }
 
+// Page links for topics with more than one page of posts.
+function topicPages(t, perPage = 10) {
+  const pages = Math.ceil(t.posts.length / perPage);
+  if (pages < 2) return "";
+  return `<span class='small'>(Pages ${Array.from({ length: pages }, (_, i) => `<a href='index.php?showtopic=${t.id}&amp;st=${i * perPage}&amp;hl='>${i + 1} </a>`).join("")})</span>`;
+}
+
 // ctx: { query, board, fields, groups, categories, allForums, allTopics, alerts, inbox, store, members, viewer, skinName, group, memberVars, fill, dropOptions }
 function renderPage(page, ctx) {
   const { query, viewer, members, categories } = ctx;
@@ -103,11 +110,6 @@ function renderPage(page, ctx) {
   // View New Posts: topics marked "new_posts", latest activity first.
   const age = (t) => (/^today/i.test(t.posts.at(-1).date) ? 0 : /^yesterday/i.test(t.posts.at(-1).date) ? 1 : 2);
   const newTopics = ctx.allTopics.filter((t) => t.new_posts).sort((a, b) => age(a) - age(b));
-  const topicPages = (t, perPage = 10) => {
-    const pages = Math.ceil(t.posts.length / perPage);
-    if (pages < 2) return "";
-    return `<span class='small'>(Pages ${Array.from({ length: pages }, (_, i) => `<a href='index.php?showtopic=${t.id}&amp;st=${i * perPage}&amp;hl='>${i + 1} </a>`).join("")})</span>`;
-  };
   const lists = {
     new_topics: () =>
       newTopics.map((t) => {
@@ -296,4 +298,4 @@ function renderPage(page, ctx) {
   };
 }
 
-module.exports = { sampleAlerts, findPage, renderPage, listPages };
+module.exports = { topicPages, sampleAlerts, findPage, renderPage, listPages };

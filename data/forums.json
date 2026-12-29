@@ -8,6 +8,8 @@
         "name": "Announcements",
         "description": "News, updates, and rules for the board.",
         "new_posts": true,
+        "moderators": [1],
+        "viewing": 2,
         "topics": [
           {
             "id": 1,

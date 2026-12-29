@@ -2,7 +2,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
-const { ROOT, SKIN, DATA, JCINK, loadSkin, loadGroups, groupStyle } = require("./skin");
+const { ROOT, SKIN, DATA, JCINK, NAME_RULE, nameProblem, saveSkinName, loadSkin, loadGroups, groupStyle } = require("./skin");
 const { createRenderer } = require("./render");
 const { pieces, skinXml, templatesXml } = require("./pieces");
 const { esc, inlineJson, PAGE_CSS, FORM_CSS, COPY_JS, radios, openFile } = require("./page-kit");
@@ -531,6 +531,8 @@ function readBody(req) {
 
 function copyPage() {
   const skin = loadSkin();
+  const name = String(skin.info.name ?? "");
+  const problem = nameProblem(skin.info.name);
   const card = (p) => `
 <section>
   <header><div><h2>${esc(p.label)}</h2><p>${esc(p.where)} &middot; <code>${esc(p.file)}</code></p></div>
@@ -543,13 +545,23 @@ function copyPage() {
   return `<!doctype html><html><head><meta charset="utf-8"><title>Copy to Jcink</title>
 <style>${PAGE_CSS}
   .downloads{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 24px}
+  .skin-name{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .skin-name input{font:inherit;padding:7px 10px;border:1px solid #d4d4d8;border-radius:6px;width:26ch}
+  #name-error{color:#b91c1c}
   .downloads a{background:#18181b;color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:600}
 </style></head><body><main>
 <h1>Copy to Jcink</h1>
 <p>Each box matches a section in your Admin CP. Click Copy, then paste it into the place listed under its name.</p>
-<div class="downloads">
-  <a href="/__skin.xml" download>Download full skin XML (stylesheet + wrapper + macros + templates)</a>
-  <a href="/__templates.xml" download>Download HTML templates XML only</a>
+<form class="skin-name" id="skin-name">
+  <label for="name"><b>Skin name</b></label>
+  <input id="name" name="name" value="${esc(name)}" maxlength="24" pattern="[A-Za-z0-9 ]{1,24}" title="${esc(NAME_RULE)}" required autocomplete="off" spellcheck="false">
+  <button>Save name</button>
+</form>
+<p>Used for the file names and for everything Jcink imports from them. ${esc(NAME_RULE)}</p>
+<p id="name-error" role="alert">${esc(problem)}</p>
+<div class="downloads"${problem ? " hidden style=\"display:none\"" : ""}>
+  <a href="/__skin.xml" download="${esc(name)}-skin.xml">Download full skin XML (stylesheet + wrapper + macros + templates)</a>
+  <a href="/__templates.xml" download="${esc(name)}-templates.xml">Download HTML templates XML only</a>
 </div>
 ${pieces(skin).map(card).join("")}
 <h2 style="margin:24px 0 8px">Macros</h2>
@@ -557,6 +569,12 @@ ${pieces(skin).map(card).join("")}
 <table>${macroRows}</table>
 </main>
 <script>${COPY_JS}
+document.getElementById("skin-name").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const res = await fetch("/__copy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: document.getElementById("name").value }) });
+  if (res.ok) return location.reload();
+  document.getElementById("name-error").textContent = (await res.json()).error;
+});
 </script></body></html>`;
 }
 
@@ -599,11 +617,10 @@ http
       }
       if (p === "/__skin/stylesheet.css") return send(res, 200, "text/css", loadSkin().stylesheet);
       const cookies = Object.fromEntries((req.headers.cookie || "").split(/;\s*/).filter(Boolean).map((c) => c.split("=")));
-      if (p === "/__copy") return send(res, 200, "text/html; charset=utf-8", copyPage());
       if (p === "/__groups") return send(res, 200, "text/html; charset=utf-8", groupsPage(cookies));
-      const editors = { "/__fields": changeFields, "/__fields/open": openFieldsFile, "/__forums": forums.change, "/__forums/open": forums.open, "/__members": membersEditor.change, "/__members/open": membersEditor.open };
+      const editors = { "/__copy": (body) => saveSkinName(body.name), "/__fields": changeFields, "/__fields/open": openFieldsFile, "/__forums": forums.change, "/__forums/open": forums.open, "/__members": membersEditor.change, "/__members/open": membersEditor.open };
       if (editors[p] && req.method === "POST") {
-        // Only the Fields, Forums and Members pages may write or open files: a JSON body (which other websites can't send without asking) from this origin.
+        // Only the Copy, Fields, Forums and Members pages may write or open files: a JSON body (which other websites can't send without asking) from this origin.
         const origin = req.headers.origin;
         if (!/^application\/json\b/.test(req.headers["content-type"] || "") || (origin && origin !== `http://${req.headers.host}`)) {
           return send(res, 403, "application/json", JSON.stringify({ error: "Forbidden" }));
@@ -614,6 +631,7 @@ http
           .catch((err) => send(res, 400, "application/json", JSON.stringify({ error: err.message })));
         return;
       }
+      if (p === "/__copy") return send(res, 200, "text/html; charset=utf-8", copyPage());
       if (p === "/__fields") return send(res, 200, "text/html; charset=utf-8", fieldsPage());
       if (p === "/__forums") return send(res, 200, "text/html; charset=utf-8", forums.page());
       if (p === "/__members") return send(res, 200, "text/html; charset=utf-8", membersEditor.page());

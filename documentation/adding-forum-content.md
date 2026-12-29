@@ -286,7 +286,7 @@ Save, then click your forum on the board index (or go to `localhost:3000/index.p
 Then change:
 - `"id"`: one higher than the highest topic `id` in the whole file.
 - `"title"` and `"description"`: the topic title and the line under it. Use `""` for no description.
-- `"type"`: `"regular"`, or `"pinned"` to put it under "Important Topics".
+- `"type"`: `"regular"`, `"pinned"` to put it under "Important Topics", or `"announcement"` to put it under "Announcements".
 - `"views"`: any number.
 - The post inside `"posts"`: this is the **first post**, which starts the topic. See the next step for what each part means.
 
@@ -374,6 +374,7 @@ Add any of these inside a topic's `{ }`:
 | Add this | What it shows |
 |---|---|
 | `"type": "pinned"` | Pinned topic, listed under "Important Topics" |
+| `"type": "announcement"` | Announcement, listed above everything else |
 | `"hot": true` | The hot topic icon |
 | `"new_posts": true` | The "new posts" icon and a go-to-newest-post link |
 | `"locked": true` | The closed topic icon |
@@ -403,7 +404,7 @@ Add `"locked": true` inside a forum's `{ }` to show the read-only forum icon.
 | Topic | `id` | ✅ | Unique number across all topics. Page: `?showtopic=` + this number. |
 | Topic | `title` | ✅ | Topic title |
 | Topic | `description` | | Text under the title |
-| Topic | `type` | | `"regular"` or `"pinned"` |
+| Topic | `type` | | `"regular"`, `"pinned"` or `"announcement"` |
 | Topic | `views` | | View count |
 | Topic | `hot` | | `true` shows the hot topic icon |
 | Topic | `new_posts` | | `true` shows the new posts icon |

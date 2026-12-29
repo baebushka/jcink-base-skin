@@ -1,17 +1,50 @@
 // Builds board pages the way Jcink does: data -> HTML templates -> wrapper -> macros.
-const { loadSkin, loadData, groupStyle } = require("./skin");
-const { sampleAlerts, findPage, renderPage } = require("./captured-pages");
+const { loadSkin, loadData, groupStyle, nameProblem } = require("./skin");
+const { sampleAlerts, topicPages, findPage, renderPage } = require("./captured-pages");
 
 const GUEST_GROUP = 2; // Jcink's built-in Guests group
 
+const attr = (text) => String(text ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;");
 const stripTags = (html) => String(html).replace(/<[^>]*>/g, "");
 const nl2br = (text) => String(text).replace(/\r?\n/g, "<br />");
+
+// Group settings available in the wrapper. Add one to a group in data/groups.json ("g_use_pm": 0) to change it.
+// Order: [Admin, every other group, Guests].
+const PERMISSIONS = {
+  g_view_board: [1, 1, 1],
+  g_edit_profile: [1, 1, 0],
+  g_subacct_max: [10, 10, 0],
+  g_post_new_topics: [1, 1, 0],
+  g_reply_own_topics: [1, 1, 0],
+  g_reply_other_topics: [1, 1, 0],
+  g_delete_own_posts: [1, 0, 0],
+  g_open_close_posts: [1, 0, 0],
+  g_edit_posts: [1, 1, 0],
+  g_vote_polls: [1, 1, 0],
+  g_use_pm: [1, 1, 0],
+  g_access_offline: [1, 0, 0],
+  g_avoid_q: [1, 0, 0],
+  g_avoid_flood: [1, 0, 0],
+  g_avatar_upload: [1, 1, 0],
+  g_calendar_post: [1, 0, 0],
+  g_max_messages: [100, 100, 0],
+  g_max_mass_pm: [10, 0, 0],
+  g_hide_from_list: [0, 0, 0],
+  g_dohtml: [1, 0, 0],
+  g_access_cp: [1, 0, 0],
+  g_is_supmod: [1, 0, 0],
+};
+const groupPermissions = (g) => {
+  const column = g.id === 4 ? 0 : g.id === GUEST_GROUP ? 2 : 1;
+  return Object.fromEntries(Object.entries(PERMISSIONS).map(([key, defaults]) => [key, g[key] === undefined ? defaults[column] : Number(g[key])]));
+};
 
 function createRenderer(query, cookies = {}) {
   const skin = loadSkin();
   const data = loadData();
   const { board, fields, categories, groups } = data;
   const warnings = new Set();
+  if (nameProblem(skin.info.name)) warnings.add(`skin/skin.json: ${nameProblem(skin.info.name)}`);
 
   // ---------- member groups ----------
 
@@ -76,12 +109,17 @@ function createRenderer(query, cookies = {}) {
     if ("prefix" in g || "suffix" in g) warnings.add(`data/groups.json: ${g.name}'s "prefix" and "suffix" aren't used. Names are always wrapped in <span class='g-${g.id}'>.`);
   }
   for (const m of members) if (!groupById.has(Number(m.group))) warnings.add(`data/members.json: ${m.name} has "group": ${m.group}, but no group in data/groups.json has that id.`);
-  const memberGroups = JSON.stringify(Object.fromEntries(groups.map((g) => [g.id, group(g.id)])));
+  // Variables Jcink prints as JSON for use in a <script>. Macros are swapped in first, so their quotes can't break it.
+  const json = (value) => JSON.stringify(value, (_, v) => (typeof v === "string" ? applyMacros(v) : v)).replace(/<\//g, "<\\/");
+  const groupUrl = (g) => `index.php?act=Members&filter=${g.id}`;
+  const memberGroups = json(Object.fromEntries(groups.map((g) => [g.id, { id: g.id, ...group(g.id), total: members.filter((m) => Number(m.group) === g.id).length, url: groupUrl(g) }])));
   // Log In, Register and similar pages are only ever seen logged out.
   let captured = findPage(query);
   const viewer = asGuest || captured?.guest ? null : memberById.get(board.viewer) || null;
   // Guests get Jcink's "you're not logged in" message on members-only pages.
   if (!viewer && captured && ["User CP", "Personal messages", "Mod CP"].includes(captured.group)) captured = findPage({ act: "UserCP", guest: "1" });
+
+  const isStaff = viewer?.group === 4;
 
   const allForums = [];
   for (const cat of categories) {
@@ -164,10 +202,25 @@ function createRenderer(query, cookies = {}) {
     return `<a href='${profileUrl(m)}'>${g.prefix}${m.name}${g.suffix}</a>`;
   };
 
+  // Default ranks: one pip, two from 10 posts, three from 30.
+  const pips = (m) => "<{A_STAR}>".repeat(m.posts >= 30 ? 3 : m.posts >= 10 ? 2 : 1);
+  const mailUrl = (m) => `index.php?act=Mail&amp;CODE=00&amp;MID=${m.id}`;
+  // "awards" and "inventory" list item ids from data/store.json.
+  const storeIcons = (ids, member, key) =>
+    (ids || [])
+      .map((id) => {
+        const item = (data.store.items || []).find((i) => i.id === Number(id));
+        if (!item) warnings.add(`data/members.json: ${member.name}'s "${key}" lists item ${id}, but no item in data/store.json has that id.`);
+        return item ? `<img src='${item.icon || ""}' alt='${attr(item.name)}' title='${attr(item.name)}' />` : "";
+      })
+      .join(" ");
+
   // Variables every member-based template shares (mini profile, post row, profile, member list).
   function memberVars(m) {
     const g = group(m.group);
     const avatarUrl = m.avatar || "<{AVATAR_URL}>";
+    const warn = Math.min(5, Math.max(0, Math.round(Number(m.warn) || 0)));
+    const awards = m.awards || [];
     return {
       id: m.id,
       parent_id: m.parent_id || 0,
@@ -186,7 +239,7 @@ function createRenderer(query, cookies = {}) {
       prefix: g.prefix,
       suffix: g.suffix,
       g_icon: g.icon,
-      member_rank_img: g.icon ? `<img src='${g.icon}' alt='' />` : "",
+      member_rank_img: g.icon ? `<img src='${g.icon}' alt='' />` : pips(m),
       member_joined: m.joined,
       joined: m.joined,
       age: m.age,
@@ -200,20 +253,20 @@ function createRenderer(query, cookies = {}) {
       last_post: m.last_activity,
       signature: m.signature,
       pm: `index.php?act=Msg&amp;CODE=04&amp;MID=${m.id}`,
-      email: "",
-      photo: "",
-      photo_url: "",
-      reputation: "",
-      rep: "",
-      awards: "",
-      awards_total: "",
-      name_prefix: "",
-      name_suffix: "",
-      warn_text: "",
-      warn_minus: "",
-      warn_img: "",
-      warn_add: "",
-      member_inventory: "",
+      email: mailUrl(m),
+      photo: m.photo ? `<img src='${m.photo}' border='0' alt='' />` : "<{NO_PHOTO}>",
+      photo_url: m.photo || "",
+      reputation: m.reputation ?? 0,
+      rep: `Reputation: ${m.reputation ?? 0}`,
+      awards: storeIcons(awards, m, "awards"),
+      awards_total: `<a href='${profileUrl(m)}'>Awards: ${awards.length}</a>`,
+      name_prefix: m.name_prefix || "",
+      name_suffix: m.name_suffix || "",
+      warn_text: `Warn: (${warn * 20}%)`,
+      warn_minus: isStaff ? "<a href='#'><{WARN_MINUS}></a>" : "",
+      warn_img: `<{WARN_${warn}}>`,
+      warn_add: isStaff ? "<a href='#'><{WARN_ADD}></a>" : "",
+      member_inventory: storeIcons(m.inventory, m, "inventory"),
       ...fieldVars(m),
     };
   }
@@ -249,7 +302,7 @@ function createRenderer(query, cookies = {}) {
       total_posts: topics.length + replies,
       last_post: lp ? lp.date : "--",
       last_topic: last ? `<a href='${topicUrl(last)}&amp;view=getnewpost' title='${last.title}'>${last.title}</a>` : "N/A",
-      last_topic_text: last ? last.title : "",
+      last_topic_text: last ? (last.title.length > 30 ? `${last.title.slice(0, 27)}...` : last.title) : "",
       last_topic_fulltext: last ? last.title : "",
       last_topic_url: last ? topicUrl(last) : "",
       last_topic_id: last ? last.id : "",
@@ -265,8 +318,8 @@ function createRenderer(query, cookies = {}) {
       last_unread: last ? `<a href='${topicUrl(last)}&amp;view=getlastpost'><{LAST_POST}></a>` : "",
       subforums: subs.length ? `<br /><i>Subforums:</i> ${subList}` : "",
       subforums_list: subList,
-      moderators: "",
-      viewing: "",
+      moderators: f.moderators?.length ? `Forum Led by: ${f.moderators.map((id) => memberById.get(id)).filter(Boolean).map(memberLink).join(", ")}` : "",
+      viewing: f.viewing ? `(${f.viewing} Viewing)` : "",
       redirect_on: f.redirect_url ? 1 : 0,
       redirect_url: f.redirect_url || "",
       redirect_hits: f.redirect_hits || 0,
@@ -276,20 +329,23 @@ function createRenderer(query, cookies = {}) {
   const forumRows = (forums, cat) =>
     forums.map((f) => ({ cat, ...f })).map((f) => template(f.redirect_url ? "redirect_row" : "forum_row", forumRowVars(f))).join("\n");
 
+  // "icon" on a topic or post is the number of a post icon, as on the New Topic page.
+  const postIcon = (n) => (Number(n) ? `<img src='style_images/1/icon${Number(n)}.gif' alt='' />` : "");
+
   function topicRowVars(t) {
     const first = t.posts[0];
     const lp = lastPost(t);
     const starter = memberById.get(first.author);
     const poster = memberById.get(lp.author);
-    const marker = t.locked ? "<{B_LOCKED}>" : t.type === "pinned" ? "<{B_PIN}>" : t.hot ? "<{B_HOT}>" : t.new_posts ? "<{B_NEW}>" : "<{B_NORM}>";
+    const marker = t.locked ? "<{B_LOCKED}>" : t.type === "pinned" || t.type === "announcement" ? "<{B_PIN}>" : t.hot ? "<{B_HOT}>" : t.new_posts ? "<{B_NEW}>" : "<{B_NORM}>";
     return {
       tid: t.id,
       macro_img: marker,
-      posticon: "",
+      posticon: postIcon(t.icon),
       topic: `<a href='${topicUrl(t)}' title='This topic was started: ${first.date}'>${t.title}</a>`,
       topic_text: t.title,
       topic_url: topicUrl(t),
-      pages: "",
+      pages: topicPages(t),
       topic_desc: t.description || "",
       description: t.description || "",
       starter: memberLink(starter),
@@ -313,7 +369,7 @@ function createRenderer(query, cookies = {}) {
       prefix: t.type === "pinned" ? "<b>Pinned:</b>" : "",
       go_new_post: t.new_posts ? `<a href='${topicUrl(t)}&amp;view=getnewpost'><{NEW_POST}></a>` : "",
       class_new_post: t.new_posts ? "topic-new-post" : "",
-      mod_checkbox: "",
+      mod_checkbox: isStaff ? `<input type='checkbox' name='tid[]' value='${t.id}' class='checkbox' />` : "",
       type: t.type || "regular",
     };
   }
@@ -340,6 +396,33 @@ function createRenderer(query, cookies = {}) {
     return { title: board.board_name, nav: [], board: html + boardStats() };
   }
 
+  // Shown under the index when logged out. The fields are the ones on Jcink's log in page.
+  const quickLogin = () => `<form action='index.php?act=Login&amp;CODE=01&amp;CookieDate=1' method='post'>
+  <div align='right'><strong>Quick Log In</strong>
+    <input type='text' class='forminput' size='10' name='UserName' placeholder='User Name' />
+    <input type='password' class='forminput' size='10' name='PassWord' placeholder='Password' />
+    <input type='submit' class='forminput' value='Go' />
+  </div>
+</form>`;
+
+  function storeStats() {
+    const items = data.store.items || [];
+    const sum = (list, value) => list.reduce((n, x) => n + (Number(value(x)) || 0), 0);
+    const worth = (m) => (Number(m.points) || 0) + (Number(m.banked) || 0);
+    const richest = [...members].sort((a, b) => worth(b) - worth(a))[0];
+    const onHand = sum(members, (m) => m.points);
+    const banked = sum(members, (m) => m.banked);
+    return {
+      store_products: sum(items, (i) => i.stock),
+      store_value: sum(items, (i) => (i.price || 0) * (i.stock || 0)),
+      points_total: onHand + banked,
+      points_banked: banked,
+      points_circulated: onHand,
+      richest_member: richest ? memberLink(richest) : "",
+      richest_member_total: richest ? worth(richest) : 0,
+    };
+  }
+
   function boardStats() {
     const online = members.filter((m) => m.online);
     const s = board.stats;
@@ -349,10 +432,10 @@ function createRenderer(query, cookies = {}) {
       total_anons: s.total_anons,
       total_mems: online.length,
       online_list: online.map(memberLink).join(", "),
-      online_legend: "",
-      list_links: "",
-      events: "",
-      events_limit: "",
+      online_legend: groups.filter((g) => g.id !== GUEST_GROUP).map((g) => `[ <a href='${attr(groupUrl(g))}'>${group(g.id).prefix}${g.name}${group(g.id).suffix}</a> ]`).join(" "),
+      list_links: "Show detailed by: <a href='index.php?act=Online&amp;CODE=listall&amp;sort_key=click'>Last Click</a>, <a href='index.php?act=Online&amp;CODE=listall&amp;sort_key=name&amp;sort_order=asc&amp;show_mem=reg'>Member Name</a>",
+      events: s.events || "There are no forthcoming calendar events",
+      events_limit: s.events_limit ?? 7,
       birthdays: s.birthdays,
       birthdays_list: s.birthdays_list,
       total_posts: allTopics.reduce((n, t) => n + t.posts.length, 0),
@@ -364,8 +447,9 @@ function createRenderer(query, cookies = {}) {
       online_today_list: online.map(memberLink).join(", "),
       most_online_oneday: s.most_online_oneday,
       most_online_oneday_date: s.most_online_oneday_date,
-      quick_login: "",
-      toplinks: "",
+      ...storeStats(),
+      quick_login: viewer ? "" : quickLogin(),
+      toplinks: "<div class='toplinks' align='center'><a href='index.php?act=Search&amp;CODE=getactive'>Today's active topics</a> &middot; <a href='index.php?act=Stats'>Today's top 10 posters</a> &middot; <a href='index.php?act=Stats&amp;CODE=leaders'>The moderating team</a></div>",
       member_groups: memberGroups,
     });
   }
@@ -382,20 +466,32 @@ function createRenderer(query, cookies = {}) {
     if (f.subforums?.length) {
       html += template("subf_head", { forum_id: f.id }, { FORUM_ROWS: forumRows(f.subforums, f.cat) });
     }
+    const SUBHEADS = { announcement: "<{T_ANNO_SUBHEAD}>", pinned: "<{T_PIN_SUBHEAD}>", regular: "<{T_REG_SUBHEAD}>" };
     let lastType = null;
-    const rows = (f.topics || [])
+    const topicRows = (topics) => topics
       .map((t) => {
-        const type = t.type === "pinned" ? "pinned" : "regular";
-        const head = type !== lastType ? `<tr><td colspan='8' class='darkrow1'>${type === "pinned" ? "<{T_PIN_SUBHEAD}>" : "<{T_REG_SUBHEAD}>"}</td></tr>` : "";
+        const type = t.type in SUBHEADS ? t.type : "regular";
+        const head = type !== lastType ? `<tr><td colspan='8' class='darkrow1'>${SUBHEADS[type]}</td></tr>` : "";
         lastType = type;
         return head + template("topic_row", topicRowVars(t));
       })
       .join("\n");
+    const announcements = topicRows((f.topics || []).filter((t) => t.type === "announcement"));
+    const rows = topicRows((f.topics || []).filter((t) => t.type !== "announcement"));
+    const dropdown = (name, options) => `<select name='${name}' class='forminput'>${options.map((o) => `<option>${o}</option>`).join("")}</select>`;
     html += buttons(`<a href='#'><{A_POST}></a><a href='#'><{A_POLL}></a>`);
+    // Moderators get a form around the topic list for the checkboxes. The template has to close it with mod_form_end.
+    if (isStaff) html += "<form action='#' method='post' name='modform'>";
     html += template(
       "topic_list_head",
-      { forum_id: f.id, forum_name: f.name, mod_form_end: "", forum_active: "", sort_options: "" },
-      { ANNOUNCEMENTS: "", TOPIC_ROWS: rows || "<tr><td colspan='8' class='row4'><{NO_TOPICS}></td></tr>" }
+      {
+        forum_id: f.id,
+        forum_name: f.name,
+        mod_form_end: isStaff ? "<input type='hidden' name='act' value='mod' /></form>" : "",
+        forum_active: `<div class='activeuserstrip'>${f.viewing || 1} User(s) are browsing this forum (${viewer ? (f.viewing || 1) - 1 : f.viewing || 1} Guests and 0 Anonymous Users)${viewer ? `<br />1 Members: ${memberLink(viewer)}` : ""}</div>`,
+        sort_options: `<div class='darkrow1' align='center'><form action='index.php?showforum=${f.id}' method='post'>Showing topics sorted by ${dropdown("sort_key", ["last posting date", "topic title", "topic starter", "topic replies", "topic views"])} in ${dropdown("sort_by", ["descending order", "ascending order"])} from ${dropdown("prune_day", ["the beginning", "today", "the last 7 days", "the last 30 days"])} <input type='submit' value='Go!' class='forminput' /></form></div>`,
+      },
+      { ANNOUNCEMENTS: announcements, TOPIC_ROWS: rows || "<tr><td colspan='8' class='row4'><{NO_TOPICS}></td></tr>" }
     );
     const nav = f.parent ? [[f.parent.name, `index.php?showforum=${f.parent.id}`], [f.name]] : [[f.name]];
     return { title: `${board.board_name} -> ${f.name}`, nav: [[f.cat.name, `index.php?c=${f.cat.id}`], ...nav], board: html };
@@ -409,9 +505,12 @@ function createRenderer(query, cookies = {}) {
         const m = memberById.get(p.author);
         const pid = t.id * 1000 + i + 1;
         const mv = memberVars(m);
-        const mini = template("mini_profile", { ...mv, topic_id: t.id, forum_id: t.forum.id, icon_id: 0 });
+        const mini = template("mini_profile", { ...mv, topic_id: t.id, forum_id: t.forum.id, icon_id: p.icon || 0 });
         return template("post_row", {
           ...mv,
+          // In post rows these are the group's prefix and suffix, not the store's.
+          name_prefix: mv.prefix,
+          name_suffix: mv.suffix,
           pid,
           topic_id: t.id,
           forum_id: t.forum.id,
@@ -419,28 +518,28 @@ function createRenderer(query, cookies = {}) {
           name_css: "normalname",
           post_class: "post-normal",
           post_css: i % 2 ? "post2" : "post1",
-          posticon: "",
-          post_icon: "",
+          posticon: postIcon(p.icon),
+          post_icon: postIcon(p.icon),
           permalink: `index.php?showtopic=${t.id}&amp;view=findpost&amp;p=${pid}`,
           post_date: p.date,
-          mod_checkbox: "",
+          mod_checkbox: isStaff ? `<input type='checkbox' name='pid[]' value='${pid}' class='checkbox' />` : "",
           mini_profile: mini,
           signature: m.signature ? `<{SIG_SEPARATOR}><div class='signature'>${m.signature}</div>` : "",
-          attachment: "",
-          attachments: "",
+          attachment: p.attachment || "",
+          attachments: p.attachment || "",
           post: p.body,
-          ip_address: "",
+          ip_address: isStaff ? "IP: 127.0.0.1" : "",
           report_link: `<a href='#'><{P_REPORT}></a>`,
           delete_button: `<a href='#'><{P_DELETE}></a>`,
           edit_button: `<a href='#'><{P_EDIT}></a>`,
           quote_button: `<a href='#'><{P_QUOTE}></a>`,
           pm: `<a href='${mv.pm}'><{P_MSG}></a>`,
-          email: "",
+          email: `<a href='${mv.email}'><{P_EMAIL}></a>`,
           gtalk: "",
           aim: "",
           yahoo: "",
           msn: "",
-          rep_options: "",
+          rep_options: viewer ? "<a href='#' title='Add'>+</a> <a href='#' title='Subtract'>-</a>" : "",
         });
       })
       .join("\n");
@@ -463,24 +562,46 @@ function createRenderer(query, cookies = {}) {
   function profilePage(id) {
     const m = memberById.get(Number(id));
     if (!m) return notFound(`Member ${id} isn't in data/members.json`);
+    // The other sample members stand in for this one's visitors, commenters and friends.
+    const others = members.filter((o) => o !== m).slice(0, 3);
+    const thumb = (o) => (o.avatar ? `<img src='${o.avatar}' border='0' width='25' height='25' alt='' />` : "<{AVATAR}>");
+    const subaccounts = members.filter((o) => o.parent_id === m.id);
+    const now = new Date();
+    const joined = Date.parse(String(m.joined).replace(/^(\d+)-(\w+) (\d{2})$/, "$1 $2 20$3"));
+    const days = Number.isNaN(joined) ? 1 : Math.max(1, Math.ceil((now - joined) / 86400000));
     const html = template("profile", {
       ...memberVars(m),
-      parent_name: "",
-      local_time: "",
-      posts_day: "",
-      activity: "",
-      visitors: "[]",
-      comments: "[]",
-      comment_form: "",
-      friends: "[]",
-      subaccounts: "",
+      awards_total: (m.awards || []).length,
+      parent_name: memberById.get(m.parent_id)?.name || "",
+      local_time: now.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" }),
+      posts_day: Math.round((m.posts / days) * 10) / 10,
+      activity: m.online ? "Viewing Board Index" : "(Offline)",
+      visitors: json(others.map((o) => ({ visitor_id: String(o.id), visitor_name: o.name, visitor_avatar: thumb(o), visitor_date: o.last_activity }))),
+      comments: json(others.map((o, i) => ({
+        comment_id: String(others.length - i),
+        avatar: thumb(o),
+        name: `<a href='?showuser=${o.id}'>${o.name}</a>`,
+        date: o.last_activity,
+        message: ["Welcome to the board!", "Love your character.", "We should plot sometime."][i],
+        options: isStaff || viewer === m ? "[  <a href='#'>Delete</a> ]" : "",
+      }))),
+      comment_form: viewer ? `<form action='${profileUrl(m)}' method='post'><input type='text' name='comment' id='comment-message' class='forminput' /> <input type='submit' value='Add Comment' class='forminput' /></form>` : "",
+      friends: json(others.map((o) => ({ friend_id: String(o.id), friend_name: o.name, friend_avatar: thumb(o) }))),
+      subaccounts: subaccounts.length
+        ? `<select class='forminput' onchange="if (this.value) location.href='index.php?showuser=' + this.value"><option value=''>Subaccounts (${subaccounts.length})</option>${subaccounts.map((o) => `<option value='${o.id}'>${o.name}</option>`).join("")}</select>`
+        : "",
     });
     return { title: `${board.board_name} -> Viewing Profile: ${m.name}`, nav: [[`Viewing Profile: ${m.name}`]], board: html };
   }
 
   function membersPage() {
     const rows = members
-      .map((m) => template("member_list_row", { ...memberVars(m), pips: "", email_macro: "", photo_macro: "" }))
+      .map((m) => template("member_list_row", {
+        ...memberVars(m),
+        pips: pips(m),
+        email_macro: `<a href='${mailUrl(m)}'><{P_EMAIL}></a>`,
+        photo_macro: m.photo ? `<a href='${m.photo}' target='_blank'><{CAMERA}></a>` : "",
+      }))
       .join("\n");
     const html = template(
       "member_list_head",
@@ -554,18 +675,19 @@ function createRenderer(query, cookies = {}) {
       skin_hidden: 0,
       skin_default: 1,
       modcp_issues: 0,
+      server_load: "[ Server Load: 0.42 ]",
       input_IP_ADDRESS: "127.0.0.1",
     };
     for (const [k, v] of Object.entries(query)) vars[`input_${k}`] = v;
     if (viewer) {
       const g = group(viewer.group);
-      Object.assign(vars, fieldVars(viewer), {
+      Object.assign(vars, fieldVars(viewer), groupPermissions(groupById.get(Number(viewer.group)) || {}), {
         name: viewer.name,
         id: viewer.id,
         parent_id: viewer.parent_id || 0,
         avatar: viewer.avatar || "<{AVATAR_URL}>",
         posts: viewer.posts,
-        email: "",
+        email: viewer.email || "member@example.com",
         view_sigs: 1,
         view_avs: 1,
         joined: viewer.joined,
@@ -578,13 +700,13 @@ function createRenderer(query, cookies = {}) {
         suffix: g.suffix,
         g_title: g.title,
         g_icon: g.icon,
-        g_access_cp: viewer.group === 4 ? 1 : 0,
-        g_is_supmod: viewer.group === 4 ? 1 : 0,
-        is_mod: 0,
+        is_mod: allForums.some((f) => f.moderators?.includes(viewer.id)) ? 1 : 0,
       });
     } else {
       const g = group(GUEST_GROUP);
-      Object.assign(vars, fieldVars(null), { name: "Guest", id: 0, g_id: GUEST_GROUP, g_title: g.title, prefix: g.prefix, suffix: g.suffix, g_icon: g.icon, posts: 0 });
+      Object.assign(vars, fieldVars(null), groupPermissions(groupById.get(GUEST_GROUP) || { id: GUEST_GROUP }), {
+        parent_id: 0, avatar: "", email: "", view_sigs: 1, view_avs: 1, joined: "", last_post: "", last_visit: "", last_activity: "", time_offset: 0, is_mod: 0,
+        name: "Guest", id: 0, g_id: GUEST_GROUP, g_title: g.title, prefix: g.prefix, suffix: g.suffix, g_icon: g.icon, posts: 0 });
     }
     return vars;
   }

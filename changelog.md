@@ -13,6 +13,18 @@ Version numbers go up like this:
 
 ---
 
+## 1.7.0 – 2026-12-28
+
+- [ 🆕 ] **Every variable in Jcink's [HTML Templates](https://jcink.com/wiki/jfh-html-templates) and [Board Wrappers](https://jcink.com/wiki/jfb-skinning-board-wrappers-advanced) guides now works in the preview.** New ones include the store totals (`<!-- |richest_member| -->`, `<!-- |points_total| -->`…), the group permissions (`<!-- |g_use_pm| -->`…) and `<!-- |server_load| -->`.
+- [ 🆕 ] Optional settings for members (photo, awards, reputation, warnings…), forums (moderators, people viewing), posts (icon, attachment) and groups (permissions). See "Optional sample settings" in the README.
+- [ 🆕 ] **Announcement** topics (`"type": "announcement"`), also on the Forums page.
+- [ 🆕 ] **Name your skin** on the Copy page (or in `skin/skin.json`). The XML files and everything Jcink imports from them share this one name, with capitals kept.
+- [ 🔁 ] Skin names can only use letters, numbers and spaces, up to 24 characters. **If yours has symbols or is longer, change it**: the XML files won't build until you do.
+- [ ⏺️ ] `<!-- |quick_login| -->` now shows the log in form when you preview as a guest. It was always blank.
+- [ ⏺️ ] Other variables that were always blank now show sample content: top links, group legend, events, sort options, page links, moderator checkboxes, email buttons, warnings, and profile comments, visitors, friends and subaccounts.
+- [ ⏺️ ] `<!-- |member_groups| -->` now includes each group's `id`, `total` and `url`, as on Jcink.
+- [ ⏺️ ] The **Main Profile**, **Member List Header** and **Member List Row** templates are now included in both importable XML files, under the names Jcink's own skin export uses. **Run `npm run build` again** to get files with all 12 templates.
+
 ## 1.6.0 – 2026-12-24
 
 - [ 🆕 ] **90 more pages in the preview**: posting, search, calendar, User CP, personal messages, Mod CP, store, log in and register, help, who's online, pop-ups and more. They use the HTML a real board outputs (`dev/jcink/pages/`), filled with your sample data.

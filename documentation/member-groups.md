@@ -356,6 +356,7 @@ Switch groups in the toolbar to check each version of your design.
 | `name` | ✅ | The group's title. Printed by `<!-- \|g_title\| -->`. | Group Title |
 | `icon` | | An image address, printed by `<!-- \|g_icon\| -->` | Group Icon |
 | `clr1-hex`, `clr2-hex`, … | | The group's colours, as hex codes. Each becomes `--clr1-hex` and `--clr1-rgb` in the [generated CSS](#generating-css). | – (CSS only) |
+| `g_use_pm`, `g_dohtml`, … | | A permission, as `1`, `0` or a number. Printed by the wrapper variable with the same name. Without it, the preview uses a sensible default. | The group's permissions |
 | Anything else | | A CSS variable with the same name, like `"radius": "6px"` → `--radius: 6px;` (see [step 4](#any-other-css-variable)) | – (CSS only) |
 
 ---

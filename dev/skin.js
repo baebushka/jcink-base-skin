@@ -8,7 +8,7 @@ const DATA = path.join(ROOT, "data");
 const JCINK = path.join(__dirname, "jcink");
 
 // Each file in skin/templates maps to one box in ACP > Skins & Templates > HTML Templates.
-// `xml: false` means Jcink's template XML import doesn't cover it; paste it by hand.
+// `xmlName` is what Jcink calls the template in its XML files, when that differs from the file name here.
 const TEMPLATES = [
   { name: "cat_head", label: "Category List Header" },
   { name: "subf_head", label: "Subforum List Header" },
@@ -19,9 +19,9 @@ const TEMPLATES = [
   { name: "board_stats", label: "Board Statistics" },
   { name: "mini_profile", label: "Mini Profile" },
   { name: "post_row", label: "Post Row" },
-  { name: "profile", label: "Main Profile", xml: false },
-  { name: "member_list_head", label: "Member List Header", xml: false },
-  { name: "member_list_row", label: "Member List Row", xml: false },
+  { name: "profile", label: "Main Profile" },
+  { name: "member_list_head", label: "Member List Header", xmlName: "memberlist_head" },
+  { name: "member_list_row", label: "Member List Row", xmlName: "memberlist_row" },
 ];
 
 const read = (file) => fs.readFileSync(file, "utf8");
@@ -32,6 +32,25 @@ function readJSON(file) {
   } catch (err) {
     throw new Error(`${path.relative(ROOT, file)} is not valid JSON: ${err.message}`);
   }
+}
+
+// The one name shared by the XML files and everything Jcink imports from them ("name" in skin/skin.json).
+const NAME_RULE = "Use only letters (A-Z, a-z), numbers (0-9) and spaces, up to 24 characters, starting and ending with a letter or number.";
+const nameProblem = (name) => (typeof name === "string" && /^(?=.{1,24}$)[A-Za-z0-9]+( +[A-Za-z0-9]+)*$/.test(name) ? "" : `The skin name "${name ?? ""}" can't be used. ${NAME_RULE}`);
+
+function checkedName(name) {
+  const problem = nameProblem(name);
+  if (problem) throw new Error(`${problem} Change "name" in skin/skin.json, or set it on the Copy page.`);
+  return name;
+}
+
+function saveSkinName(typed) {
+  const name = typeof typed === "string" ? typed.trim() : typed;
+  const problem = nameProblem(name);
+  if (problem) throw new Error(problem);
+  const file = path.join(SKIN, "skin.json");
+  fs.writeFileSync(file, JSON.stringify({ ...readJSON(file), name }, null, 2) + "\n");
+  return { name };
 }
 
 function loadSkin() {
@@ -71,7 +90,7 @@ function groupStyle(g) {
   const vars = [];
   const problems = [];
   for (const [key, raw] of Object.entries(g)) {
-    if (GROUP_SETTINGS.has(key)) continue;
+    if (GROUP_SETTINGS.has(key) || key.startsWith("g_")) continue; // g_ settings are permissions
     const clr = key.match(/^clr(\d+)-hex$/);
     if (clr) {
       const m = String(raw).trim().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i);
@@ -126,4 +145,4 @@ function loadData() {
   };
 }
 
-module.exports = { ROOT, SKIN, DATA, JCINK, TEMPLATES, loadSkin, loadData, loadGroups, groupStyle };
+module.exports = { ROOT, SKIN, DATA, JCINK, TEMPLATES, NAME_RULE, nameProblem, checkedName, saveSkinName, loadSkin, loadData, loadGroups, groupStyle };

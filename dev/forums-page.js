@@ -197,7 +197,7 @@ function saveTopic(cats, body, members) {
     id,
     title: text(input.title, "Topic Title"),
     description: str(input.description),
-    type: input.type === "pinned" ? "pinned" : "regular",
+    type: ["announcement", "pinned"].includes(input.type) ? input.type : "regular",
     hot: flag(input.hot) || undefined,
     new_posts: flag(input.new_posts) || undefined,
     locked: flag(input.locked) || undefined,
@@ -356,7 +356,7 @@ function page() {
   const topicItem = (t, i, n) => {
     const a = `data-kind="topic" data-id="${esc(t.id)}"`;
     const posts = t.posts || [];
-    const tags = [t.type === "pinned" && tag("pin", "Pinned"), t.hot && tag("hot", "Hot"), t.new_posts && tag("new", "New posts"), t.locked && tag("lock", "Locked")].filter(Boolean).join("");
+    const tags = [t.type === "pinned" && tag("pin", "Pinned"), t.type === "announcement" && tag("pin", "Announcement"), t.hot && tag("hot", "Hot"), t.new_posts && tag("new", "New posts"), t.locked && tag("lock", "Locked")].filter(Boolean).join("");
     return `<details class="topic" data-key="t-${esc(t.id)}">
   <summary class="row"><span class="caret">&#9656;</span>
     <span class="main"><b>${esc(t.title)}</b>${tags}${t.description ? `<p>${esc(t.description)}</p>` : ""}
@@ -496,7 +496,7 @@ ${cats.map(catSection).join("") || '<div class="none">No categories yet. Add one
     <tr><th><b>Topic Title</b></th><td><input type="text" name="title" maxlength="200"></td></tr>
     <tr><th><b>Topic Description</b><span>The line under the title. Can be empty.</span></th><td><input type="text" name="description"></td></tr>
     <tr><th><b>Type</b><span>Pinned topics are listed under "Important Topics".</span></th>
-      <td><select name="type"><option value="regular">Regular</option><option value="pinned">Pinned</option></select></td></tr>
+      <td><select name="type"><option value="regular">Regular</option><option value="pinned">Pinned</option><option value="announcement">Announcement</option></select></td></tr>
     <tr><th><b>Views</b></th><td><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-digits name="views"></td></tr>
     ${radios("hot", "<b>Hot topic?</b><span>Shows the hot topic icon.</span>", "0")}
     ${radios("new_posts", "<b>Has new posts?</b><span>Shows the new posts icon and a go-to-newest-post link.</span>", "0")}
