@@ -1,5 +1,5 @@
 // The list of things you paste into the Jcink Admin CP, and the importable XML files.
-const { TEMPLATES, checkedName, loadSkin } = require("./skin");
+const { TEMPLATES, checkedName, webpageSettings, webpageUrl, webpageProblem, loadSkin } = require("./skin");
 
 function pieces(skin = loadSkin()) {
   return [
@@ -11,6 +11,14 @@ function pieces(skin = loadSkin()) {
       where: `Skins & Templates > HTML Templates > ${t.label}`,
       file: `skin/templates/${t.name}.html`,
       code: skin.templates[t.name],
+    })),
+    ...Object.entries(skin.webpages).map(([name, code]) => ({
+      id: `page-${name}`,
+      label: name,
+      where: `Skins & Templates > Webpage Maker > ${name}`,
+      file: `skin/pages/${name}.html`,
+      code,
+      webpage: { key: name, url: webpageUrl(name), problem: webpageProblem(name), ...webpageSettings(skin.info, name) },
     })),
   ];
 }

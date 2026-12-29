@@ -53,6 +53,53 @@ function saveSkinName(typed) {
   return { name };
 }
 
+// Webpages for ACP > Skins & Templates > Webpage Maker: { "NAME": code } from skin/pages/NAME.html.
+// The file name is the page's include key: index.php?act=Pages&kid=NAME, and <% NAME %> in the wrapper.
+function loadWebpages() {
+  const dir = path.join(SKIN, "pages");
+  if (!fs.existsSync(dir)) return {};
+  const files = fs.readdirSync(dir).filter((f) => /^[^.].*\.html$/i.test(f)).sort((a, b) => a.localeCompare(b));
+  return Object.fromEntries(files.map((f) => [f.slice(0, -5), read(path.join(dir, f))]));
+}
+
+// The Copy page's two settings for each webpage. Both are on unless "webpages" in skin/skin.json says false.
+const WEBPAGE_SETTINGS = ["copy", "wrapper"];
+function webpageSettings(info, name) {
+  const saved = Object.hasOwn(info.webpages || {}, name) ? info.webpages[name] : {};
+  return Object.fromEntries(WEBPAGE_SETTINGS.map((key) => [key, saved?.[key] !== false]));
+}
+
+function saveWebpageSetting({ webpage, setting, value }) {
+  const names = Object.keys(loadWebpages());
+  if (!names.includes(webpage)) throw new Error(`There's no skin/pages/${webpage}.html. Reload the page to update the list.`);
+  if (!WEBPAGE_SETTINGS.includes(setting) || typeof value !== "boolean") throw new Error("That isn't a webpage setting.");
+  const file = path.join(SKIN, "skin.json");
+  const { webpages: saved, ...info } = readJSON(file);
+  // Only what's turned off is written down, and only for webpages that still exist.
+  const off = names.flatMap((name) => {
+    const settings = webpageSettings({ webpages: saved }, name);
+    if (name === webpage) settings[setting] = value;
+    const entries = Object.entries(settings).filter(([, on]) => !on);
+    return entries.length ? [[name, Object.fromEntries(entries)]] : [];
+  });
+  if (off.length) info.webpages = Object.fromEntries(off);
+  fs.writeFileSync(file, JSON.stringify(info, null, 2) + "\n");
+  return { webpage, setting, value };
+}
+
+const webpageUrl = (name) => `index.php?act=Pages&kid=${encodeURIComponent(name)}`;
+
+// Jcink's own wrapper tags, which an include key can't replace.
+const WRAPPER_TAGS = ["TITLE", "CSS", "BOARD HEADER", "NAVIGATION", "PM", "DSHOUTBOX", "BOARD", "SKIN_SELECTOR", "AFFS", "COPYRIGHT", "STATS", "JAVASCRIPT", "GENERATOR"];
+
+// Why a webpage's name wouldn't work as its include key ("" if it would).
+function webpageProblem(name) {
+  if (name.length > 12) return `"${name}" is ${name.length} characters, and Jcink's include keys can only have 12. Shorten the file's name.`;
+  if (!/^[A-Za-z0-9_-]+$/.test(name)) return `"${name}" has a space or symbol in it. Use only letters, numbers, - and _ in the file's name.`;
+  if (WRAPPER_TAGS.includes(name)) return `<% ${name} %> is one of Jcink's own wrapper tags. Give the file another name.`;
+  return "";
+}
+
 function loadSkin() {
   const templates = {};
   for (const t of TEMPLATES) {
@@ -65,6 +112,7 @@ function loadSkin() {
     stylesheet: read(path.join(SKIN, "stylesheet.css")),
     macros: readJSON(path.join(SKIN, "macros.json")),
     templates,
+    webpages: loadWebpages(),
   };
 }
 
@@ -145,4 +193,4 @@ function loadData() {
   };
 }
 
-module.exports = { ROOT, SKIN, DATA, JCINK, TEMPLATES, NAME_RULE, nameProblem, checkedName, saveSkinName, loadSkin, loadData, loadGroups, groupStyle };
+module.exports = { ROOT, SKIN, DATA, JCINK, TEMPLATES, NAME_RULE, nameProblem, checkedName, saveSkinName, webpageSettings, saveWebpageSetting, webpageUrl, webpageProblem, loadSkin, loadData, loadGroups, groupStyle };

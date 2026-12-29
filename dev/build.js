@@ -18,3 +18,5 @@ fs.writeFileSync(path.join(dist, `${name}-skin.xml`), skinXml(skin));
 fs.writeFileSync(path.join(dist, `${name}-templates.xml`), templatesXml(skin));
 console.log(`dist/${name}-skin.xml       -> ACP > Skins & Templates > Manage Skin Sets (import): stylesheet, wrapper, macros and templates`);
 console.log(`dist/${name}-templates.xml  -> ACP > Skins & Templates > HTML Templates (import): templates only`);
+const webpages = Object.keys(skin.webpages).length;
+if (webpages) console.log(`Not in these files: your ${webpages} webpage${webpages === 1 ? "" : "s"} in skin/pages/. Jcink can't import those, so copy them from the Copy page.`);

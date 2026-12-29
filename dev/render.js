@@ -1,5 +1,6 @@
 // Builds board pages the way Jcink does: data -> HTML templates -> wrapper -> macros.
-const { loadSkin, loadData, groupStyle, nameProblem } = require("./skin");
+const { loadSkin, loadData, groupStyle, nameProblem, webpageSettings, webpageProblem } = require("./skin");
+const { esc } = require("./page-kit");
 const { sampleAlerts, topicPages, findPage, renderPage } = require("./captured-pages");
 
 const GUEST_GROUP = 2; // Jcink's built-in Guests group
@@ -76,7 +77,7 @@ function createRenderer(query, cookies = {}) {
 
   // <% CORE %> -> value
   const core = (tpl, parts) =>
-    tpl.replace(/<%\s*([A-Z_ ]+?)\s*%>/g, (tag, key) => (key in parts ? parts[key] : tag));
+    tpl.replace(/<%\s*([^%<>]+?)\s*%>/g, (tag, key) => (Object.hasOwn(parts, key) ? parts[key] : tag));
 
   const template = (name, vars, parts = {}) => core(fill(skin.templates[name], vars, name), parts);
 
@@ -620,6 +621,23 @@ function createRenderer(query, cookies = {}) {
     return { title: `${board.board_name} -> Member List`, nav: [["Member List"]], board: html };
   }
 
+  // A page made with Jcink's Webpage Maker, from skin/pages/. It can use the wrapper's variables.
+  function webpage(name) {
+    const problem = webpageProblem(name);
+    if (problem) warnings.add(`skin/pages/${name}.html: ${problem}`);
+    return fill(skin.webpages[name], wrapperVars(), `skin/pages/${name}.html`);
+  }
+
+  // Capitals in the address have to match, in "Pages" and in the include key.
+  function webpagePage(name) {
+    if (query.act !== "Pages") return notFound(`Webpage links are case-sensitive. Write <b>act=Pages</b>, not act=${esc(query.act)}.`);
+    if (!name) return notFound("The preview opens webpages by their include key, like <b>index.php?act=Pages&amp;kid=NAME</b>.");
+    const similar = Object.keys(skin.webpages).find((key) => key !== name && key.toLowerCase() === name.toLowerCase());
+    if (!Object.hasOwn(skin.webpages, name) && similar) return notFound(`Webpage links are case-sensitive. Write <b>kid=${esc(similar)}</b>, not kid=${esc(name)}.`);
+    if (!Object.hasOwn(skin.webpages, name)) return notFound(`There's no webpage called "${esc(name)}". Add it as skin/pages/${esc(name)}.html (capitals matter).`);
+    return { title: `${board.board_name} -> ${esc(name)}`, nav: [[esc(name)]], board: webpage(name) };
+  }
+
   function notFound(message) {
     return {
       title: board.board_name,
@@ -729,6 +747,7 @@ function createRenderer(query, cookies = {}) {
     else if (query.showtopic) p = topicPage(query.showtopic);
     else if (query.showuser) p = profilePage(query.showuser);
     else if (query.act === "Members") p = membersPage();
+    else if (act === "pages") p = webpagePage(query.kid);
     else if (query.act && query.act !== "idx") p = notFound(`The "${query.act}" page isn't simulated locally.`);
     else p = indexPage(query.c);
 
@@ -742,7 +761,11 @@ function createRenderer(query, cookies = {}) {
       .join("");
 
     let html = fill(skin.wrapper, wrapperVars(), "wrapper");
-    html = core(html, {
+    // <% NAME %> puts a webpage in the wrapper. Only the ones the wrapper uses are filled in, if the Copy page allows it.
+    const tags = [...new Set([...html.matchAll(/<%\s*([^%<>]+?)\s*%>/g)].map((m) => m[1]))];
+    const included = Object.fromEntries(tags.filter((t) => Object.hasOwn(skin.webpages, t) && webpageSettings(skin.info, t).wrapper).map((t) => [t, webpage(t)]));
+    const parts = {
+      ...included,
       TITLE: p.title,
       CSS,
       "BOARD HEADER": fill(data.jcink.header, { board_name: board.board_name, userlinks: userlinks() }, "board header"),
@@ -756,7 +779,13 @@ function createRenderer(query, cookies = {}) {
       STATS: "",
       JAVASCRIPT: "",
       GENERATOR: "",
-    });
+    };
+    for (const tag of tags) {
+      if (Object.hasOwn(parts, tag)) continue;
+      if (Object.hasOwn(skin.webpages, tag)) warnings.add(`wrapper: <% ${tag} %> is a webpage that's turned off for board wrappers. Turn it on under "Manage webpages" on the Copy page.`);
+      else warnings.add(`wrapper: <% ${tag} %> isn't a tag the preview knows, and there's no skin/pages/${tag}.html`);
+    }
+    html = core(html, parts);
     return { html: applyMacros(html), warnings: [...warnings], toolbar };
   }
 
